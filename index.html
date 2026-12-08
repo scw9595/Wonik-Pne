@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대전 LGES 고장접수 · PNE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f4f6fb;--card:#fff;--line:#e4e7ee;--line2:#eef0f5;--tx:#0f1729;--tx2:#344054;--mut:#667085;--mut2:#98a2b3;--pri:#2f5bea;--pri2:#2348c7;--pril:#eef2ff;--red:#e5484d;--redl:#fff1f1;--grn:#12b76a;--r:16px;--sh2:0 16px 40px rgba(16,24,40,.16)}
+html{scroll-behavior:smooth}
+body{font-family:Pretendard,"Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;letter-spacing:-.1px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.sp{flex:1}
+.mut{color:var(--mut)}
+.small{font-size:12px}
+svg{flex:none}
+/* top */
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.topin{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--pri);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;letter-spacing:.5px}
+.brand b{display:block;font-size:15px;font-weight:800}.brand small{display:block;color:var(--mut);font-size:12px;margin-top:-2px}
+nav{display:flex;gap:2px;flex:1;overflow-x:auto}
+nav button{height:64px;padding:0 14px;font-weight:600;color:var(--mut);border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px;white-space:nowrap}
+nav button.on{color:var(--tx);border-bottom-color:var(--pri)}
+nav button:hover{color:var(--tx)}
+.cnt{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:inline-grid;place-items:center}
+.cnt:empty{display:none}
+.tright{display:flex;align-items:center;gap:12px;flex:none}
+.sync{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sync::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mut2)}
+.sync.ok::before{background:var(--grn)}.sync.err::before{background:var(--red)}
+.mechip{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:13px}
+.mechip:hover{background:#f8f9fc}
+.av{width:28px;height:28px;border-radius:50%;background:var(--pril);color:var(--pri);display:grid;place-items:center;font-size:12px;font-weight:800}
+main{padding:28px 0 90px}
+/* common */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+.card+.card{margin-top:14px}
+.card h3{font-size:16px;font-weight:800;letter-spacing:-.3px}
+.ch{margin-bottom:16px}.ch p{color:var(--mut);font-size:13px;margin-top:3px}
+.ch.row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.ph h2{font-size:24px;font-weight:800;letter-spacing:-.5px}.ph p{color:var(--mut);margin-top:2px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{background:#f6f7fb;border-color:#d4d9e3}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn.pri:hover{background:var(--pri2)}
+.btn.ok{background:var(--grn);border-color:var(--grn);color:#fff}.btn.ok:hover{background:#0e9f5c}
+.btn.warn{color:#be185d;border-color:#f6c6df;background:#fdf2f8}
+.btn.dark{background:var(--tx);border-color:var(--tx);color:#fff}
+.btn.lg{height:50px;padding:0 24px;font-size:15px;border-radius:12px}
+.btn.sm{height:32px;padding:0 12px;font-size:13px;border-radius:8px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.link{color:var(--pri);font-weight:600}
+.link:hover{text-decoration:underline}
+.tag{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;background:var(--line2);color:var(--tx2);font-size:11px;font-weight:700;vertical-align:middle}
+.tag.red{background:var(--redl);color:#c62a2f}.tag.blue{background:var(--pril);color:var(--pri2)}.tag.pink{background:#fdf0f7;color:#be185d}
+.urg{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:var(--red);color:#fff;font-size:11px;font-weight:800}
+.grid{display:grid;gap:0 14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;min-width:0}
+.f>span,.fl{font-size:13px;font-weight:700;color:var(--tx2);display:flex;align-items:center;gap:8px}
+.f>span i,.fl i{color:var(--red);font-style:normal}
+.f small{color:var(--mut);font-size:12px}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+textarea{height:auto!important;padding:12px 14px!important;resize:vertical;line-height:1.6}
+input:focus,select:focus,textarea:focus{border-color:var(--pri)!important;box-shadow:0 0 0 3px var(--pril)}
+.invalid input,.invalid textarea,.invalid .symgrid,.invalid .chips{border-color:var(--red)!important;border-radius:10px}
+.invalid>span::after,.invalid>.fl::after{content:"필수 입력입니다";color:var(--red);font-weight:600;font-size:12px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--pri)}
+.seg{display:inline-flex;background:var(--line2);border-radius:10px;padding:3px;gap:2px}
+.seg button{height:34px;padding:0 14px;border-radius:8px;font-weight:600;color:var(--mut);font-size:13px}
+.seg button.on{background:#fff;color:var(--tx);box-shadow:0 1px 3px rgba(16,24,40,.1)}
+.seg.sm button{height:28px;padding:0 10px;font-size:12px}
+.search{position:relative;display:flex;align-items:center;min-width:260px}
+.search svg{position:absolute;left:13px;color:var(--mut2)}
+.search input{padding-left:38px!important}
+.search.sm input{height:38px}
+.note{display:flex;gap:10px;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.55;margin-top:12px}
+.note.warn{background:#fff7e6;color:#8a4b00;border:1px solid #fde3b0}
+.note.info{background:var(--pril);color:#1e3a8a;border:1px solid #d6e0ff}
+.note.pink{background:#fdf2f8;color:#831843;border:1px solid #f9d0e5;flex-direction:column;gap:4px}
+.empty{padding:48px 20px;text-align:center;color:var(--mut)}
+.empty b{display:block;color:var(--tx);font-size:15px;margin-bottom:4px}
+/* status colors */
+.c-new{--c:#e5484d;--cl:#fff1f1;--ct:#c62a2f}
+.c-recv{--c:#2f5bea;--cl:#eef2ff;--ct:#2348c7}
+.c-work{--c:#f59e0b;--cl:#fff7e6;--ct:#b45309}
+.c-part{--c:#f97316;--cl:#fff1e8;--ct:#c2410c}
+.c-redo{--c:#db2777;--cl:#fdf0f7;--ct:#be185d}
+.c-done{--c:#0ea5a4;--cl:#e6f8f7;--ct:#0f766e}
+.c-fail{--c:#64748b;--cl:#f1f5f9;--ct:#475569}
+.c-ok{--c:#12b76a;--cl:#ecfdf3;--ct:#067647}
+.c-wdr{--c:#7c3aed;--cl:#f3efff;--ct:#6d28d9}
+.c-wd{--c:#9ca3af;--cl:#f3f4f6;--ct:#6b7280}
+.tc.c-wd{background:#fafafa}.tc.c-wd h3{color:var(--mut);text-decoration:line-through;text-decoration-color:#c4c8cf}
+.tc.c-wd .prog i.f{background:#d1d5db}
+.wdbox{border:1.5px solid #ddd6fe;background:#faf8ff}
+.wdbox.gray{border-color:var(--line);background:#f9fafb}
+.wdbox h3{display:flex;align-items:center;gap:8px}
+.wdbox p{color:var(--tx2);margin:4px 0 12px;font-size:13px}
+.wdbox .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;justify-content:flex-end}
+.wdcard{border-style:dashed}
+.wdcard .wdh{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.wdcard p{color:var(--mut);font-size:13px;margin-top:2px}
+.rsn{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.rsn button{height:38px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:600;font-size:13px;color:var(--tx2);cursor:pointer}
+.rsn button.on{border-color:#7c3aed;background:#f3efff;color:#6d28d9}
+.btn.wd{color:#6d28d9;border-color:#ddd6fe;background:#f6f3ff}.btn.wd:hover{background:#ede7ff}
+.btn.wdp{background:#7c3aed;border-color:#7c3aed;color:#fff}.btn.wdp:hover{background:#6d28d9}
+.wdchip{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--mut);font-size:13px;font-weight:600;cursor:pointer}
+.wdchip.on{border-color:#9ca3af;background:#f3f4f6;color:var(--tx)}
+.wdline{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wdinfo{display:grid;grid-template-columns:90px 1fr;gap:6px 12px;font-size:13px;margin-top:6px}
+.wdinfo b{color:var(--mut);font-weight:600}
+.bd{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;background:var(--cl);color:var(--ct);font-size:12px;font-weight:700;white-space:nowrap}
+.bd i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.bd.lg{height:30px;padding:0 14px;font-size:13px}
+/* home */
+.hero{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#1f3fb8;background:linear-gradient(120deg,#2348c7 0%,#3b6bff 100%);color:#fff;border-radius:22px;padding:30px 34px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero .hi{opacity:.85;font-size:14px;font-weight:600}
+.hero h1{font-size:27px;font-weight:800;margin:4px 0 6px;letter-spacing:-.6px}
+.hero p{opacity:.88;font-size:14px}
+.hero .btn{position:relative;z-index:1;background:#fff;color:var(--pri2);border:0;height:54px;padding:0 26px;font-size:16px;font-weight:800;border-radius:14px}
+.hero .btn:hover{background:#f0f4ff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;text-align:left;display:flex;flex-direction:column;gap:4px;position:relative;transition:border-color .15s,box-shadow .15s}
+.kpi:hover{border-color:#cdd4e1}
+.kpi.on{border-color:var(--c);box-shadow:0 0 0 3px var(--cl)}
+.kpi .kl{display:flex;align-items:center;gap:8px;color:var(--tx2);font-weight:700;font-size:14px}
+.kpi .kl i{width:9px;height:9px;border-radius:3px;background:var(--c)}
+.kpi .kn{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.2;color:var(--tx)}
+.kpi .kn small{font-size:14px;font-weight:600;color:var(--mut);margin-left:3px}
+.kpi.hot .kn{color:var(--ct)}
+.kpi .kc{font-size:12px;color:var(--mut)}
+.actbox{background:#fff;border:1.5px solid #9fe0da;border-radius:var(--r);margin-bottom:18px;overflow:hidden}
+.acth{display:flex;align-items:center;gap:10px;padding:14px 20px;background:#e6f8f7;color:#0f766e}
+.acth b{font-size:15px}.acth span{font-size:13px;opacity:.85}
+.actrow{display:flex;align-items:center;gap:14px;padding:14px 20px;border-top:1px solid var(--line2);cursor:pointer}
+.actrow:hover{background:#fafcfc}
+.actrow .t{font-weight:800;font-size:15px}.actrow .d{color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:520px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.bar h3{font-size:17px;font-weight:800}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(370px,1fr));gap:14px}
+.tc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px 16px 22px;cursor:pointer;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;transition:border-color .15s,box-shadow .15s,transform .15s}
+.tc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.tc:hover{border-color:#c9d2e3;box-shadow:0 10px 28px rgba(16,24,40,.08);transform:translateY(-2px)}
+.tch{display:flex;align-items:center;gap:8px}
+.no{font-weight:700;color:var(--mut);font-size:13px}
+.age{font-size:12px;color:var(--mut);font-weight:600}.age.late{color:var(--red)}
+.tc h3{font-size:19px;font-weight:800;letter-spacing:-.4px;line-height:1.3;word-break:break-all}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--tx2);font-size:13px}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.meta svg{color:var(--mut2)}
+.prog{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:2px}
+.prog i{height:6px;border-radius:3px;background:var(--line2)}
+.prog i.f{background:var(--c)}
+.progl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:-4px}.progl b{color:var(--ct)}
+.last{background:#f7f8fb;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--tx2)}
+.last .lh{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);font-weight:700;margin-bottom:2px}
+.last p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.tc .cta{display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border-radius:10px;background:#0ea5a4;color:#fff;font-weight:700}
+.nome{text-align:center;padding:36px}
+.nome p{color:var(--mut);margin:4px 0 18px}
+.nome .grid{max-width:560px;margin:0 auto 12px;grid-template-columns:1fr 1fr auto;gap:8px}
+/* wizard */
+.wz{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.wz li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--mut);font-weight:700;cursor:pointer;min-width:0}
+.wz li b{width:28px;height:28px;border-radius:50%;background:var(--line2);display:grid;place-items:center;font-size:13px;flex:none}
+.wz li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wz li em{font-style:normal;font-weight:500;font-size:12px;color:var(--mut);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wz li.on{border-color:var(--pri);color:var(--tx);box-shadow:0 0 0 3px var(--pril)}.wz li.on b{background:var(--pri);color:#fff}
+.wz li.done{color:var(--tx2)}.wz li.done b{background:var(--grn);color:#fff}
+.wnav{position:sticky;bottom:0;z-index:10;background:rgba(244,246,251,.94);backdrop-filter:blur(8px);display:flex;align-items:center;gap:12px;padding:14px 0;margin-top:16px;border-top:1px solid var(--line)}
+.wnav .wi{flex:1;color:var(--mut);font-size:13px;text-align:center}
+.combo{position:relative;display:flex;align-items:center}
+.combo>svg{position:absolute;left:18px;color:var(--mut2);z-index:1}
+.combo input{height:56px!important;padding-left:48px!important;padding-right:60px!important;font-size:16px!important;border-radius:14px!important;border-width:1.5px!important}
+.ddbtn{position:absolute;right:7px;height:42px;padding:0 12px;border-radius:10px;color:var(--tx2);display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;background:var(--line2)}
+.ddbtn:hover{background:#e3e7ef}
+.dd{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh2);z-index:25;overflow:hidden}
+.ddl{max-height:420px;overflow:auto;padding:6px}
+.ddhead{padding:10px 14px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--line2);display:flex;justify-content:space-between}
+.ddg{position:sticky;top:-6px;background:#fff;padding:10px 10px 4px;font-size:12px;font-weight:800;color:var(--pri2);z-index:1}
+.opt{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:9px;width:100%;text-align:left}
+.opt:hover,.opt.act{background:var(--pril)}
+.opt .oi{width:34px;height:34px;border-radius:9px;background:var(--line2);color:var(--mut);display:grid;place-items:center;flex:none}
+.opt .ob{flex:1;min-width:0}.opt .on{font-weight:700;font-size:14px}.opt .om{font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ddfoot{border-top:1px solid var(--line2);padding:6px}
+.ddfoot .opt{color:var(--pri2);font-weight:700}
+.ddempty{padding:20px;text-align:center;color:var(--mut)}
+mark{background:#ffec99;color:inherit;border-radius:3px;padding:0 1px}
+.recent{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+.recent .lb{font-size:12px;color:var(--mut);font-weight:700;margin-right:4px}
+.pill{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13px;font-weight:600}
+.pill:hover{border-color:var(--pri);color:var(--pri2)}
+.selcard{display:flex;gap:16px;align-items:center;border:1.5px solid var(--pri);background:var(--pril);border-radius:14px;padding:18px 20px}
+.selcard .ic{width:52px;height:52px;border-radius:14px;background:var(--pri);color:#fff;display:grid;place-items:center;flex:none}
+.selcard .sb{flex:1;min-width:0}
+.selcard .sl{font-size:12px;font-weight:700;color:var(--pri2)}
+.selcard h4{font-size:20px;font-weight:800;letter-spacing:-.4px;margin:1px 0 6px}
+.kv{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--tx2)}.kv b{color:var(--mut);font-weight:500;margin-right:5px}
+.manual{border:1.5px dashed #b9c6f5;background:#fafbff;border-radius:14px;padding:20px 20px 6px}
+.manual .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.manual .mh b{font-size:15px}
+/* matrix */
+.mxcard{margin-top:14px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mut);align-items:center;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.mxbody{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.mxgrid{overflow:auto;max-height:560px;border:1px solid var(--line2);border-radius:12px;padding:6px;background:#fcfcfe}
+table.mx{border-collapse:separate;border-spacing:4px}
+.mx thead th{font-size:12px;color:var(--mut);font-weight:700;padding:2px 4px;white-space:nowrap;position:sticky;top:0;background:#fcfcfe;z-index:1}
+.mx th.rh{padding:0}
+.mx th.rh button{width:100%;height:42px;padding:0 10px;border-radius:9px;background:#fff;border:1px solid var(--line);text-align:left;font-size:13px;font-weight:700;color:var(--tx2);white-space:nowrap;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mx th.rh button em{font-style:normal;color:var(--mut2);font-size:12px;font-weight:600}
+.mx th.rh button:hover{border-color:var(--pri)}
+.mx th.rh button.on{background:var(--tx);border-color:var(--tx);color:#fff}.mx th.rh button.on em{color:#cbd5e1}
+.cell{width:58px;height:42px;border-radius:9px;font-weight:800;position:relative;background:#f1f3f8;color:var(--mut2);font-size:14px;transition:transform .1s}
+.cell:hover{transform:scale(1.06)}
+.cell.l1{background:#e3eaff;color:#2348c7}.cell.l2{background:#c2d2ff;color:#1e3a8a}.cell.l3{background:#7d9bff;color:#fff}.cell.l4{background:#3159e6;color:#fff}
+.cell.on{outline:2.5px solid var(--tx);outline-offset:1px}
+.cell.me::before{content:"";position:absolute;left:4px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--grn);border:1.5px solid #fff}
+.cell .rd{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;border-radius:10px;background:var(--red);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px;border:2px solid #fff}
+td.nil span{display:block;width:58px;height:42px;border-radius:9px;border:1px dashed var(--line)}
+.mxside{min-width:0}
+.mxhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.mxhead .tt{font-size:16px;font-weight:800}.mxhead .tt small{font-size:13px;color:var(--mut);font-weight:600;margin-left:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;max-height:500px;overflow:auto;padding:2px 4px 2px 2px;align-content:start}
+.tg{grid-column:1/-1;font-size:12px;font-weight:800;color:var(--tx2);padding:10px 2px 2px;display:flex;align-items:center;gap:6px}
+.tg em{font-style:normal;color:var(--mut2);font-weight:600}
+.tile{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;text-align:left;display:flex;flex-direction:column;gap:2px;position:relative;transition:border-color .12s,background .12s}
+.tile:hover{border-color:var(--pri);background:#fafbff}
+.tile.sel{border-color:var(--pri);background:var(--pril);box-shadow:inset 0 0 0 1.5px var(--pri)}
+.tile.bad{border-color:#f5b5b7;background:#fffafa}
+.tn{font-weight:800;font-size:14px;word-break:break-all;padding-right:34px}
+.tm{font-size:12px;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tf{font-size:11px;color:var(--mut2);display:flex;justify-content:space-between;gap:6px}
+.tb{position:absolute;top:9px;right:9px;font-size:10px;font-weight:800;color:#c62a2f;background:var(--redl);padding:1px 6px;border-radius:5px}
+.mxph{border:1.5px dashed var(--line);border-radius:12px;padding:40px 20px;text-align:center;color:var(--mut)}
+.mxph b{display:block;font-size:15px;color:var(--tx);margin-bottom:4px}
+.bldq{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.mxfoot{margin-top:16px;padding-top:14px;border-top:1px solid var(--line2);font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center}
+/* report step 2,3 */
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px}
+.chip{height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13px;color:var(--tx2)}
+.chip:hover{border-color:var(--pri)}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.symgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px}
+.sym{border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;background:#fff;display:flex;flex-direction:column;gap:2px}
+.sym b{font-size:14px}.sym span{font-size:12px;color:var(--mut)}
+.sym:hover{border-color:var(--pri)}
+.sym.on{border-color:var(--pri);background:var(--pril);box-shadow:inset 0 0 0 1.5px var(--pri)}
+.urgseg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.urgseg button{height:44px;border:1px solid var(--line);border-radius:10px;font-weight:700;background:#fff;color:var(--tx2)}
+.urgseg button.on[data-urg="일반"]{border-color:var(--pri);background:var(--pril);color:var(--pri2)}
+.urgseg button.on[data-urg="긴급"]{border-color:var(--red);background:var(--red);color:#fff}
+.inwrap{position:relative}.inwrap em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;font-weight:700;color:var(--pri2);background:var(--pril);padding:2px 8px;border-radius:6px}
+.sum{display:flex;flex-direction:column}
+.sum .sr{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:13px}
+.sum .sr:last-child{border:0}
+.sum .sr b{color:var(--mut);font-weight:600}.sum .sr div{white-space:pre-wrap;word-break:break-all;font-weight:600}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.cols .card+.card{margin-top:0}
+/* drawer */
+.dw{position:fixed;inset:0;z-index:50}
+.dwbg{position:absolute;inset:0;background:rgba(15,23,41,.45)}
+.dwp{position:absolute;top:0;right:0;bottom:0;width:min(780px,100%);background:var(--bg);overflow:auto;box-shadow:var(--sh2);animation:slide .22s ease}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.dwh{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:18px 26px 0;z-index:5}
+.dwt{display:flex;align-items:center;gap:8px}
+.x{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:var(--mut)}.x:hover{background:var(--line2)}
+.dwh h2{font-size:22px;font-weight:800;letter-spacing:-.5px;margin:6px 0 4px;word-break:break-all}
+.dwh .meta{padding-bottom:16px}
+.tabs{display:flex;gap:4px;margin-top:-4px}
+.tabs button{height:44px;padding:0 14px;font-weight:700;color:var(--mut);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--tx);border-color:var(--pri)}
+.dwb{padding:20px 26px 30px}
+.dwb .card{padding:20px 22px}
+.dwf{position:sticky;bottom:0;background:rgba(244,246,251,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:14px 26px;display:flex;gap:8px;align-items:center;margin:20px -26px -30px}
+.stbox{border-color:var(--c);border-width:1.5px}
+.sth{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}
+.sth h4{font-size:18px;font-weight:800;letter-spacing:-.4px;margin-top:10px;color:var(--tx)}
+.sth .el{text-align:right;font-size:12px;color:var(--mut);flex:none}.sth .el b{display:block;font-size:22px;color:var(--tx);font-weight:800}
+.stepper{display:grid;grid-template-columns:repeat(5,1fr)}
+.stp{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;text-align:center}
+.stp::before{content:"";position:absolute;top:16px;left:-50%;right:50%;height:3px;background:var(--line)}
+.stp:first-child::before{display:none}
+.stp.done::before,.stp.cur::before{background:var(--c)}
+.stp .dot{width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--mut2);position:relative;z-index:1;font-size:13px}
+.stp.done .dot{background:var(--c);border-color:var(--c);color:#fff}
+.stp.cur .dot{border-color:var(--c);color:var(--ct);box-shadow:0 0 0 6px var(--cl);background:#fff}
+.stp b{font-size:13px;color:var(--tx2)}.stp.cur b{color:var(--ct)}.stp small{font-size:12px;color:var(--mut);margin-top:-4px}
+.confirm{border:1.5px solid #0ea5a4;background:#f2fbfa}
+.confirm p{color:var(--tx2);margin:4px 0 14px;font-size:13px}
+.confirm .row{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:10px}
+.pl{display:flex;flex-direction:column}
+.pl .pr{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line2)}
+.pl .pr:last-child{border:0;padding-bottom:0}.pl .pr:first-child{padding-top:0}
+.pl .pr b{color:var(--mut);font-weight:600;font-size:13px}
+.pl .pr div{white-space:pre-wrap;word-break:break-all;font-size:14px}
+.tl{list-style:none;position:relative}
+.tl li{display:flex;gap:14px;position:relative;padding-bottom:16px}
+.tl li::before{content:"";position:absolute;left:6px;top:16px;bottom:0;width:2px;background:var(--line2)}
+.tl li:last-child::before{display:none}
+.tl li>i{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--c);margin-top:3px;flex:none;position:relative;z-index:1}
+.tl li.cu>i{border-color:var(--mut2)}
+.tl .tlh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.tl .tlh b{font-size:14px}.tl .tlh span,.tl .tlh time{font-size:12px;color:var(--mut)}
+.tl p{white-space:pre-wrap;color:var(--tx2);font-size:13px;margin-top:3px;background:#f7f8fb;border-radius:8px;padding:8px 10px}
+.tl li.cu p{background:#fff7ed}
+.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.quick button{height:62px;border:1px solid var(--line);border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:700;font-size:13px}
+.quick button small{font-size:11px;color:var(--mut);font-weight:500}
+.quick button:hover{border-color:var(--c);background:var(--cl)}
+.quick button.nx{border-color:var(--c);background:var(--c);color:#fff}.quick button.nx small{color:rgba(255,255,255,.85)}
+.tpl{width:auto!important;height:28px!important;font-size:12px;padding:0 8px!important;margin-left:auto;border-radius:7px!important;color:var(--pri2);font-weight:600;background:var(--pril)!important;border-color:#d6e0ff!important}
+.internal{background:#fbfbfd;border-style:dashed}
+.right{display:flex;justify-content:flex-end;margin-top:10px}
+/* admin */
+.akpis{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-bottom:16px}
+.akpis .kpi{padding:14px 16px}.akpis .kpi .kn{font-size:28px}.akpis .kpi .kl{font-size:13px}
+.tblw{overflow:auto;margin:0 -24px -22px;border-top:1px solid var(--line)}
+.tbl{width:100%;border-collapse:collapse;min-width:980px}
+.tbl th{font-size:12px;color:var(--mut);font-weight:700;text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);background:#fafbfd;white-space:nowrap}
+.tbl td{padding:13px 14px;border-bottom:1px solid var(--line2);vertical-align:middle;font-size:13px}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr{cursor:pointer}.tbl tbody tr:hover td{background:#f8faff}
+.tbl tr.nw td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+.tbl .nm{font-weight:800;font-size:14px}.tbl .sub{font-size:12px;color:var(--mut)}
+.tbl .r{text-align:right}
+.tbl .clip{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx2)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.filters select{width:auto;min-width:130px;height:40px}
+.filters .search{flex:1}
+.filters .search input{height:40px}
+/* settings */
+.setgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.setgrid .card+.card{margin-top:0}
+.sttbl{width:100%;border-collapse:collapse;font-size:13px}.sttbl td,.sttbl th{padding:8px 6px;border-bottom:1px solid var(--line2);text-align:left}
+/* modal toast */
+.md{position:fixed;inset:0;z-index:70;background:rgba(15,23,41,.5);display:grid;place-items:center;padding:20px}
+.mdbox{background:#fff;border-radius:20px;padding:28px;width:min(460px,100%);box-shadow:var(--sh2);animation:pop .18s ease;max-height:90vh;overflow:auto}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.mdbox h3{font-size:19px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
+.mdbox p{color:var(--mut);font-size:13px}
+.mdbox .acts{justify-content:flex-end;margin-top:20px}
+.mdbox.ctr{text-align:center}.mdbox.ctr .acts{justify-content:center}
+.bigic{width:64px;height:64px;border-radius:50%;background:#ecfdf3;color:var(--grn);display:grid;place-items:center;margin:0 auto 14px}
+.tno{display:inline-block;font-size:28px;font-weight:800;color:var(--pri2);background:var(--pril);border-radius:12px;padding:4px 18px;margin:10px 0}
+#toasts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{background:var(--tx);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:var(--sh2);animation:pop .2s ease;max-width:90vw}
+.toast.err{background:#c62a2f}.toast.ok{background:#067647}
+.spin{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rot .7s linear infinite;display:inline-block}
+@keyframes rot{to{transform:rotate(360deg)}}
+#printArea{display:none}
+@media print{
+ body{background:#fff}
+ body>*:not(#printArea){display:none!important}
+ #printArea{display:block!important;font-size:12px;color:#000}
+ .pr h4{font-size:13px;margin:14px 0 6px}
+ .pr table{width:100%;border-collapse:collapse}
+ .pr th,.pr td{border:1px solid #999;padding:6px 8px;text-align:left;vertical-align:top;white-space:pre-wrap}
+ .pr th{width:22%;background:#f2f2f2}
+ .prh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000;padding-bottom:8px}
+ .prh b{font-size:20px;display:block}
+ .sign{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+ .sign div{border:1px solid #999;padding:8px;height:80px}
+}
+@media(max-width:1000px){
+ .akpis{grid-template-columns:repeat(4,1fr)}
+ .mxbody{grid-template-columns:1fr}
+ .cols,.setgrid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ .wrap{padding:0 14px}
+ .brand small,.sync{display:none}
+ .topin{gap:10px}
+ .hero{flex-direction:column;align-items:flex-start;padding:24px}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .akpis{grid-template-columns:repeat(2,1fr)}
+ .tlist{grid-template-columns:1fr}
+ .g3,.g4{grid-template-columns:1fr 1fr}
+ .symgrid{grid-template-columns:1fr 1fr}
+ .wz li span,.wz li em{display:none}
+ .quick{grid-template-columns:repeat(3,1fr)}
+ .dwb,.dwh{padding-left:16px;padding-right:16px}
+}
+.gate{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+.gatebox{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px 28px;display:flex;flex-direction:column;gap:14px}
+.gatebox .logo{align-self:flex-start}
+.gatebox h2{font-size:22px}
+.gatebox p{color:var(--mut)}
+.gatebox p.err{color:var(--red);font-weight:600}
+.gatebox .link{align-self:center;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+  <div class="brand"><div class="logo">PNE</div><div><b>대전 LGES 고장접수</b><small>충방전기 · 챔버 설비 유지보수</small></div></div>
+  <nav id="nav">
+    <button data-go="home">내 신고 현황<span class="cnt" id="nbHome"></span></button>
+    <button data-go="report">고장 신고</button>
+    <button data-go="admin">접수 관리<span class="cnt" id="nbAdmin"></span></button>
+    <button data-go="settings" id="navSet" hidden>설정</button>
+  </nav>
+  <div class="tright"><span class="sync" id="sync"></span><button class="mechip" data-act="me" id="meChip"></button></div>
+</div></header>
+
+<main class="wrap">
+<!-- HOME -->
+<section id="v-home" class="view">
+  <div class="hero">
+    <div><div class="hi" id="heroHi"></div><h1 id="heroMsg"></h1><p id="heroSub"></p></div>
+    <button class="btn" data-go="report"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>고장 신고하기</button>
+  </div>
+  <div class="kpis" id="homeKpi"></div>
+  <div id="homeAction"></div>
+  <div class="bar">
+    <div style="display:flex;align-items:center;gap:12px"><h3 id="homeTitle">신고 목록</h3><div class="seg" id="homeScope"><button data-s="mine">내 신고</button><button data-s="all">전체 신고</button></div><button class="wdchip" id="homeWd" data-kg="wd" hidden></button></div>
+    <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="homeQ" placeholder="장비명, 신고번호, 위치로 검색"></div>
+  </div>
+  <div class="tlist" id="homeList"></div>
+</section>
+
+<!-- REPORT -->
+<section id="v-report" class="view" hidden>
+  <div class="ph"><div><h2>고장 신고</h2><p>4단계만 입력하면 접수됩니다. PNE 담당자가 확인 후 처리 상황을 [내 신고 현황]에 남겨 드립니다.</p></div></div>
+  <ol class="wz" id="wz">
+    <li data-w="1"><b>1</b><div style="min-width:0"><span>장비 선택</span><em id="wz1">어떤 장비인가요?</em></div></li>
+    <li data-w="2"><b>2</b><div style="min-width:0"><span>설치 위치</span><em id="wz2">어디에 있나요?</em></div></li>
+    <li data-w="3"><b>3</b><div style="min-width:0"><span>고장 내용</span><em id="wz3">어떤 문제인가요?</em></div></li>
+    <li data-w="4"><b>4</b><div style="min-width:0"><span>확인 · 접수</span><em id="wz4">신고자 확인</em></div></li>
+  </ol>
+
+  <div class="wstep" data-ws="1">
+    <div class="card">
+      <div class="ch"><h3>어떤 장비가 고장 났나요?</h3><p>장비명을 입력하거나 [전체 목록]을 눌러 스크롤해서 고르세요. 아래 위치 표에서 동·층으로 찾을 수도 있습니다.</p></div>
+      <div id="selCard" hidden></div>
+      <div id="pickArea">
+        <div class="combo" id="combo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="eqQ" autocomplete="off" placeholder="장비명 · 장비ID · 자산번호 · 모델명 · 관리자">
+          <button type="button" class="ddbtn" id="ddBtn">전체 목록<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd" id="eqDD" hidden><div class="ddhead" id="ddHead"></div><div class="ddl" id="ddList"></div><div class="ddfoot"><button type="button" class="opt" data-act="manualFromDD" id="ddAdd"></button></div></div>
+        </div>
+        <div class="recent" id="recentEq"></div>
+      </div>
+      <div id="dupWarn" class="note warn" hidden></div>
+      <div id="manualBox" class="manual" hidden>
+        <div class="mh"><b>목록에 없는 장비 직접 입력</b><button type="button" class="link" data-act="manualOff">목록에서 다시 고르기</button></div>
+        <div class="grid g3">
+          <label class="f" id="w_mname"><span>장비명 <i>*</i></span><input id="m_name" placeholder="예: PNE-200-650"></label>
+          <label class="f"><span>모델명</span><input id="m_model"></label>
+          <label class="f"><span>장비 구분</span><select id="m_cls"><option>충방전기</option><option>챔버</option><option>기타</option></select></label>
+          <label class="f"><span>자산번호</span><input id="m_asset"></label>
+          <label class="f"><span>장비ID</span><input id="m_id" placeholder="모르면 비워 두세요"></label>
+          <label class="f"><span>장비관리자</span><input id="m_mgr"></label>
+        </div>
+        <label class="chk" style="margin-bottom:14px"><input type="checkbox" id="m_reg" checked>다음 신고부터 목록에 나오도록 장비 목록에 등록</label>
+      </div>
+    </div>
+    <div class="card mxcard" id="mxCard">
+      <div class="ch row">
+        <div><h3>위치로 찾기</h3><p>동 × 층 표에서 칸을 누르면 그 위치의 장비가 오른쪽에 카드로 나옵니다. 동 이름을 누르면 그 동 전체가 나옵니다.</p></div>
+        <div class="search sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="mxQ" placeholder="표 안에서 장비 찾기"></div>
+      </div>
+      <div class="legend" style="margin:-6px 0 12px"><span><i style="background:#e3eaff"></i><i style="background:#7d9bff"></i><i style="background:#3159e6"></i>장비 대수 (진할수록 많음)</span><span><i style="background:var(--red);border-radius:50%"></i>처리 중인 고장이 있는 장비 수</span><span><i style="background:var(--grn);border-radius:50%"></i>선택한 장비 위치</span></div>
+      <div class="mxbody">
+        <div class="mxgrid" id="mxGrid"></div>
+        <div class="mxside">
+          <div class="mxhead"><div class="tt" id="mxTitle"></div><div class="seg sm" id="mxSeg"><button data-g="model">모델별</button><button data-g="mgr">관리자별</button><button data-g="room">호실별</button></div></div>
+          <div class="tiles" id="mxTiles"></div>
+        </div>
+      </div>
+      <div class="mxfoot">찾는 장비가 없나요?<button type="button" class="link" data-act="manualOn">목록에 없는 장비 직접 입력</button></div>
+    </div>
+  </div>
+
+  <div class="wstep" data-ws="2" hidden>
+    <div class="card">
+      <div class="ch"><h3>장비가 어디에 있나요?</h3><p>장비 목록에 등록된 위치가 자동으로 채워집니다. 실제 위치와 다르면 고쳐 주세요. 담당자가 바로 찾아갈 수 있도록 상세 위치를 꼭 적어 주세요.</p></div>
+      <div class="grid g3">
+        <label class="f" id="w_bld"><span>동 <i>*</i></span><input id="r_bld" list="bldList" placeholder="예: 충방전동"></label>
+        <label class="f"><span>호실</span><input id="r_room" placeholder="예: 201호"></label>
+        <label class="f"><span>라인 / 열</span><input id="r_line" placeholder="예: 3라인 B열"></label>
+      </div>
+      <datalist id="bldList"></datalist>
+      <div class="f" id="w_floor"><span>층 <i>*</i></span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="chips" id="floorChips"></div><input id="r_floor" placeholder="직접 입력" style="width:130px"></div></div>
+      <label class="f" id="w_loc"><span>상세 위치 <i>*</i></span><textarea id="r_loc" rows="2" placeholder="예: 출입문 기준 좌측 2번째 줄, 3번째 랙 / 기둥 C-4 옆"></textarea></label>
+      <div id="locDiff" class="note info" hidden></div>
+    </div>
+  </div>
+
+  <div class="wstep" data-ws="3" hidden>
+    <div class="card">
+      <div class="ch"><h3>어떤 문제가 있나요?</h3><p>가장 가까운 현상을 고르고, 상황을 자세히 적어 주세요. 알람 문구나 화면 메시지가 있으면 그대로 적어 주시면 점검이 빨라집니다.</p></div>
+      <div class="f" id="w_sym"><span>현상 <i>*</i></span><div class="symgrid" id="symGrid"></div></div>
+      <div class="grid g4">
+        <label class="f" id="w_date"><span>발생일 <i>*</i></span><input type="date" id="r_date"></label>
+        <label class="f"><span>발생 시각</span><input type="time" id="r_time"></label>
+        <div class="f" style="grid-column:span 2"><span>긴급도</span><div class="urgseg" id="urgSeg"><button type="button" data-urg="일반">일반</button><button type="button" data-urg="긴급">긴급 · 생산/시험 중단</button></div></div>
+      </div>
+      <div class="grid g2">
+        <label class="f"><span>채널</span><div class="inwrap"><input id="r_ch" placeholder="예: CH1, CH5-8"><em id="chCnt" hidden></em></div><small>여러 채널은 쉼표로, 연속 채널은 - 로 적어 주세요.</small></label>
+        <label class="f"><span>알람 / 에러 메시지</span><input id="r_alarm" placeholder="예: [PCU]단자 전압이상"></label>
+      </div>
+      <label class="f" id="w_desc"><span>상세 내용 <i>*</i></span><textarea id="r_desc" rows="5" placeholder="언제, 어떤 작업 중에, 어떤 증상이 있었는지 적어 주세요.&#10;예: 셀 재체결 후 재개해도 바로 작업이 멈춥니다."></textarea></label>
+    </div>
+  </div>
+
+  <div class="wstep" data-ws="4" hidden>
+    <div class="cols">
+      <div class="card">
+        <div class="ch"><h3>신고자 정보</h3><p>처리 결과를 확인하실 분의 정보입니다. 한 번 입력하면 다음에는 자동으로 채워집니다.</p></div>
+        <div class="grid g2">
+          <label class="f" id="w_name"><span>이름 <i>*</i></span><input id="r_name"></label>
+          <label class="f" id="w_uid"><span>사내 ID <i>*</i></span><input id="r_uid" placeholder="예: juryoun"></label>
+          <label class="f"><span>연락처</span><input id="r_tel" placeholder="내선 또는 휴대폰"></label>
+          <label class="f"><span>부서</span><input id="r_dept"></label>
+        </div>
+      </div>
+      <div class="card"><div class="ch"><h3>신고 내용 확인</h3><p>잘못된 내용은 위 단계를 눌러 고칠 수 있습니다.</p></div><div class="sum" id="sumBox"></div></div>
+    </div>
+  </div>
+
+  <div class="wnav">
+    <button class="btn lg" id="wPrev">이전</button>
+    <div class="wi" id="wInfo"></div>
+    <button class="btn lg pri" id="wNext">다음</button>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section id="v-admin" class="view" hidden>
+  <div class="ph"><div><h2>접수 관리</h2><p id="admSub"></p></div>
+    <div class="acts"><button class="btn" data-act="refresh">새로고침</button><button class="btn" data-act="csv">엑셀(CSV) 내보내기</button><button class="btn" data-act="logout">관리자 로그아웃</button></div></div>
+  <div class="akpis" id="admKpi"></div>
+  <div class="card">
+    <div class="filters">
+      <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="a_q" placeholder="번호, 장비명, 장비ID, 신고자, 내용 검색"></div>
+      <select id="a_fst"></select><select id="a_fbld"></select>
+      <select id="a_sort"><option value="new">최신 신고순</option><option value="urg">긴급 우선</option><option value="age">경과일 긴 순</option></select>
+    </div>
+    <div class="tblw"><table class="tbl" id="admTbl"></table></div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="v-settings" class="view" hidden>
+  <div class="ph"><div><h2>설정 · 데이터</h2><p>공유 저장소 연결, 관리자 정보, 백업을 관리합니다.</p></div></div>
+  <div class="setgrid">
+    <div class="card" id="fbCard" hidden></div>
+    <div class="card" id="gasCard">
+      <div class="ch"><h3>공유 저장소 (Google Sheets)</h3><p>고객 PC와 PNE PC가 같은 데이터를 보려면 Code.gs를 웹 앱으로 배포한 /exec 주소를 넣으세요. 비우면 이 PC에만 저장됩니다.</p></div>
+      <label class="f"><span>웹 앱 URL</span><input id="s_gas" placeholder="https://script.google.com/macros/s/.../exec"></label>
+      <div class="acts"><button class="btn" data-act="gasTest">연결 테스트</button><button class="btn pri" data-act="gasSave">저장</button><button class="btn" data-act="gasClear">연결 해제</button></div>
+      <div class="note info" id="gasNote"></div>
+    </div>
+    <div class="card">
+      <div class="ch"><h3>관리자</h3><p>PIN은 고객 화면과 관리자 화면을 나누는 용도입니다. 보안 기능은 아닙니다.</p></div>
+      <div class="grid g2">
+        <label class="f"><span>처리 담당자 이름</span><input id="s_admin" placeholder="처리 이력에 표시 (기본: PNE)"></label>
+        <label class="f" id="pinWrap"><span>새 PIN</span><input id="s_pin" type="password" placeholder="변경할 때만 입력"></label>
+      </div>
+      <div class="acts"><button class="btn pri" data-act="adminSave">저장</button></div>
+    </div>
+    <div class="card">
+      <div class="ch"><h3>데이터</h3><p>고장신고 목록 엑셀과 같은 열 순서로 내보내고, 필요하면 백업·복원합니다.</p></div>
+      <div class="acts"><button class="btn" data-act="csv">엑셀(CSV) 내보내기</button><button class="btn" data-act="backup">백업 파일 저장</button><button class="btn" data-act="restore">백업 불러오기</button><button class="btn" data-act="upload">이 PC 데이터를 공유 저장소로 올리기</button></div>
+      <input type="file" id="restoreFile" accept=".json" hidden><input type="file" id="seedFile" accept=".json" hidden>
+    </div>
+    <div class="card">
+      <div class="ch"><h3>직접 등록한 장비</h3><p>고객이 신고하면서 추가한 장비입니다.</p></div>
+      <div id="ceList"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="drawer" class="dw" hidden><div class="dwbg" data-act="closeDw"></div><aside class="dwp" id="dwp"></aside></div>
+<div id="modal" class="md" hidden><div class="mdbox" id="mdbox"></div></div>
+<div id="toasts"></div>
+<div id="printArea"></div>
+
+<div id="fbGate" class="gate" hidden><div class="gatebox">
+  <div class="logo">PNE</div>
+  <h2>대전 LGES 고장접수</h2>
+  <p id="gateMsg">서버에 연결하는 중입니다...</p>
+  <button class="btn pri lg" data-act="gateGo" id="g_go">다시 연결</button>
+</div></div>
+
+<!-- Firebase SDK (compat) + 프로젝트 설정 -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ================================================================
+   [Firebase 연동 설정] ← 이 부분만 본인 프로젝트 값으로 바꾸세요
+   Firebase 콘솔 > 프로젝트 설정(톱니바퀴) > 일반 > 내 앱 > 웹 앱
+   > "SDK 설정 및 구성" > "구성(Config)" 값을 그대로 붙여 넣습니다.
+   - 이 값은 비밀번호가 아니며 웹 앱에서는 원래 공개되는 값입니다.
+   - 데이터 보호는 Firestore 보안 규칙(firestore.rules)이 담당합니다.
+   - apiKey 또는 projectId가 비어 있으면 "로컬 모드"(이 PC에만 저장)로 동작합니다.
+   ================================================================ */
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCLamXF3k6ZXuX3l-xlFKCAk5rtQd1Ucms",
+  authDomain: "lges-repair.firebaseapp.com",
+  projectId: "lges-repair",
+  storageBucket: "lges-repair.firebasestorage.app",
+  messagingSenderId: "1062803717078",
+  appId: "1:1062803717078:web:f780868a26f4b0611ac277"
+};
+/* 설정값 없이 웹(https)에 배포된 경우 화면 상단에 경고 표시 */
+document.addEventListener("DOMContentLoaded", function () {
+  var c = window.FIREBASE_CONFIG || {};
+  if ((!c.apiKey || !c.projectId) && location.protocol === "https:") {
+    var b = document.createElement("div");
+    b.textContent = "Firebase 설정값이 비어 있어 로컬 모드로 동작 중입니다. index.html 상단의 FIREBASE_CONFIG를 채워 주세요.";
+    b.style.cssText = "background:#b91c1c;color:#fff;padding:8px 12px;font-size:13px;text-align:center;";
+    document.body.insertBefore(b, document.body.firstChild);
+  }
+});
+</script>
+<script>
+
+/* ===== 대전 LGES 고장접수 시스템 v6.3 (Firebase 저장소 · 비밀번호·Google 로그인 없는 접속(기기 등록 방식) · GitHub Pages 단일 파일 배포) ===== */
+const DEFAULT_GAS = "";   // 공유 저장소 URL을 넣어 두면 이 파일을 여는 모든 PC가 자동으로 공유 모드로 연결됩니다.
+let EQ_RAW = [];   /* v6: 장비 목록은 Firestore(equipMaster)에서 불러옵니다. 공개 저장소에 데이터를 넣지 않기 위함 */
+const SEED = [];
+function eqFromRaw(a) {
+  return {id: a[0], name: a[1], model: a[2], asset: a[3], bld: a[4], floor: a[5], room: a[6], line: a[7], mgr: a[8], cls: a[9], custom: false};
+}
+let EQ = EQ_RAW.map(eqFromRaw);
+function setEqRaw(rows) { EQ_RAW = rows || []; EQ = EQ_RAW.map(eqFromRaw); if (typeof resetEq === "function") resetEq(); }
+const SYMPTOMS = [
+  ["A.전압이상", "전압 알람, 단자 전압 이상"], ["B.전류이상", "전류 미출력, 편차"], ["C.통신이상", "PC와 장비 통신 끊김"],
+  ["D.전원/차단기 이상", "전원 꺼짐, 차단기 트립"], ["E.온도/FAN 이상", "FAN 정지, 과열"], ["F.PC/소프트웨어 이상", "프로그램 오류, 멈춤"],
+  ["G.채널 동작불가", "특정 채널 시작 불가"], ["H.외관/파손", "케이블, 지그, 외관 손상"], ["Z.기타", "그 밖의 문제"]
+];
+const REPAIR_TYPES = ["", "부품교체", "보드교체(CH BD 등)", "조정/교정", "S/W·F/W 조치", "재체결/설정변경", "업체수리", "현상없음(정상)", "기타"];
+const FLOORS = ["지하", "1층", "2층", "3층", "4층", "5층", "로비"];
+const FL_ORDER = ["지하", "B1", "1층", "2층", "3층", "4층", "5층", "6층", "로비", "미지정"];
+const ST = {
+  "고장접수": {k: "new", stage: 0}, "접수완료": {k: "recv", stage: 1}, "점검중": {k: "work", stage: 2}, "부품대기": {k: "part", stage: 2},
+  "재점검요청": {k: "redo", stage: 2}, "수리완료": {k: "done", stage: 3}, "수리불가": {k: "fail", stage: 3}, "확인완료": {k: "ok", stage: 4},
+  "회수요청": {k: "wdr", stage: 1}, "회수": {k: "wd", stage: 0}
+};
+const ST_ALL = Object.keys(ST);
+const ST_LABEL = {"고장접수": "접수 대기", "접수완료": "접수 완료", "점검중": "점검·수리 중", "부품대기": "부품 대기", "재점검요청": "재점검 중", "수리완료": "확인 요청", "수리불가": "수리 불가", "확인완료": "처리 완료", "회수요청": "회수 요청", "회수": "회수됨"};
+const ST_DESC = {
+  "고장접수": "PNE 담당자가 신고 내용을 확인하고 있습니다.",
+  "접수완료": "신고가 접수되었습니다. 곧 점검을 시작합니다.",
+  "점검중": "담당자가 장비를 점검·수리하고 있습니다.",
+  "부품대기": "교체할 부품이 들어오기를 기다리고 있습니다.",
+  "재점검요청": "재점검 요청을 받아 다시 확인하고 있습니다.",
+  "수리완료": "수리가 끝났습니다. 장비 상태를 확인하고 결과를 알려 주세요.",
+  "수리불가": "수리가 어려운 상태입니다. 안내 내용을 확인해 주세요.",
+  "확인완료": "고객 확인까지 끝난 신고입니다.",
+  "회수요청": "신고 회수를 요청했습니다. PNE 담당자가 확인한 뒤 회수를 처리합니다.",
+  "회수": "신고자가 회수한 신고입니다. 더 이상 처리하지 않습니다."
+};
+const STEPS = ["신고", "접수", "점검·수리", "수리완료", "고객 확인"];
+const CLOSED = ["수리완료", "수리불가", "확인완료", "회수"];
+const FINAL = ["확인완료", "회수"];
+const WD_NOW = ["고장접수"];
+const WD_REQ = ["접수완료", "점검중", "부품대기", "재점검요청"];
+const WD_REASONS = ["잘못 신고함", "자체 조치로 해결됨", "중복 신고", "장비 사용 중단·이설", "기타"];
+const WAIT_CONFIRM = ["수리완료", "수리불가"];
+const GROUPS = {wait: ["고장접수"], prog: ["접수완료", "점검중", "부품대기", "재점검요청", "회수요청"], conf: ["수리완료", "수리불가"], done: ["확인완료"], wd: ["회수"]};
+const TPL = {
+  chk: ["전원 차단 및 무전압 확인(LOTO) 후 점검을 진행했습니다.", "해당 채널 CH BD 출력 전압을 측정했습니다.", "통신 케이블 및 커넥터 체결 상태를 확인했습니다.", "FAN 동작 및 내부 온도를 확인했습니다.", "Power 모듈 입력/출력 전압을 확인했습니다.", "셀 체결부(지그) 접촉 상태를 확인했습니다.", "PC 로그 및 알람 이력을 확인했습니다."],
+  fix: ["CH BD 교체 후 정상 동작을 확인했습니다.", "커넥터 재체결 후 정상 동작을 확인했습니다.", "FAN 교체 후 정상 동작을 확인했습니다.", "F/W 업데이트 후 정상 동작을 확인했습니다.", "Calibration 실시 후 정상 범위를 확인했습니다.", "점검 결과 현상이 재현되지 않아 정상 사용 가능합니다.", "부품 수급 후 교체 예정입니다."]
+};
+const LS = {t: "djlges_tickets_v1", e: "djlges_custom_equip_v1", cfg: "djlges_cfg_v1", me: "djlges_me_v1"};
+const IC = {
+  pin: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  bolt: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>',
+  user: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  cal: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>',
+  dev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h3"/><circle cx="15.5" cy="16" r="1.3"/></svg>',
+  x: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+};
+
+let S = {
+  tickets: [], customEq: [], cfg: {pin: "pne1234", gas: "", admin: ""}, admin: false, view: "home",
+  home: {scope: "all", grp: "", q: ""}, af: {q: "", st: "", bld: "", sort: "new", kpi: ""},
+  step: 1, sel: null, manual: false, sym: "", urg: "일반", cur: null, dtab: "edit"
+};
+const MX = {b: null, f: null, q: "", g: "model", items: []};
+const DD = {items: [], idx: -1, open: false};
+
+/* ---------- utils ---------- */
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+  });
+}
+function pad(n) { return String(n).padStart(2, "0"); }
+function today() { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+function nowTime() { const d = new Date(); return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+function nowStr() { return today() + " " + nowTime(); }
+function dayDiff(a, b) {
+  if (!a || !b) return 0;
+  const x = (new Date(String(b).slice(0, 10)) - new Date(String(a).slice(0, 10))) / 86400000;
+  return isNaN(x) ? 0 : Math.max(0, Math.round(x));
+}
+function startOf(t) { return t.발생일 || String(t.등록일시 || "").slice(0, 10); }
+function isClosed(t) { return CLOSED.indexOf(t.상태) >= 0; }
+function isFinal(t) { return FINAL.indexOf(t.상태) >= 0; }
+function canWd(t) { const m = me(); return isMine(t) || (!!m.name && m.name === t.신고자); }
+function elapsed(t) { return dayDiff(startOf(t), isClosed(t) ? (t.수리종료일 || t.회수일 || today()) : today()); }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function stOf(t) {
+  const m = ST[t.상태] || {k: "fail", stage: 1};
+  if ((t.상태 === "회수" || t.상태 === "회수요청") && t.회수 && ST[t.회수.prev]) return {k: m.k, stage: ST[t.회수.prev].stage};
+  return m;
+}
+function find(seq) { return S.tickets.find(function (t) { return String(t.seq) === String(seq); }); }
+function badge(st, raw, lg) {
+  const m = ST[st] || {k: "fail"};
+  return '<span class="bd c-' + m.k + (lg ? " lg" : "") + '"><i></i>' + esc(raw ? st : (ST_LABEL[st] || st)) + '</span>';
+}
+function locStr(t) { return [t.동, t.층, t.호, t.라인].filter(Boolean).join(" · "); }
+function tail(id) { const p = String(id || "").split("_"); return p[p.length - 1]; }
+function md(d) { return d ? String(d).slice(5, 10).replace("-", ".") : ""; }
+function me() { try { return JSON.parse(localStorage.getItem(LS.me) || "{}") || {}; } catch (e) { return {}; } }
+function setMe(o) { localStorage.setItem(LS.me, JSON.stringify(o)); renderMe(); }
+function terms(q) { return String(q || "").toLowerCase().split(/[\s,]+/).filter(Boolean); }
+function hl(s, tm) {
+  s = String(s == null ? "" : s);
+  const low = s.toLowerCase();
+  for (let k = 0; k < tm.length; k++) {
+    const i = low.indexOf(tm[k]);
+    if (i >= 0) return esc(s.slice(0, i)) + "<mark>" + esc(s.slice(i, i + tm[k].length)) + "</mark>" + esc(s.slice(i + tm[k].length));
+  }
+  return esc(s);
+}
+function toast(msg, type) {
+  const el = document.createElement("div");
+  el.className = "toast " + (type || "");
+  el.textContent = msg;
+  $("toasts").appendChild(el);
+  setTimeout(function () { el.remove(); }, 3200);
+}
+function openModal(html, ctr) {
+  $("mdbox").className = "mdbox" + (ctr ? " ctr" : "");
+  $("mdbox").innerHTML = html;
+  $("modal").hidden = false;
+  const f = $("mdbox").querySelector("input,textarea");
+  if (f) setTimeout(function () { f.focus(); }, 30);
+}
+function closeModal() { $("modal").hidden = true; $("mdbox").innerHTML = ""; }
+function setBusy(btn, on, txt) {
+  if (!btn) return;
+  if (on) { btn._h = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>' + esc(txt || "저장 중..."); }
+  else { btn.disabled = false; if (btn._h != null) btn.innerHTML = btn._h; }
+}
+function parseCh(s) {
+  const out = [];
+  String(s || "").split(/[,\s/]+/).forEach(function (tok) {
+    tok = tok.replace(/^ch/i, "").trim();
+    if (!tok) return;
+    const m = tok.match(/^(\d+)[-~](?:ch)?(\d+)$/i);
+    if (m) {
+      let a = +m[1], b = +m[2];
+      if (a > b) { const x = a; a = b; b = x; }
+      if (b - a <= 2000) for (let i = a; i <= b; i++) out.push(i);
+    } else if (/^\d+$/.test(tok)) out.push(+tok);
+  });
+  return Array.from(new Set(out));
+}
+
+/* ---------- storage ---------- */
+function loadCfg() { try { Object.assign(S.cfg, JSON.parse(localStorage.getItem(LS.cfg) || "{}")); } catch (e) {} }
+function saveCfg() { localStorage.setItem(LS.cfg, JSON.stringify(S.cfg)); }
+function gasUrl() { return FB.on ? "" : String(S.cfg.gas || DEFAULT_GAS || "").trim(); }
+function setSync(cls, txt) { const el = $("sync"); el.className = "sync " + (cls || ""); el.textContent = txt; }
+function persistLocal() {
+  localStorage.setItem(LS.t, JSON.stringify(S.tickets));
+  localStorage.setItem(LS.e, JSON.stringify(S.customEq));
+}
+async function loadAll() {
+  if (FB.on) return await fbLoadAll();
+  if (gasUrl()) {
+    try {
+      const r = await fetch(gasUrl() + "?action=list", {cache: "no-store"});
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || "서버 오류");
+      S.tickets = j.tickets || [];
+      S.customEq = j.equips || [];
+      setSync("ok", "공유 모드 · " + nowTime() + " 동기화");
+      resetEq();
+      return true;
+    } catch (err) {
+      setSync("err", "연결 오류");
+      toast("공유 저장소 연결 실패: " + err.message, "err");
+      return false;
+    }
+  }
+  try {
+    const t = localStorage.getItem(LS.t);
+    S.tickets = t ? JSON.parse(t) : clone(SEED);
+    if (!t) localStorage.setItem(LS.t, JSON.stringify(S.tickets));
+    S.customEq = JSON.parse(localStorage.getItem(LS.e) || "[]");
+  } catch (e) { S.tickets = clone(SEED); S.customEq = []; }
+  setSync("", "로컬 모드 · 이 PC에만 저장");
+  resetEq();
+  return true;
+}
+async function post(body) {
+  const r = await fetch(gasUrl(), {method: "POST", body: JSON.stringify(body)});
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || "저장 실패");
+  return j;
+}
+async function saveTicket(t) {
+  if (FB.on) return await fbSaveTicket(t);
+  if (gasUrl()) {
+    const j = await post({action: "upsert", ticket: t});
+    t = j.ticket;
+  } else if (!t.seq) {
+    t.seq = S.tickets.reduce(function (m, x) { return Math.max(m, Number(x.seq) || 0); }, 14643) + 1;
+  }
+  const i = S.tickets.findIndex(function (x) { return String(x.seq) === String(t.seq); });
+  if (i >= 0) S.tickets[i] = t; else S.tickets.push(t);
+  if (!gasUrl()) persistLocal();
+  return t;
+}
+async function addEquip(e) {
+  if (FB.on) return await fbAddEquip(e);
+  if (gasUrl()) await post({action: "addEquip", equip: e});
+  S.customEq.push(e);
+  if (!gasUrl()) persistLocal();
+  resetEq();
+}
+async function mutate(seq, fn) {
+  if (FB.on) return await fbMutate(seq, fn);
+  if (gasUrl()) await loadAll();
+  const base = find(seq);
+  if (!base) throw new Error("신고 건을 찾을 수 없습니다.");
+  const t = clone(base);
+  t.history = t.history || [];
+  if (fn(t) === false) return null;
+  return await saveTicket(t);
+}
+
+/* ---------- Firebase 저장소 ---------- */
+const SEQ_BASE = 14643;                       // 신고번호 시작값 (기존 엑셀 마지막 번호)
+const PRIV = ["견적금액", "총금액", "점검비용", "정산상태", "내부메모"];   // 고객에게 보이지 않는 칸 → tickets_private 컬렉션
+const FB = {on: false, db: null, auth: null, user: null, role: "", pub: [], priv: {}, unsub: [], started: false, msg: "", pendingAdmin: ""};
+function fbCfg() { const c = window.FIREBASE_CONFIG; return c && c.apiKey && c.projectId ? c : null; }
+function isFbAdmin() { return FB.on && FB.role === "admin"; }
+function fbInit() {
+  if (!fbCfg()) return false;
+  if (typeof firebase === "undefined") {
+    showGate("Firebase 서버에 연결할 수 없습니다. 사내망에서 www.gstatic.com, *.googleapis.com 접속이 허용되어 있는지 확인해 주세요.", true);
+    $("g_go").hidden = true;
+    return true;
+  }
+  firebase.initializeApp(fbCfg());
+  FB.auth = firebase.auth();
+  FB.db = firebase.firestore();
+  FB.on = true;
+  return true;
+}
+function showGate(msg, err) {
+  $("fbGate").hidden = false;
+  const p = $("gateMsg");
+  p.textContent = msg || "서버에 연결하는 중입니다...";
+  p.className = err ? "err" : "";
+  $("g_go").hidden = !err;
+}
+function hideGate() { $("fbGate").hidden = true; }
+function authMsg(err) {
+  const c = (err && err.code) || "";
+  if (/admin-restricted-operation|operation-not-allowed/.test(c)) return "Firebase에서 익명 로그인이 켜져 있지 않습니다. Authentication > 로그인 방법에서 익명을 사용 설정해 주세요.";
+  if (/popup-blocked/.test(c)) return "팝업이 차단되었습니다. 주소창 오른쪽의 팝업 차단 아이콘에서 이 사이트를 허용해 주세요.";
+  if (/popup-closed-by-user|cancelled-popup-request/.test(c)) return "로그인 창이 닫혔습니다.";
+  if (/too-many-requests/.test(c)) return "요청이 너무 많습니다. 잠시 뒤 다시 시도해 주세요.";
+  if (/network-request-failed/.test(c)) return "네트워크 오류입니다. 사내망 접속 허용 여부를 확인해 주세요.";
+  if (/unauthorized-domain/.test(c)) return "허용되지 않은 주소입니다. Firebase 승인 도메인에 이 사이트 주소를 추가해 주세요.";
+  return (err && err.message) || "연결 실패";
+}
+/* 고객: 비밀번호 없이 자동 접속(익명 로그인) */
+async function fbAnon() {
+  try { await FB.auth.signInAnonymously(); }
+  catch (err) { showGate(authMsg(err), true); }
+}
+/* 관리자: 비밀번호·Google 로그인 없이 "기기 등록" 방식.
+   이 브라우저의 익명 기기 ID(uid)가 Firestore roles/{기기ID} 에 role:"admin" 으로 등록돼 있으면 관리자 */
+async function fbCheckRole(user) {
+  try {
+    const r = await FB.db.collection("roles").doc(user.uid).get();
+    return (r.exists && r.data().role === "admin") ? "admin" : "customer";
+  } catch (err) { return "customer"; }
+}
+function fbUid() { return (FB.user && FB.user.uid) || ""; }
+function fbBoot() {
+  FB.auth.onAuthStateChanged(async function (user) {
+    fbUnlisten();
+    if (!user) {
+      FB.user = null; FB.role = ""; S.admin = false; S.tickets = []; FB.pub = []; FB.priv = {};
+      if (FB.msg) { toast(FB.msg, "err"); FB.msg = ""; }
+      showGate();
+      await fbAnon();            // 로그인 화면 없이 바로 고객으로 접속
+      return;
+    }
+    if (!user.isAnonymous) {          // 예전 버전(Google/이메일) 로그인이 남아 있으면 정리 → 익명으로 다시 접속
+      await FB.auth.signOut();
+      return;
+    }
+    FB.role = await fbCheckRole(user);
+    FB.user = user;
+    hideGate();
+    S.admin = FB.role === "admin" && sessionStorage.getItem("djlges_admin") === "1";
+    try { await fbLoadEquip(); } catch (err) { toast("장비 목록을 불러오지 못했습니다: " + err.message, "err"); }
+    if (!FB.started) { FB.started = true; await appStart(); }
+    else { await loadAll(); initReport(); renderMe(); renderBadges(); setView("home"); }
+    fbListen();
+    if (FB.pendingAdmin) {
+      const nx = FB.pendingAdmin; FB.pendingAdmin = "";
+      if (FB.role === "admin") enterAdmin(nx); else toast("관리자 권한이 없는 계정입니다.", "err");
+    }
+  });
+}
+function fbUnlisten() { FB.unsub.forEach(function (f) { try { f(); } catch (e) {} }); FB.unsub = []; }
+function mergeT() {
+  return FB.pub.map(function (p) { return Object.assign({}, p, FB.priv[String(p.seq)] || {}); })
+    .sort(function (a, b) { return (Number(a.seq) || 0) - (Number(b.seq) || 0); });
+}
+function splitT(t) {
+  const all = JSON.parse(JSON.stringify(t)), pub = {}, priv = {};
+  Object.keys(all).forEach(function (k) { if (PRIV.indexOf(k) >= 0) priv[k] = all[k]; else pub[k] = all[k]; });
+  PRIV.forEach(function (k) { if (!(k in priv)) priv[k] = k === "견적금액" || k === "총금액" ? 0 : ""; });
+  return {pub: pub, priv: priv};
+}
+function tRef(seq) { return FB.db.collection("tickets").doc(String(seq)); }
+function pRef(seq) { return FB.db.collection("tickets_private").doc(String(seq)); }
+function cleanEq(e) { const o = JSON.parse(JSON.stringify(e)); delete o._k; delete o._fid; delete o.custom; return o; }
+async function fbLoadEquip() {
+  const snap = await FB.db.collection("equipMaster").get();
+  const docs = snap.docs.slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; });
+  let rows = [];
+  docs.forEach(function (d) { try { rows = rows.concat(JSON.parse(d.data().data || "[]")); } catch (e) {} });
+  setEqRaw(rows);
+  if (!rows.length && isFbAdmin()) toast("장비 목록이 비어 있습니다. 설정 > 초기 데이터 올리기에서 seed_data.json을 올려 주세요.");
+}
+async function fbLoadAll() {
+  try {
+    const res = await Promise.all([
+      FB.db.collection("tickets").get(),
+      FB.db.collection("customEquip").get(),
+      isFbAdmin() ? FB.db.collection("tickets_private").get() : Promise.resolve(null)
+    ]);
+    FB.pub = res[0].docs.map(function (d) { return d.data(); });
+    if (res[2]) { FB.priv = {}; res[2].forEach(function (d) { FB.priv[d.id] = d.data(); }); }
+    S.tickets = mergeT();
+    S.customEq = res[1].docs.map(function (d) { return Object.assign({_fid: d.id}, d.data()); });
+    setSync("ok", "Firebase · " + nowTime() + " 동기화");
+    resetEq();
+    return true;
+  } catch (err) {
+    setSync("err", "연결 오류");
+    toast("Firebase 연결 실패: " + err.message, "err");
+    return false;
+  }
+}
+function fbListen() {
+  fbUnlisten();
+  let first = true;
+  FB.unsub.push(FB.db.collection("tickets").onSnapshot(function (snap) {
+    const before = S.tickets.filter(function (t) { return t.상태 === "고장접수"; }).map(function (t) { return String(t.seq); });
+    const wdBefore = S.tickets.filter(function (t) { return t.상태 === "회수요청"; }).map(function (t) { return String(t.seq); });
+    FB.pub = snap.docs.map(function (d) { return d.data(); });
+    S.tickets = mergeT();
+    if (!first && S.admin) {
+      const nw = S.tickets.filter(function (t) { return t.상태 === "고장접수" && before.indexOf(String(t.seq)) < 0; });
+      if (nw.length) toast("새 고장 신고 " + nw.length + "건이 들어왔습니다.");
+      const nwd = S.tickets.filter(function (t) { return t.상태 === "회수요청" && wdBefore.indexOf(String(t.seq)) < 0; });
+      if (nwd.length) toast("회수 요청 " + nwd.length + "건이 들어왔습니다.");
+    }
+    first = false;
+    setSync("ok", "Firebase 실시간 · " + nowTime());
+    const editing = !$("drawer").hidden && S.admin && S.dtab === "edit";
+    refreshViews(!editing);
+  }, function (err) { setSync("err", "연결 오류"); toast("실시간 연결 오류: " + err.message, "err"); }));
+  if (isFbAdmin()) {
+    FB.unsub.push(FB.db.collection("tickets_private").onSnapshot(function (snap) {
+      FB.priv = {};
+      snap.forEach(function (d) { FB.priv[d.id] = d.data(); });
+      S.tickets = mergeT();
+    }, function () {}));
+  }
+  FB.unsub.push(FB.db.collection("customEquip").onSnapshot(function (snap) {
+    S.customEq = snap.docs.map(function (d) { return Object.assign({_fid: d.id}, d.data()); });
+    resetEq();
+  }, function () {}));
+}
+function localUpsert(t) {
+  const i = S.tickets.findIndex(function (x) { return String(x.seq) === String(t.seq); });
+  if (i >= 0) S.tickets[i] = t; else S.tickets.push(t);
+}
+async function fbSaveTicket(t) {
+  t = clone(t);
+  if (!t.seq) {
+    const cref = FB.db.collection("meta").doc("counter");
+    await FB.db.runTransaction(async function (tx) {
+      const c = await tx.get(cref);
+      const n = (c.exists ? (Number(c.data().seq) || SEQ_BASE) : SEQ_BASE) + 1;
+      t.seq = n;
+      tx.set(cref, {seq: n});
+      tx.set(tRef(n), splitT(t).pub);
+    });
+  } else {
+    await tRef(t.seq).set(splitT(t).pub);
+  }
+  if (isFbAdmin()) await pRef(t.seq).set(splitT(t).priv);
+  localUpsert(t);
+  return t;
+}
+async function fbMutate(seq, fn) {
+  let out = null, cancel = false;
+  await FB.db.runTransaction(async function (tx) {
+    const snap = await tx.get(tRef(seq));
+    if (!snap.exists) throw new Error("신고 건을 찾을 수 없습니다.");
+    const t = Object.assign({}, snap.data(), isFbAdmin() ? (FB.priv[String(seq)] || {}) : {});
+    t.history = t.history || [];
+    cancel = false;
+    if (fn(t) === false) { cancel = true; return; }
+    const sp = splitT(t);
+    tx.set(tRef(seq), sp.pub);
+    if (isFbAdmin()) tx.set(pRef(seq), sp.priv);
+    out = t;
+  });
+  if (cancel) return null;
+  if (isFbAdmin()) FB.priv[String(seq)] = splitT(out).priv;
+  localUpsert(out);
+  return out;
+}
+async function fbAddEquip(e) {
+  const ref = await FB.db.collection("customEquip").add(cleanEq(e));
+  S.customEq.push(Object.assign({_fid: ref.id}, cleanEq(e)));
+  resetEq();
+}
+/* 관리자 전용: 장비 마스터 · 기존 신고 · 직접등록 장비를 한 번에 올림 (seed_data.json 또는 v5 백업 파일) */
+async function fbImport(j, btn) {
+  if (!isFbAdmin()) { toast("관리자 계정만 올릴 수 있습니다.", "err"); return; }
+  const eq = Array.isArray(j.eqRaw) ? j.eqRaw : null, tk = Array.isArray(j.tickets) ? j.tickets : [], ce = Array.isArray(j.customEq) ? j.customEq : [];
+  if (!eq && !tk.length && !ce.length) { toast("올릴 데이터가 없습니다.", "err"); return; }
+  if (!confirm((eq ? "장비 마스터 " + eq.length + "대(기존 목록 교체), " : "") + "신고 " + tk.length + "건, 직접등록 장비 " + ce.length + "대를 Firebase에 올립니다. 같은 번호의 신고는 덮어씁니다. 계속할까요?")) return;
+  setBusy(btn, true, "올리는 중...");
+  try {
+    if (eq) {
+      const old = await FB.db.collection("equipMaster").get();
+      let b = FB.db.batch();
+      old.forEach(function (d) { b.delete(d.ref); });
+      for (let i = 0, k = 0; i < eq.length; i += 300, k++) {
+        b.set(FB.db.collection("equipMaster").doc("c" + String(k).padStart(3, "0")), {data: JSON.stringify(eq.slice(i, i + 300)), n: eq.slice(i, i + 300).length, at: nowStr()});
+      }
+      await b.commit();
+      setEqRaw(eq);
+    }
+    let maxSeq = 0;
+    for (let i = 0; i < tk.length; i += 200) {
+      const b = FB.db.batch();
+      tk.slice(i, i + 200).forEach(function (t) {
+        if (!t.seq) return;
+        t.history = t.history || [];
+        const sp = splitT(t);
+        b.set(tRef(t.seq), sp.pub);
+        b.set(pRef(t.seq), sp.priv);
+        maxSeq = Math.max(maxSeq, Number(t.seq) || 0);
+      });
+      await b.commit();
+    }
+    if (maxSeq) {
+      const cref = FB.db.collection("meta").doc("counter");
+      await FB.db.runTransaction(async function (tx) {
+        const c = await tx.get(cref);
+        const cur = c.exists ? Number(c.data().seq) || 0 : 0;
+        tx.set(cref, {seq: Math.max(cur, maxSeq, SEQ_BASE)});
+      });
+    }
+    for (const e of ce) await FB.db.collection("customEquip").add(cleanEq(e));
+    await loadAll(); initReport(); refreshViews(); renderSettings();
+    toast("올리기를 마쳤습니다.", "ok");
+  } catch (err) { toast("올리기 실패: " + err.message, "err"); }
+  setBusy(btn, false);
+}
+function enterAdmin(nx) {
+  S.admin = true; sessionStorage.setItem("djlges_admin", "1");
+  closeModal(); renderMe(); renderBadges(); setView(nx || "admin");
+  toast("관리자 모드로 전환했습니다.", "ok");
+}
+
+/* ---------- equipment ---------- */
+let _eq = null;
+function resetEq() { _eq = null; }
+function eqList() {
+  if (!_eq) {
+    _eq = EQ.concat((S.customEq || []).map(function (e) { return Object.assign({}, e, {custom: true}); }));
+    _eq.forEach(function (e) { e._k = [e.name, e.id, e.asset, e.model, e.mgr, e.bld, e.floor, e.room].join(" ").toLowerCase(); });
+  }
+  return _eq;
+}
+function match(e, tm) { return tm.every(function (t) { return e._k.indexOf(t) >= 0; }); }
+function bOf(e) { return e.bld || "미지정"; }
+function fOf(e) { return e.floor || "미지정"; }
+function fSort(a, b) {
+  const ia = FL_ORDER.indexOf(a), ib = FL_ORDER.indexOf(b);
+  return ((ia < 0 ? 50 : ia) - (ib < 0 ? 50 : ib)) || String(a).localeCompare(String(b), "ko", {numeric: true});
+}
+function nameSort(a, b) { return String(a.name).localeCompare(String(b.name), "ko", {numeric: true}); }
+function openMap() {
+  const m = {};
+  S.tickets.forEach(function (t) {
+    if (isFinal(t)) return;
+    const k = t.장비ID ? "i:" + t.장비ID : "n:" + t.장비명;
+    m[k] = (m[k] || 0) + 1;
+  });
+  return m;
+}
+function openCnt(e, om) { return (e.id ? (om["i:" + e.id] || 0) : 0) + (om["n:" + e.name] || 0); }
+
+/* ---------- view switching ---------- */
+function setView(v) {
+  if ((v === "admin" || v === "settings") && !S.admin) { askPin(v); return; }
+  S.view = v;
+  document.querySelectorAll(".view").forEach(function (el) { el.hidden = el.id !== "v-" + v; });
+  document.querySelectorAll("#nav [data-go]").forEach(function (b) { b.classList.toggle("on", b.dataset.go === v); });
+  $("navSet").hidden = !S.admin;
+  if (v === "home") renderHome();
+  if (v === "report") { renderRecent(); goStep(S.step, true); }
+  if (v === "admin") renderAdmin();
+  if (v === "settings") renderSettings();
+  window.scrollTo(0, 0);
+}
+function renderBadges() {
+  const mine = S.tickets.filter(isMine);
+  const c = mine.filter(function (t) { return WAIT_CONFIRM.indexOf(t.상태) >= 0; }).length;
+  $("nbHome").textContent = c || "";
+  const n = S.tickets.filter(function (t) { return t.상태 === "고장접수" || t.상태 === "회수요청"; }).length;
+  $("nbAdmin").textContent = S.admin && n ? n : "";
+}
+function renderMe() {
+  const m = me();
+  $("meChip").innerHTML = '<span class="av">' + esc(m.name ? m.name.slice(0, 1) : "?") + '</span>' + esc(m.name ? m.name + (S.admin ? " · 관리자" : "") : "신고자 정보 입력");
+}
+function meModal() {
+  const m = me();
+  openModal('<h3>신고자 정보</h3><p>이 PC에 저장되며, 내 신고만 모아 보거나 신고할 때 자동으로 채워집니다.</p>' +
+    '<div class="grid g2" style="margin-top:18px">' +
+    '<label class="f"><span>이름</span><input id="me_name" value="' + esc(m.name || "") + '"></label>' +
+    '<label class="f"><span>사내 ID</span><input id="me_uid" value="' + esc(m.uid || "") + '"></label>' +
+    '<label class="f"><span>연락처</span><input id="me_tel" value="' + esc(m.tel || "") + '"></label>' +
+    '<label class="f"><span>부서</span><input id="me_dept" value="' + esc(m.dept || "") + '"></label></div>' +
+    (FB.on && FB.user ? '<p class="mut small" style="margin-top:14px">이 PC의 기기 ID: <code>' + esc(FB.user.uid) + '</code>' + (FB.role === "admin" ? ' (관리자 등록 기기)' : '') + '</p>' : "") +
+    '<div class="acts">' + (FB.on && S.admin ? '<button class="btn" data-act="fbOut">관리자 모드 종료</button><span class="sp" style="flex:1"></span>' : "") + '<button class="btn" data-act="closeModal">취소</button><button class="btn pri" data-act="meSave">저장</button></div>');
+}
+
+/* ---------- home (customer) ---------- */
+function isMine(t) { const u = String(me().uid || "").toLowerCase(); return !!u && String(t.신고자ID || "").toLowerCase() === u; }
+function grpOf(t) { for (const g in GROUPS) { if (GROUPS[g].indexOf(t.상태) >= 0) return g; } return "prog"; }
+function isCustEntry(t, h) { return h.kind === "msg" || h.kind === "cust" || (!h.kind && !!h.by && h.by === t.신고자); }
+function lastPne(t) {
+  const hs = (t.history || []).filter(function (h) { return !isCustEntry(t, h); });
+  return hs.length ? hs[hs.length - 1] : null;
+}
+function homeBase() { return S.home.scope === "mine" ? S.tickets.filter(isMine) : S.tickets.slice(); }
+function renderHome() {
+  const m = me(), base = homeBase(), noMe = S.home.scope === "mine" && !m.uid;
+  const c = {wait: 0, prog: 0, conf: 0, done: 0, wd: 0};
+  base.forEach(function (t) { c[grpOf(t)]++; });
+  const scopeTxt = S.home.scope === "mine" ? "내 신고" : "전체 신고";
+  $("heroHi").textContent = (m.name ? m.name + "님, 안녕하세요" : "안녕하세요") + " · " + scopeTxt + " 기준";
+  if (noMe) { $("heroMsg").textContent = "신고자 정보를 입력하면 내 신고만 모아 볼 수 있습니다"; $("heroSub").textContent = "오른쪽 위 [신고자 정보 입력]을 누르거나 아래에서 바로 입력하세요."; }
+  else if (c.conf) { $("heroMsg").textContent = "확인이 필요한 신고가 " + c.conf + "건 있습니다"; $("heroSub").textContent = "수리가 끝났습니다. 장비 상태를 확인하고 [확인 완료] 또는 [재점검 요청]을 눌러 주세요."; }
+  else if (c.wait + c.prog) { $("heroMsg").textContent = "진행 중인 신고 " + (c.wait + c.prog) + "건"; $("heroSub").textContent = "접수 대기 " + c.wait + "건 · 처리 중 " + c.prog + "건입니다. 진행 상황은 아래 카드에서 바로 확인할 수 있습니다."; }
+  else { $("heroMsg").textContent = "진행 중인 고장 신고가 없습니다"; $("heroSub").textContent = "장비에 문제가 생기면 [고장 신고하기]를 눌러 주세요."; }
+
+  const K = [["wait", "접수 대기", "new", "PNE 확인 전"], ["prog", "처리 중", "work", "점검 · 수리 · 부품 대기"], ["conf", "확인 필요", "done", "수리 완료, 고객 확인 대기"], ["done", "처리 완료", "ok", "고객 확인까지 완료"]];
+  $("homeKpi").innerHTML = K.map(function (k) {
+    return '<button class="kpi c-' + k[2] + (S.home.grp === k[0] ? " on" : "") + (k[0] === "conf" && c.conf ? " hot" : "") + '" data-kg="' + k[0] + '"><span class="kl"><i></i>' + k[1] + '</span><span class="kn">' + c[k[0]] + '<small>건</small></span><span class="kc">' + k[3] + '</span></button>';
+  }).join("");
+
+  const conf = base.filter(function (t) { return WAIT_CONFIRM.indexOf(t.상태) >= 0; }).sort(function (a, b) { return b.seq - a.seq; });
+  $("homeAction").innerHTML = conf.length && !S.home.grp ? '<div class="actbox"><div class="acth">' + IC.check + '<b>결과 확인을 기다리는 신고 ' + conf.length + '건</b><span>장비가 정상인지 확인하고 결과를 알려 주세요.</span></div>' +
+    conf.map(function (t) {
+      return '<div class="actrow" data-open="' + t.seq + '">' + badge(t.상태) + '<span class="no">#' + t.seq + '</span><span class="t">' + esc(t.장비명) + '</span><span class="d">' + esc(t.수리내용 || t.고장원인 || "") + '</span><span class="sp"></span><span class="btn sm pri">결과 확인하기</span></div>';
+    }).join("") + '</div>' : "";
+
+  document.querySelectorAll("#homeScope button").forEach(function (b) { b.classList.toggle("on", b.dataset.s === S.home.scope); });
+  const wdb = $("homeWd"); wdb.hidden = !c.wd && S.home.grp !== "wd"; wdb.textContent = "회수한 신고 " + c.wd + "건"; wdb.classList.toggle("on", S.home.grp === "wd");
+  $("homeTitle").textContent = S.home.grp === "wd" ? "회수한 신고" : S.home.grp ? (K.find(function (k) { return k[0] === S.home.grp; })[1] + " 신고") : "신고 목록";
+
+  if (noMe) {
+    $("homeList").innerHTML = '<div class="card nome" style="grid-column:1/-1"><h3>내 신고만 모아 보려면 신고자 정보를 입력해 주세요</h3><p>처음 한 번만 입력하면 이 PC에 저장됩니다.</p>' +
+      '<div class="grid"><input id="nm_name" placeholder="이름"><input id="nm_uid" placeholder="사내 ID (예: juryoun)"><button class="btn pri" data-act="nomeSave" style="height:44px">저장</button></div><button class="link" data-s="all">전체 신고 보기</button></div>';
+    return;
+  }
+  const tm = terms(S.home.q);
+  const list = base.filter(function (t) {
+    if (S.home.grp && grpOf(t) !== S.home.grp) return false;
+    if (!S.home.grp && grpOf(t) === "wd") return false;
+    if (!tm.length) return true;
+    const k = [t.seq, t.장비명, t.장비ID, t.자산번호, locStr(t), t.상세위치, t.현상, t.신고자, t.고장내용].join(" ").toLowerCase();
+    return tm.every(function (x) { return k.indexOf(x) >= 0; });
+  }).sort(function (a, b) {
+    const o = {conf: 0, wait: 1, prog: 1, done: 2, wd: 3};
+    return (o[grpOf(a)] - o[grpOf(b)]) || (b.seq - a.seq);
+  });
+  if (!list.length) {
+    $("homeList").innerHTML = '<div class="card empty" style="grid-column:1/-1"><b>' + (tm.length || S.home.grp ? "조건에 맞는 신고가 없습니다" : "아직 신고 내역이 없습니다") + '</b>' + (tm.length || S.home.grp ? "검색어나 위 상태 필터를 바꿔 보세요." : "장비에 문제가 생기면 [고장 신고하기]를 눌러 주세요.") + '</div>';
+    return;
+  }
+  $("homeList").innerHTML = list.map(cardHtml).join("");
+}
+function cardHtml(t) {
+  const m = stOf(t), stage = m.stage, el = elapsed(t), lp = lastPne(t);
+  let segs = "";
+  for (let i = 0; i < 5; i++) segs += '<i class="' + (i <= stage ? "f" : "") + '"></i>';
+  const wd = t.회수 || {};
+  const msg = t.상태 === "회수" ? "회수한 신고입니다." + (wd.reason ? " 사유: " + wd.reason + (wd.comment ? " - " + wd.comment : "") : "")
+    : t.상태 === "회수요청" ? "회수 요청을 보냈습니다. 담당자가 확인한 뒤 처리합니다."
+    : t.상태 === "고장접수" ? "담당자가 신고 내용을 확인하고 있습니다." : (lp && lp.memo ? lp.memo : ST_DESC[t.상태]);
+  return '<article class="tc c-' + m.k + '" data-open="' + t.seq + '">' +
+    '<div class="tch">' + badge(t.상태) + '<span class="no">#' + t.seq + '</span>' + (t.긴급도 === "긴급" ? '<span class="urg">긴급</span>' : "") + (t.고객문의 && !isClosed(t) ? '<span class="tag pink">메시지 전달됨</span>' : "") +
+    '<span class="sp"></span><span class="age' + (!isClosed(t) && el >= 3 ? " late" : "") + '">' + (t.상태 === "회수" ? md(t.회수일 || wd.ts) + " 회수" : isClosed(t) ? (t.수리기간 || el) + "일 소요" : (el ? el + "일째" : "오늘 신고")) + '</span></div>' +
+    '<h3>' + esc(t.장비명) + '</h3>' +
+    '<div class="meta"><span>' + IC.pin + esc(locStr(t) || "위치 미입력") + '</span><span>' + IC.bolt + esc(t.현상 || "-") + (t.채널목록 ? " · " + esc(t.채널목록) : "") + '</span>' + (S.home.scope === "all" ? '<span>' + IC.user + esc(t.신고자 || "") + '</span>' : "") + '</div>' +
+    '<div class="prog">' + segs + '</div><div class="progl"><b>' + esc(t.상태 === "회수" ? "신고 회수 (" + STEPS[stage] : t.상태 === "회수요청" ? "회수 요청 중 (" + STEPS[stage] : stage === 3 && t.상태 === "수리불가" ? "수리 불가" : STEPS[stage]) + (t.상태 === "회수" || t.상태 === "회수요청" ? " 단계)" : " 단계") + '</b><span>' + (stage + 1) + ' / 5</span></div>' +
+    '<div class="last"><div class="lh"><span>PNE 안내</span><span>' + esc(lp ? String(lp.ts || "").slice(5, 16).replace("-", ".") : "") + '</span></div><p>' + esc(msg) + '</p></div>' +
+    (WAIT_CONFIRM.indexOf(t.상태) >= 0 ? '<div class="cta">' + IC.check + '수리 결과 확인하기</div>' : "") +
+    (t.상태 === "고장접수" && canWd(t) && !S.admin ? '<div class="cta" style="background:#f6f3ff;color:#6d28d9">잘못 신고했다면 담당자 접수 전까지 바로 회수할 수 있습니다</div>' : "") +
+    '</article>';
+}
+
+/* ---------- detail drawer ---------- */
+function openDetail(seq) {
+  if (!find(seq)) return;
+  S.cur = seq;
+  S.dtab = S.admin ? "edit" : "cust";
+  renderDetail();
+  $("drawer").hidden = false;
+  document.body.style.overflow = "hidden";
+  $("dwp").scrollTop = 0;
+}
+function closeDw() { $("drawer").hidden = true; document.body.style.overflow = ""; S.cur = null; }
+function renderDetail() {
+  const t = find(S.cur);
+  if (!t) return;
+  const head = '<div class="dwh"><div class="dwt"><span class="no">#' + t.seq + '</span>' + badge(t.상태, S.admin) + (t.긴급도 === "긴급" ? '<span class="urg">긴급</span>' : "") + (t.신규장비 ? '<span class="tag blue">직접등록 장비</span>' : "") +
+    '<span class="sp"></span><button class="btn sm" data-act="print">결과서 인쇄</button><button class="x" data-act="closeDw" title="닫기">' + IC.x + '</button></div>' +
+    '<h2>' + esc(t.장비명) + '</h2><div class="meta"><span>' + IC.pin + esc(locStr(t) || "-") + '</span><span>' + IC.user + esc(t.신고자 || "") + (t.부서 ? " · " + esc(t.부서) : "") + '</span><span>' + IC.cal + '발생 ' + esc(t.발생일 || "") + " " + esc(t.발생시각 || "") + '</span></div>' +
+    (S.admin ? '<div class="tabs"><button data-dt="edit" class="' + (S.dtab === "edit" ? "on" : "") + '">처리 입력</button><button data-dt="cust" class="' + (S.dtab === "cust" ? "on" : "") + '">고객 화면 미리보기</button><button data-dt="hist" class="' + (S.dtab === "hist" ? "on" : "") + '">처리 이력</button></div>' : "") + '</div>';
+  let body = "";
+  if (!S.admin || S.dtab === "cust") body = custDetail(t, S.admin);
+  else if (S.dtab === "hist") body = '<div class="card"><h3 style="margin-bottom:16px">처리 이력</h3>' + histHtml(t) + '</div>';
+  else body = adminEdit(t);
+  $("dwp").innerHTML = head + '<div class="dwb">' + body + '</div>';
+}
+function stepDates(t) {
+  const h = t.history || [];
+  const f = function (arr) { const x = h.find(function (e) { return arr.indexOf(e.st) >= 0 && !isCustEntry(t, e); }); return x ? x.ts : ""; };
+  return [t.등록일시 || t.발생일, t.접수일 || f(["접수완료"]), f(["점검중", "부품대기"]), t.수리종료일 || f(["수리완료", "수리불가"]), (t.고객확인 && t.고객확인.ts) || ""];
+}
+function custDetail(t, preview) {
+  const m = stOf(t), stage = m.stage, d = stepDates(t), el = elapsed(t);
+  let h = '<div class="card stbox c-' + m.k + '"><div class="sth"><div>' + badge(t.상태, false, true) + '<h4>' + esc(ST_DESC[t.상태] || "") + '</h4></div>' +
+    '<div class="el">' + (isClosed(t) ? "처리 기간" : "경과") + '<b>' + (isClosed(t) ? (t.수리기간 || el) : el) + '일</b></div></div><div class="stepper">';
+  STEPS.forEach(function (s, i) {
+    const cls = (i < stage || stage === 4) ? "done" : (i === stage ? "cur" : "");
+    h += '<div class="stp ' + cls + '"><span class="dot">' + (cls === "done" ? IC.check : (i + 1)) + '</span><b>' + esc(i === 3 && t.상태 === "수리불가" ? "수리 불가" : s) + '</b><small>' + (md(d[i]) || "&nbsp;") + '</small></div>';
+  });
+  h += '</div></div>';
+  h += wdStatusCard(t, preview);
+  if (WAIT_CONFIRM.indexOf(t.상태) >= 0) {
+    h += '<div class="card confirm"><h3>수리 결과를 확인해 주세요</h3><p>장비가 정상 동작하면 [확인 완료]를, 문제가 남아 있으면 이유를 적고 [재점검 요청]을 눌러 주세요.' + (preview ? " (미리보기에서는 누를 수 없습니다)" : "") + '</p>' +
+      '<textarea id="cf_c" rows="2" placeholder="의견을 남겨 주세요 (재점검 요청 시 필수)"' + (preview ? " disabled" : "") + '></textarea>' +
+      '<div class="row"><button class="btn lg warn" data-act="redo"' + (preview ? " disabled" : "") + '>재점검 요청</button><button class="btn lg ok" data-act="okc"' + (preview ? " disabled" : "") + '>' + IC.check + '정상입니다, 확인 완료</button></div></div>';
+  }
+  const rows = [["접수 내용", t.접수내용], ["점검 내용", t.점검내용], ["고장 원인", t.고장원인], ["수리 내용", t.수리내용], ["수리 유형", t.수리유형], ["교체 부품", t.고장부품], ["수리 종료일", t.수리종료일]].filter(function (r) { return r[1]; });
+  h += '<div class="card"><div class="ch"><h3>PNE 처리 내용</h3></div>' + (rows.length ? '<div class="pl">' + rows.map(function (r) { return '<div class="pr"><b>' + r[0] + '</b><div>' + esc(r[1]) + '</div></div>'; }).join("") + '</div>' : '<div class="empty" style="padding:20px">아직 등록된 처리 내용이 없습니다. 담당자가 확인하는 대로 이곳에 표시됩니다.</div>') + '</div>';
+  if (t.고객확인 && t.고객확인.ts) {
+    const c = t.고객확인;
+    h += '<div class="card"><div class="ch"><h3>고객 확인</h3></div><div class="pl"><div class="pr"><b>결과</b><div>' + esc(c.result || "확인완료") + '</div></div><div class="pr"><b>확인자 · 일시</b><div>' + esc((c.by || "") + " · " + (c.ts || "")) + '</div></div>' + (c.comment ? '<div class="pr"><b>의견</b><div>' + esc(c.comment) + '</div></div>' : "") + '</div></div>';
+  }
+  h += '<div class="card"><div class="ch"><h3>신고 내용</h3></div><div class="pl">' +
+    [["현상", t.현상], ["긴급도", t.긴급도], ["발생 일시", [t.발생일, t.발생시각].filter(Boolean).join(" ")], ["채널", t.채널목록 ? t.채널목록 + (t.채널수 ? " (" + t.채널수 + "채널)" : "") : ""], ["상세 내용", t.고장내용], ["신고자", [t.신고자, t.신고자ID ? "(" + t.신고자ID + ")" : "", t.연락처].filter(Boolean).join(" ")]]
+      .filter(function (r) { return r[1]; }).map(function (r) { return '<div class="pr"><b>' + r[0] + '</b><div>' + esc(r[1]) + '</div></div>'; }).join("") + '</div></div>';
+  h += '<div class="card"><div class="ch"><h3>장비 · 위치</h3></div><div class="pl">' +
+    [["장비명", t.장비명 + (t.모델명 ? " / " + t.모델명 : "")], ["장비ID", t.장비ID], ["자산번호", t.자산번호], ["위치", ["대전", t.동, t.층, t.호, t.라인].filter(Boolean).join(" · ") + (t.위치변경 ? "  (등록 위치와 다름, 이설 가능성)" : "")], ["상세 위치", t.상세위치], ["장비관리자", t.장비관리자]]
+      .filter(function (r) { return r[1]; }).map(function (r) { return '<div class="pr"><b>' + r[0] + '</b><div>' + esc(r[1]) + '</div></div>'; }).join("") + '</div></div>';
+  if (!isFinal(t) && !preview) {
+    h += '<div class="card"><div class="ch"><h3>담당자에게 추가 내용 전달</h3><p>증상이 바뀌었거나 알릴 내용이 있으면 남겨 주세요. 담당자 화면에 바로 표시됩니다.</p></div><textarea id="cm_t" rows="2" placeholder="예: 오늘 오전부터 CH3도 같은 알람이 뜹니다."></textarea><div class="right"><button class="btn pri" data-act="sendMsg">전달하기</button></div></div>';
+  }
+  h += wdOfferCard(t, preview);
+  h += '<div class="card"><div class="ch"><h3>진행 이력</h3></div>' + histHtml(t) + '</div>';
+  return h;
+}
+/* ---------- 신고 회수 ---------- */
+function wdInfo(t) {
+  const w = t.회수 || {};
+  return '<div class="wdinfo">' + [["회수 사유", w.reason], ["상세 사유", w.comment], ["요청자", w.by], ["요청 일시", w.ts], ["요청 당시 단계", w.prev ? (ST_LABEL[w.prev] || w.prev) : ""], ["회수 처리", w.doneBy ? w.doneBy + " · " + (w.doneTs || "") : ""]]
+    .filter(function (r) { return r[1]; }).map(function (r) { return '<b>' + r[0] + '</b><div>' + esc(r[1]) + '</div>'; }).join("") + '</div>';
+}
+function wdStatusCard(t, preview) {
+  if (t.상태 === "회수요청") {
+    return '<div class="card wdbox"><h3>' + badge("회수요청") + '회수 요청을 보냈습니다</h3><p>이미 담당자가 접수한 신고라서 담당자가 확인한 뒤 회수됩니다. 회수가 끝나기 전까지는 요청을 취소할 수 있습니다.</p>' + wdInfo(t) +
+      (!preview && canWd(t) ? '<div class="row"><button class="btn" data-act="wdCancel">회수 요청 취소 (계속 처리)</button></div>' : "") + '</div>';
+  }
+  if (t.상태 === "회수") {
+    return '<div class="card wdbox gray"><h3>' + badge("회수") + '회수된 신고입니다</h3><p>이 신고는 더 이상 처리되지 않습니다. 같은 고장이 다시 생기면 [다시 접수하기]로 이 신고를 되살릴 수 있습니다.</p>' + wdInfo(t) +
+      (!preview && canWd(t) ? '<div class="row"><button class="btn pri" data-act="reopen">다시 접수하기</button></div>' : "") + '</div>';
+  }
+  return "";
+}
+function wdOfferCard(t, preview) {
+  if (preview) return "";
+  const now = WD_NOW.indexOf(t.상태) >= 0, req = WD_REQ.indexOf(t.상태) >= 0;
+  if (!now && !req) return "";
+  if (!canWd(t)) return '<div class="card wdcard"><div class="wdh"><div><h3>신고 회수</h3><p>신고자 본인(' + esc(t.신고자 || "") + ')만 회수할 수 있습니다.</p></div></div></div>';
+  return '<div class="card wdcard"><div class="wdh"><div><h3>신고 회수</h3><p>' +
+    (now ? "담당자가 아직 접수하지 않았습니다. 지금 회수하면 바로 취소됩니다." : "담당자가 이미 접수한 신고입니다. 회수를 요청하면 담당자가 확인한 뒤 회수합니다.") +
+    '</p></div><button class="btn wd" data-act="wdOpen">' + (now ? "신고 회수하기" : "회수 요청하기") + '</button></div></div>';
+}
+function wdModal(seq, mode) {
+  const t = find(seq);
+  if (!t) return;
+  S.wd = {seq: seq, mode: mode, reason: ""};
+  const title = {now: "신고를 회수할까요?", req: "신고 회수를 요청할까요?", adm: "관리자 회수 처리"}[mode];
+  const desc = {
+    now: "담당자가 접수하기 전이라 바로 회수됩니다. 회수한 신고는 [내 신고 현황 → 회수한 신고]에서 다시 볼 수 있고, 필요하면 다시 접수할 수 있습니다.",
+    req: "이미 접수된 신고입니다. 담당자가 확인한 뒤 회수되며, 그 전까지는 요청을 취소할 수 있습니다.",
+    adm: "고객 요청(전화·메일 등)으로 담당자가 직접 회수합니다. 처리 이력에 담당자 이름으로 남습니다."
+  }[mode];
+  openModal('<h3>' + title + '</h3><p>#' + t.seq + ' ' + esc(t.장비명) + ' · ' + esc(t.현상 || "") + '</p><p style="margin-top:6px">' + desc + '</p>' +
+    '<div class="rsn" id="wdRsn">' + WD_REASONS.map(function (r) { return '<button type="button" data-act="wdR" data-r="' + esc(r) + '">' + esc(r) + '</button>'; }).join("") + '</div>' +
+    '<textarea id="wd_c" rows="2" placeholder="상세 사유 (기타 선택 시 필수)"></textarea>' +
+    '<div class="acts"><button class="btn" data-act="closeModal">닫기</button><button class="btn wdp" data-act="wdGo">' + (mode === "req" ? "회수 요청" : "회수하기") + '</button></div>', true);
+}
+async function wdGo(btn) {
+  const w = S.wd || {}, c = ($("wd_c") || {}).value ? $("wd_c").value.trim() : "";
+  if (!w.reason) { toast("회수 사유를 골라 주세요.", "err"); return; }
+  if (w.reason === "기타" && !c) { toast("기타를 고르셨다면 상세 사유를 적어 주세요.", "err"); $("wd_c").focus(); return; }
+  setBusy(btn, true, "저장 중...");
+  let res = "";
+  try {
+    const adm = w.mode === "adm", by = adm ? (S.cfg.admin || "PNE") : (me().name || (find(w.seq) || {}).신고자 || "고객");
+    await mutate(w.seq, function (t) {
+      const prev = t.상태, info = {ts: nowStr(), by: by, reason: w.reason, comment: c, prev: prev};
+      const rs = w.reason + (c ? " - " + c : "");
+      if (adm || WD_NOW.indexOf(prev) >= 0) {
+        if (isFinal(t) || WAIT_CONFIRM.indexOf(prev) >= 0) { toast("이미 처리가 끝난 신고라 회수할 수 없습니다.", "err"); return false; }
+        if (prev === "회수요청" && t.회수) info.prev = t.회수.prev;
+        info.doneBy = by; info.doneTs = info.ts;
+        t.회수 = info; t.회수일 = today(); t.상태 = "회수"; t.고객문의 = false;
+        t.history.push(adm ? {ts: info.ts, st: "회수", by: by, memo: "고객 요청으로 신고를 회수 처리했습니다. 사유: " + rs}
+                           : {ts: info.ts, st: "회수", by: by, memo: "신고를 회수했습니다. 사유: " + rs, kind: "cust"});
+        res = "now";
+      } else if (WD_REQ.indexOf(prev) >= 0) {
+        t.회수 = info; t.상태 = "회수요청"; t.고객문의 = true;
+        t.history.push({ts: info.ts, st: "회수요청", by: by, memo: "신고 회수를 요청했습니다. 사유: " + rs, kind: "cust"});
+        res = "req";
+      } else { toast("지금 상태에서는 회수할 수 없습니다.", "err"); return false; }
+    });
+    if (!res) { setBusy(btn, false); return; }
+    closeModal();
+    toast(res === "now" ? "신고를 회수했습니다." : (w.mode === "now" ? "그사이 담당자가 접수해서 회수 요청으로 보냈습니다." : "회수 요청을 보냈습니다."), "ok");
+    refreshViews(true);
+  } catch (err) { toast("저장 실패: " + err.message, "err"); setBusy(btn, false); }
+}
+async function wdCancel(btn) {
+  if (!confirm("회수 요청을 취소하고 계속 처리받을까요?")) return;
+  setBusy(btn, true, "저장 중...");
+  try {
+    const by = me().name || (find(S.cur) || {}).신고자 || "고객";
+    await mutate(S.cur, function (t) {
+      if (t.상태 !== "회수요청") { toast("이미 처리된 요청입니다.", "err"); return false; }
+      t.상태 = (t.회수 && t.회수.prev) || "접수완료"; t.회수 = null;
+      t.history.push({ts: nowStr(), st: t.상태, by: by, memo: "회수 요청을 취소했습니다. 계속 처리해 주세요.", kind: "cust"});
+    });
+    toast("회수 요청을 취소했습니다.", "ok");
+    refreshViews(true);
+  } catch (err) { toast("저장 실패: " + err.message, "err"); setBusy(btn, false); }
+}
+async function wdDecide(ok, btn) {
+  const r = ($("a_wdr") || {}).value ? $("a_wdr").value.trim() : "";
+  if (!ok && !r) { toast("반려 사유를 적어 주세요. 고객 화면에 표시됩니다.", "err"); $("a_wdr").focus(); return; }
+  setBusy(btn, true, "저장 중...");
+  try {
+    const by = S.cfg.admin || "PNE";
+    await mutate(S.cur, function (t) {
+      if (t.상태 !== "회수요청") { toast("이미 처리된 요청입니다.", "err"); return false; }
+      t.고객문의 = false;
+      if (ok) {
+        t.상태 = "회수"; t.회수일 = today();
+        t.회수 = Object.assign({}, t.회수 || {}, {doneBy: by, doneTs: nowStr()});
+        t.history.push({ts: nowStr(), st: "회수", by: by, memo: "회수 요청을 승인해 신고를 회수했습니다." + (r ? " " + r : "")});
+      } else {
+        t.상태 = (t.회수 && t.회수.prev) || "접수완료"; t.회수 = null;
+        t.history.push({ts: nowStr(), st: t.상태, by: by, memo: "회수 요청을 반려했습니다: " + r, kind: "wdrej"});
+      }
+    });
+    toast(ok ? "회수를 승인했습니다." : "회수 요청을 반려했습니다.", "ok");
+    refreshViews(true);
+  } catch (err) { toast("저장 실패: " + err.message, "err"); setBusy(btn, false); }
+}
+async function reopen(btn) {
+  if (!confirm("회수했던 신고를 다시 접수할까요? 접수 대기 상태로 돌아갑니다.")) return;
+  setBusy(btn, true, "저장 중...");
+  try {
+    const by = S.admin ? (S.cfg.admin || "PNE") : (me().name || (find(S.cur) || {}).신고자 || "고객");
+    await mutate(S.cur, function (t) {
+      if (t.상태 !== "회수") { toast("회수된 신고가 아닙니다.", "err"); return false; }
+      t.상태 = "고장접수"; t.회수 = null; t.회수일 = "";
+      const e = {ts: nowStr(), st: "고장접수", by: by, memo: "회수했던 신고를 다시 접수했습니다.", re: true};
+      if (!S.admin) e.kind = "cust";
+      t.history.push(e);
+    });
+    toast("다시 접수했습니다.", "ok");
+    refreshViews(true);
+  } catch (err) { toast("저장 실패: " + err.message, "err"); setBusy(btn, false); }
+}
+function histLabel(t, h) {
+  if (isCustEntry(t, h)) {
+    if (h.kind === "msg") return "고객 메시지";
+    if (h.re) return "다시 접수";
+    if (h.st === "회수") return "신고 회수";
+    if (h.st === "회수요청") return "회수 요청";
+    if (h.st === "고장접수") return "고장 신고";
+    if (h.st === "확인완료") return "고객 확인 완료";
+    if (h.st === "재점검요청") return "고객 재점검 요청";
+    if (/회수 요청을 취소/.test(h.memo || "")) return "회수 요청 취소";
+    return "고객";
+  }
+  if (h.kind === "reply") return "PNE 안내";
+  if (h.kind === "edit") return "처리 내용 업데이트";
+  if (h.kind === "wdrej") return "회수 요청 반려";
+  if (h.re) return "다시 접수";
+  if (h.st === "회수") return "회수 처리";
+  return ST_LABEL[h.st] || h.st || "";
+}
+function histHtml(t) {
+  const hs = (t.history || []).slice().reverse();
+  if (!hs.length) return '<div class="mut">이력이 없습니다.</div>';
+  return '<ol class="tl">' + hs.map(function (h) {
+    const cu = isCustEntry(t, h), k = (ST[h.st] || {}).k || "fail";
+    return '<li class="c-' + k + (cu ? " cu" : "") + '"><i></i><div style="flex:1;min-width:0"><div class="tlh"><b>' + esc(histLabel(t, h)) + '</b><span>' + esc(h.by || "") + '</span><time>' + esc(h.ts || "") + '</time></div>' + (h.memo ? '<p>' + esc(h.memo) + '</p>' : "") + '</div></li>';
+  }).join("") + '</ol>';
+}
+async function custConfirm(ok, btn) {
+  const c = ($("cf_c") || {}).value || "";
+  if (!ok && !c.trim()) { toast("재점검이 필요한 이유를 적어 주세요.", "err"); $("cf_c").focus(); return; }
+  setBusy(btn, true, "저장 중...");
+  try {
+    const by = me().name || (find(S.cur) || {}).신고자 || "고객";
+    await mutate(S.cur, function (t) {
+      if (WAIT_CONFIRM.indexOf(t.상태) < 0) { toast("이미 처리된 신고입니다.", "err"); return false; }
+      t.고객확인 = {ts: nowStr(), by: by, comment: c.trim(), result: ok ? "확인완료" : "재점검요청"};
+      t.상태 = ok ? "확인완료" : "재점검요청";
+      if (!ok) t.고객문의 = true;
+      t.history.push({ts: nowStr(), st: t.상태, by: by, memo: c.trim() || (ok ? "정상 동작을 확인했습니다." : ""), kind: "cust"});
+    });
+    toast(ok ? "확인 완료되었습니다. 감사합니다." : "재점검 요청이 전달되었습니다.", "ok");
+    refreshViews(true);
+  } catch (err) { toast("저장 실패: " + err.message, "err"); setBusy(btn, false); }
+}
+async function sendMsg(btn) {
+  const v = $("cm_t").value.trim();
+  if (!v) { toast("전달할 내용을 적어 주세요.", "err"); return; }
+  setBusy(btn, true, "전달 중...");
+  try {
+    const by = me().name || (find(S.cur) || {}).신고자 || "고객";
+    await mutate(S.cur, function (t) { t.고객문의 = true; t.history.push({ts: nowStr(), st: t.상태, by: by, memo: v, kind: "msg"}); });
+    toast("담당자에게 전달했습니다.", "ok");
+    refreshViews(true);
+  } catch (err) { toast("전달 실패: " + err.message, "err"); setBusy(btn, false); }
+}
+function refreshViews(detail) {
+  renderBadges();
+  if (S.view === "home") renderHome();
+  if (S.view === "admin") renderAdmin();
+  if (S.view === "report" && S.step === 1) renderMatrix();
+  if (detail && !$("drawer").hidden) renderDetail();
+}
+
+/* ---------- admin ---------- */
+function askPin(next) {
+  if (FB.on) {
+    if (FB.role === "admin") { enterAdmin(next); return; }
+    openModal('<h3>관리자 기기 등록</h3><p>이 PC(브라우저)는 아직 관리자 기기로 등록되어 있지 않습니다. 비밀번호 없이, 아래 <b>기기 ID</b>를 Firebase 콘솔에 한 번만 등록하면 이 PC에서 계속 관리자 화면을 쓸 수 있습니다.</p>' +
+      '<div class="f" style="margin-top:14px"><span>이 PC의 기기 ID</span><input id="uidIn" readonly value="' + esc(fbUid()) + '" style="font-family:monospace"></div>' +
+      '<ol class="mut small" style="margin:12px 0 0 18px;line-height:1.7"><li>[기기 ID 복사]를 누릅니다.</li><li>Firebase 콘솔 &gt; Firestore Database &gt; 데이터 &gt; <b>roles</b> 컬렉션에 문서를 추가합니다.</li><li>문서 ID에 복사한 기기 ID를 붙여 넣고, 필드 <b>role</b>(string) = <b>admin</b> 으로 저장합니다.</li><li>이 화면에서 [등록 확인]을 누릅니다.</li></ol>' +
+      '<div class="acts"><button class="btn" data-act="closeModal">취소</button><button class="btn" data-act="copyUid">기기 ID 복사</button><button class="btn pri" data-act="fbAdmGo" id="adm_go" data-next="' + esc(next || "admin") + '">등록 확인</button></div>');
+    return;
+  }
+  openModal('<h3>관리자 로그인</h3><p>PNE 담당자용 화면입니다. PIN을 입력하세요.</p><div class="f" style="margin-top:16px"><input id="pinIn" type="password" placeholder="PIN" data-next="' + esc(next || "admin") + '"></div><div class="acts"><button class="btn" data-act="closeModal">취소</button><button class="btn pri" data-act="pinGo">로그인</button></div>');
+}
+function pinGo() {
+  const el = $("pinIn");
+  if (el.value !== String(S.cfg.pin || "pne1234")) { toast("PIN이 맞지 않습니다.", "err"); el.select(); return; }
+  const nx = el.dataset.next || "admin";
+  S.admin = true; sessionStorage.setItem("djlges_admin", "1");
+  closeModal(); renderMe(); renderBadges(); setView(nx);
+  toast("관리자 모드로 전환했습니다.", "ok");
+}
+const AK = [
+  ["new", "신규 접수", "new", function (t) { return t.상태 === "고장접수"; }],
+  ["prog", "처리 중", "work", function (t) { return ["접수완료", "점검중", "재점검요청"].indexOf(t.상태) >= 0; }],
+  ["part", "부품 대기", "part", function (t) { return t.상태 === "부품대기"; }],
+  ["conf", "고객확인 대기", "done", function (t) { return WAIT_CONFIRM.indexOf(t.상태) >= 0; }],
+  ["wdr", "회수 요청", "wdr", function (t) { return t.상태 === "회수요청"; }],
+  ["msg", "고객 메시지", "redo", function (t) { return !!t.고객문의 && !isFinal(t); }],
+  ["urg", "긴급 미완료", "new", function (t) { return t.긴급도 === "긴급" && !isClosed(t); }],
+  ["late", "3일 이상 경과", "fail", function (t) { return !isClosed(t) && elapsed(t) >= 3; }]
+];
+function renderAdmin() {
+  const T = S.tickets;
+  const open = T.filter(function (t) { return !isClosed(t); }).length, wdn = T.filter(function (t) { return t.상태 === "회수"; }).length;
+  const done = T.filter(function (t) { return isClosed(t) && t.상태 !== "회수" && t.수리기간; });
+  const avg = done.length ? (done.reduce(function (s, t) { return s + Number(t.수리기간 || 0); }, 0) / done.length).toFixed(1) : "-";
+  $("admSub").textContent = "전체 " + T.length + "건 · 미완료 " + open + "건 · 회수 " + wdn + "건 · 평균 수리기간 " + avg + "일 · " + (FB.on ? "Firebase" : gasUrl() ? "공유 모드" : "로컬 모드");
+  $("admKpi").innerHTML = AK.map(function (k) {
+    const n = T.filter(k[3]).length;
+    return '<button class="kpi c-' + k[2] + (S.af.kpi === k[0] ? " on" : "") + (n && ["new", "msg", "urg", "wdr"].indexOf(k[0]) >= 0 ? " hot" : "") + '" data-ak="' + k[0] + '"><span class="kl"><i></i>' + k[1] + '</span><span class="kn">' + n + '<small>건</small></span></button>';
+  }).join("");
+  const stSel = $("a_fst"), bSel = $("a_fbld");
+  stSel.innerHTML = '<option value="">전체 상태</option>' + ST_ALL.map(function (s) { return '<option' + (S.af.st === s ? " selected" : "") + '>' + s + '</option>'; }).join("");
+  const blds = Array.from(new Set(T.map(function (t) { return t.동 || ""; }).filter(Boolean))).sort();
+  bSel.innerHTML = '<option value="">전체 동</option>' + blds.map(function (b) { return '<option' + (S.af.bld === b ? " selected" : "") + '>' + esc(b) + '</option>'; }).join("");
+  $("a_sort").value = S.af.sort;
+  const kf = AK.find(function (k) { return k[0] === S.af.kpi; });
+  const tm = terms(S.af.q);
+  let L = T.filter(function (t) {
+    if (kf && !kf[3](t)) return false;
+    if (S.af.st && t.상태 !== S.af.st) return false;
+    if (S.af.bld && t.동 !== S.af.bld) return false;
+    if (tm.length) {
+      const k = [t.seq, t.장비명, t.장비ID, t.자산번호, t.신고자, t.신고자ID, locStr(t), t.현상, t.고장내용, t.장비관리자].join(" ").toLowerCase();
+      if (!tm.every(function (x) { return k.indexOf(x) >= 0; })) return false;
+    }
+    return true;
+  });
+  L.sort(function (a, b) {
+    if (S.af.sort === "urg") return ((b.긴급도 === "긴급" && !isClosed(b)) - (a.긴급도 === "긴급" && !isClosed(a))) || (isClosed(a) - isClosed(b)) || (b.seq - a.seq);
+    if (S.af.sort === "age") return (isClosed(a) - isClosed(b)) || (elapsed(b) - elapsed(a));
+    return b.seq - a.seq;
+  });
+  if (!L.length) { $("admTbl").innerHTML = '<tbody><tr><td><div class="empty">조건에 맞는 신고가 없습니다.</div></td></tr></tbody>'; return; }
+  $("admTbl").innerHTML = '<thead><tr><th>번호</th><th>상태</th><th>장비</th><th>위치</th><th>현상</th><th>신고자</th><th>발생일</th><th class="r">경과</th><th>최근 처리</th></tr></thead><tbody>' +
+    L.map(function (t) {
+      const el = elapsed(t), lp = lastPne(t);
+      return '<tr data-open="' + t.seq + '" class="' + (t.상태 === "고장접수" ? "nw" : "") + '"' + (t.상태 === "회수" ? ' style="opacity:.6"' : "") + '><td><b>#' + t.seq + '</b></td><td>' + badge(t.상태, true) + (t.긴급도 === "긴급" ? ' <span class="urg">긴급</span>' : "") + (t.고객문의 && !isFinal(t) ? ' <span class="tag pink">고객 메시지</span>' : "") + '</td>' +
+        '<td><div class="nm">' + esc(t.장비명) + (t.신규장비 ? ' <span class="tag blue">직접등록</span>' : "") + '</div><div class="sub">' + esc([t.모델명, t.장비ID].filter(Boolean).join(" · ")) + '</div></td>' +
+        '<td>' + esc([t.동, t.층].filter(Boolean).join(" ")) + '<div class="sub">' + esc([t.호, t.라인, t.상세위치].filter(Boolean).join(" · ")).slice(0, 40) + '</div></td>' +
+        '<td>' + esc(t.현상 || "") + '<div class="sub">' + esc(t.채널목록 || "") + '</div></td><td>' + esc(t.신고자 || "") + '<div class="sub">' + esc(t.부서 || t.신고자ID || "") + '</div></td>' +
+        '<td>' + esc(t.발생일 || "") + '</td><td class="r"><b style="color:' + (!isClosed(t) && el >= 3 ? "var(--red)" : "inherit") + '">' + el + '일</b></td>' +
+        '<td><div class="clip">' + esc(lp ? lp.memo || "" : "") + '</div><div class="sub">' + esc(lp ? lp.ts : "") + '</div></td></tr>';
+    }).join("") + '</tbody>';
+}
+const QK = [
+  ["recv", "접수 처리", "recv", "접수일 · 접수 문구 입력"],
+  ["chk", "점검 시작", "work", "상태: 점검중"],
+  ["part", "부품 대기", "part", "상태: 부품대기"],
+  ["done", "수리 완료", "done", "수리 내용 필수"],
+  ["fail", "수리 불가", "fail", "고장 원인 필수"]
+];
+const QUICK = {
+  recv: {to: "접수완료", apply: function (t) { if (!t.접수일) t.접수일 = today(); if (!t.접수내용) t.접수내용 = "접수되었습니다. 담당자가 확인 후 점검 일정을 안내드리겠습니다. -PNE-"; }, memo: function (t) { return t.접수내용; }},
+  chk: {to: "점검중", apply: function (t) { if (!t.접수일) t.접수일 = today(); }, memo: function (t) { return t.점검내용 || "담당자가 점검을 시작했습니다."; }},
+  part: {to: "부품대기", apply: function () {}, memo: function (t) { return "교체 부품 수급을 기다리고 있습니다." + (t.고장부품 ? " (" + t.고장부품 + ")" : ""); }},
+  done: {to: "수리완료", need: ["수리내용", "a_fix", "수리 내용"], apply: function (t) { if (!t.수리종료일) t.수리종료일 = today(); }, memo: function (t) { return t.수리내용 + "\n장비 상태를 확인하고 결과를 알려 주세요."; }},
+  fail: {to: "수리불가", need: ["고장원인", "a_cause", "고장 원인"], apply: function (t) { if (!t.수리종료일) t.수리종료일 = today(); }, memo: function (t) { return t.고장원인; }}
+};
+function nextQuick(st) { return {"고장접수": "recv", "접수완료": "chk", "점검중": "done", "부품대기": "done", "재점검요청": "done"}[st] || ""; }
+function adminEdit(t) {
+  const ta = function (id, label, val, rows, tpl) {
+    return '<div class="f"><span class="fl">' + label + (tpl ? '<select class="tpl" data-tpl="' + id + '"><option value="">+ 자주 쓰는 문구</option>' + TPL[tpl].map(function (x) { return '<option>' + esc(x) + '</option>'; }).join("") + '</select>' : "") + '</span><textarea id="' + id + '" rows="' + (rows || 3) + '">' + esc(val || "") + '</textarea></div>';
+  };
+  const inp = function (id, label, val, type) { return '<label class="f"><span>' + label + '</span><input id="' + id + '" type="' + (type || "text") + '" value="' + esc(val == null ? "" : val) + '"></label>'; };
+  const sel = function (id, label, val, arr) { return '<label class="f"><span>' + label + '</span><select id="' + id + '">' + arr.map(function (x) { return '<option value="' + esc(x) + '"' + (String(x) === String(val || "") ? " selected" : "") + '>' + esc(x || "선택 안 함") + '</option>'; }).join("") + '</select></label>'; };
+  const nx = nextQuick(t.상태);
+  let h = "";
+  if (t.고객문의 && !isFinal(t)) {
+    const cm = (t.history || []).filter(function (x) { return isCustEntry(t, x) && x.st !== "고장접수"; }).slice(-3).reverse();
+    h += '<div class="note pink" style="margin:0 0 14px"><b>고객이 남긴 메시지가 있습니다</b>' + cm.map(function (x) { return '<div>· ' + esc(x.memo || histLabel(t, x)) + ' <span class="mut small">' + esc(x.ts) + '</span></div>'; }).join("") + '<div class="small">답변을 보내거나 저장하면 확인 처리됩니다.</div></div>';
+  }
+  if (t.상태 === "회수요청") {
+    h += '<div class="card wdbox"><h3>' + badge("회수요청") + '고객이 신고 회수를 요청했습니다</h3><p>승인하면 신고가 회수되어 처리가 끝납니다. 반려하면 요청 전 상태(' + esc(ST_LABEL[(t.회수 || {}).prev] || "접수 완료") + ')로 돌아가고, 반려 사유가 고객 화면에 표시됩니다.</p>' + wdInfo(t) +
+      '<textarea id="a_wdr" rows="2" style="margin-top:12px" placeholder="고객에게 남길 말 (반려 시 필수) 예: 이미 부품을 교체 중이라 완료 후 확인 부탁드립니다."></textarea>' +
+      '<div class="row"><button class="btn warn" data-act="wdRej">반려 · 계속 처리</button><button class="btn wdp" data-act="wdOk">회수 승인</button></div></div>';
+  }
+  if (t.상태 === "회수") {
+    h += '<div class="card wdbox gray"><h3>' + badge("회수") + '회수된 신고입니다</h3>' + wdInfo(t) + '<div class="row"><button class="btn" data-act="reopen">다시 접수로 되돌리기</button></div></div>';
+  }
+  h += '<div class="card"><div class="ch"><h3>빠른 처리</h3><p>누르면 날짜와 기본 문구가 채워지고 바로 저장됩니다. 강조된 버튼이 다음 단계입니다.</p></div><div class="quick">' +
+    QK.map(function (q) { return '<button type="button" class="c-' + q[2] + (q[0] === nx ? " nx" : "") + '" data-q="' + q[0] + '">' + q[1] + '<small>' + q[3] + '</small></button>'; }).join("") + '</div>' +
+    (!isFinal(t) && WAIT_CONFIRM.indexOf(t.상태) < 0 ? '<div class="wdline">고객이 전화나 메일로 신고 취소를 요청했나요?<button class="btn sm wd" data-act="wdOpen">신고 회수 처리</button></div>' : "") + '</div>';
+  h += '<div class="card"><div class="ch"><h3>고객 신고 내용</h3></div><div class="pl">' +
+    [["현상 · 긴급도", (t.현상 || "") + " · " + (t.긴급도 || "")], ["채널", t.채널목록 ? t.채널목록 + " (" + (t.채널수 || 0) + "채널)" : ""], ["상세 내용", t.고장내용], ["상세 위치", [t.호, t.라인, t.상세위치].filter(Boolean).join(" · ") + (t.위치변경 ? "  [등록 위치와 다름 · 이설 확인]" : "")], ["연락처", [t.신고자, t.신고자ID, t.연락처, t.부서].filter(Boolean).join(" / ")], ["장비", [t.장비ID, t.자산번호 ? "자산 " + t.자산번호 : "", t.장비관리자 ? "관리자 " + t.장비관리자 : ""].filter(Boolean).join(" · ")]]
+      .filter(function (r) { return r[1]; }).map(function (r) { return '<div class="pr"><b>' + r[0] + '</b><div>' + esc(r[1]) + '</div></div>'; }).join("") + '</div></div>';
+  h += '<div class="card"><div class="ch"><h3>처리 내용</h3><p>이 칸의 내용은 고객 화면에 그대로 표시됩니다.</p></div>' +
+    '<div class="grid g3">' + sel("a_st", "상태", t.상태, ST_ALL) + inp("a_rdate", "접수일", t.접수일, "date") + inp("a_end", "수리 종료일", t.수리종료일, "date") + '</div>' +
+    ta("a_recv", "접수 내용", t.접수내용, 2) + ta("a_chk", "점검 내용", t.점검내용, 3, "chk") + ta("a_cause", "고장 원인", t.고장원인, 2) + ta("a_fix", "수리 내용", t.수리내용, 3, "fix") +
+    '<div class="grid g3">' + sel("a_type", "수리 유형", t.수리유형, REPAIR_TYPES) + inp("a_part", "교체 부품", t.고장부품) + inp("a_vendor", "업체명", t.업체명) + inp("a_vdate", "업체 점검일", t.업체점검일, "date") + '</div></div>';
+  h += '<div class="card"><div class="ch"><h3>고객에게 안내 메시지 보내기</h3><p>상태를 바꾸지 않고 고객에게 진행 상황을 알립니다. 예: 부품 입고 예정일 안내</p></div><textarea id="a_reply" rows="2"></textarea><div class="right"><button class="btn" data-act="reply">메시지 보내기</button></div></div>';
+  h += '<div class="card internal"><div class="ch"><h3>내부 정보 <span class="tag">고객 비공개</span></h3><p>견적, 정산, 내부 메모는 고객 화면에 나오지 않습니다.</p></div><div class="grid g4">' +
+    inp("a_est", "견적금액", t.견적금액 || "", "number") + inp("a_tot", "총금액", t.총금액 || "", "number") + sel("a_cost", "점검비용 발생", t.점검비용, ["", "발생", "미발생"]) + sel("a_settle", "정산 상태", t.정산상태, ["", "정산중", "정산완료", "해당없음"]) + '</div>' +
+    ta("a_memo", "내부 메모", t.내부메모, 2) + '</div>';
+  h += '<div class="dwf"><span class="mut small">수리기간은 발생일과 수리 종료일로 자동 계산됩니다.</span><span class="sp"></span><button class="btn lg pri" data-act="saveAdm">저장</button></div>';
+  return h;
+}
+function readForm() {
+  const g = function (id) { return $(id) ? $(id).value.trim() : ""; };
+  return {상태: g("a_st"), 접수일: g("a_rdate"), 수리종료일: g("a_end"), 접수내용: g("a_recv"), 점검내용: g("a_chk"), 고장원인: g("a_cause"), 수리내용: g("a_fix"),
+    수리유형: g("a_type"), 고장부품: g("a_part"), 업체명: g("a_vendor"), 업체점검일: g("a_vdate"), 견적금액: Number(g("a_est")) || 0, 총금액: Number(g("a_tot")) || 0,
+    점검비용: g("a_cost"), 정산상태: g("a_settle"), 내부메모: g("a_memo")};
+}
+function statusMemo(t) {
+  return {"접수완료": t.접수내용, "점검중": t.점검내용 || "점검을 시작했습니다.", "부품대기": "교체 부품 수급을 기다리고 있습니다.", "수리완료": t.수리내용, "수리불가": t.고장원인, "확인완료": "처리를 완료했습니다.", "회수": "신고를 회수 처리했습니다.", "회수요청": "회수 요청 상태로 변경했습니다."}[t.상태] || ("상태를 " + t.상태 + "(으)로 변경했습니다.");
+}
+async function saveAdmin(q, btn) {
+  const f = readForm(), qa = q ? QUICK[q] : null;
+  if (qa && qa.need && !f[qa.need[0]]) { toast(qa.need[2] + "을(를) 먼저 입력해 주세요.", "err"); $(qa.need[1]).focus(); return; }
+  const by = S.cfg.admin || "PNE";
+  setBusy(btn, true, "저장 중...");
+  try {
+    let changed = true;
+    await mutate(S.cur, function (t) {
+      const before = JSON.stringify(t), prev = t.상태;
+      Object.assign(t, f);
+      if (qa) { t.상태 = qa.to; qa.apply(t); }
+      if (t.상태 === "접수완료" && !t.접수일) t.접수일 = today();
+      if (WAIT_CONFIRM.indexOf(t.상태) >= 0 && !t.수리종료일) t.수리종료일 = today();
+      if (t.상태 === "회수" && prev !== "회수") { t.회수일 = today(); t.회수 = Object.assign({ts: nowStr(), by: by, reason: "관리자 처리", prev: prev}, t.회수 || {}, {doneBy: by, doneTs: nowStr()}); }
+      if (prev === "회수" && t.상태 !== "회수") { t.회수 = null; t.회수일 = ""; }
+      t.수리기간 = t.수리종료일 && t.상태 !== "회수" ? dayDiff(startOf(t), t.수리종료일) : (t.수리기간 || 0);
+      const wasMsg = t.고객문의;
+      t.고객문의 = false;
+      if (t.상태 !== prev) t.history.push({ts: nowStr(), st: t.상태, by: by, memo: qa ? qa.memo(t) : statusMemo(t)});
+      else if (JSON.stringify(Object.assign({}, t, {고객문의: wasMsg})) !== before) t.history.push({ts: nowStr(), st: t.상태, by: by, memo: "처리 내용이 업데이트되었습니다.", kind: "edit"});
+      else if (!wasMsg) { changed = false; return false; }
+    });
+    if (!changed) { toast("바뀐 내용이 없습니다."); setBusy(btn, false); return; }
+    toast("저장했습니다.", "ok");
+    refreshViews(true);
+  } catch (err) { toast("저장 실패: " + err.message, "err"); setBusy(btn, false); }
+}
+async function sendReply(btn) {
+  const v = $("a_reply").value.trim();
+  if (!v) { toast("보낼 메시지를 적어 주세요.", "err"); return; }
+  setBusy(btn, true, "보내는 중...");
+  try {
+    await mutate(S.cur, function (t) { t.고객문의 = false; t.history.push({ts: nowStr(), st: t.상태, by: S.cfg.admin || "PNE", memo: v, kind: "reply"}); });
+    toast("고객에게 안내를 남겼습니다.", "ok");
+    refreshViews(true);
+  } catch (err) { toast("실패: " + err.message, "err"); setBusy(btn, false); }
+}
+
+/* ---------- export / print ---------- */
+const COLS = ["고장발생일", "접수일", "수리종료일", "고장상태", "장비명", "장비위치", "신고자", "신고자ID", "고장내용", "채널목록", "채널수",
+  "현재위치(동)", "현재위치(층)", "현재위치(호)", "장비관리자", "접수내용", "점검내용", "고장원인", "업체명", "정산상태", "점검비용발생여부",
+  "업체점검일", "수리종료일", "고장부품", "TroubleSEQ", "견적금액", "수리기간(일)", "총금액", "수리내용", "수리유형", "현상",
+  "장비ID", "자산번호", "라인/열", "상세위치", "연락처", "부서", "긴급도", "직접등록장비", "고객확인일시", "고객확인자", "고객의견", "회수일", "회수사유"];
+function rowOf(t) {
+  const c = t.고객확인 || {};
+  return [t.발생일, t.접수일, t.수리종료일, t.상태, t.장비명, ["대전", t.동, t.층, t.호].join(" / "), t.신고자, t.신고자ID, t.고장내용, t.채널목록, t.채널수,
+    t.동, t.층, t.호, t.장비관리자, t.접수내용, t.점검내용, t.고장원인, t.업체명, t.정산상태, t.점검비용, t.업체점검일, t.수리종료일, t.고장부품, t.seq,
+    t.견적금액, t.수리기간, t.총금액, t.수리내용, t.수리유형, t.현상, t.장비ID, t.자산번호, t.라인, t.상세위치, t.연락처, t.부서, t.긴급도,
+    t.신규장비 ? "Y" : "N", c.ts || "", c.by || "", c.comment || "", t.회수일 || "", t.회수 ? [t.회수.reason, t.회수.comment].filter(Boolean).join(" - ") : ""];
+}
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], {type: type}));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function exportCsv() {
+  const q = function (x) { return '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"'; };
+  const lines = [COLS.map(q).join(",")].concat(S.tickets.slice().sort(function (a, b) { return b.seq - a.seq; }).map(function (t) { return rowOf(t).map(q).join(","); }));
+  download("고장신고목록_" + today().replace(/-/g, "") + ".csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
+}
+function printTicket() {
+  const t = find(S.cur);
+  if (!t) return;
+  const r = function (k, v) { return '<tr><th>' + k + '</th><td>' + esc(v || "") + '</td></tr>'; };
+  const c = t.고객확인 || {};
+  $("printArea").innerHTML = '<div class="pr"><div class="prh"><div><b>설비 고장 처리 결과서</b>대전 LGES · PNE</div><div style="text-align:right">No. ' + t.seq + '<br>출력일 ' + today() + '</div></div>' +
+    '<h4>1. 장비 정보</h4><table>' + r("장비명", t.장비명) + r("모델 / 장비ID", [t.모델명, t.장비ID].filter(Boolean).join(" / ")) + r("자산번호", t.자산번호) + r("위치", ["대전", t.동, t.층, t.호, t.라인].filter(Boolean).join(" / ")) + r("상세 위치", t.상세위치) + '</table>' +
+    '<h4>2. 신고 내용</h4><table>' + r("신고자", [t.신고자, t.신고자ID, t.부서, t.연락처].filter(Boolean).join(" / ")) + r("발생 일시", [t.발생일, t.발생시각].filter(Boolean).join(" ")) + r("현상 / 긴급도", t.현상 + " / " + t.긴급도) + r("채널", t.채널목록) + r("고장 내용", t.고장내용) + '</table>' +
+    '<h4>3. 처리 내용</h4><table>' + r("접수일", t.접수일) + r("접수 내용", t.접수내용) + r("점검 내용", t.점검내용) + r("고장 원인", t.고장원인) + r("수리 내용", t.수리내용) + r("수리 유형 / 교체 부품", [t.수리유형, t.고장부품].filter(Boolean).join(" / ")) + r("수리 종료일 / 기간", (t.수리종료일 || "") + (t.수리기간 ? " (" + t.수리기간 + "일)" : "")) + r("처리 상태", t.상태) + '</table>' +
+    '<h4>4. 고객 확인</h4><table>' + r("결과", c.result) + r("확인 일시", c.ts) + r("확인자", c.by) + r("의견", c.comment) + '</table>' +
+    '<div class="sign"><div>처리 담당 (PNE)</div><div>확인자 (LGES)</div></div></div>';
+  setTimeout(function () { window.print(); }, 60);
+}
+
+/* ---------- report wizard ---------- */
+function v(id) { return ($(id).value || "").trim(); }
+function mark(id, bad) { const el = $(id); if (el) el.classList.toggle("invalid", !!bad); return !!bad; }
+function initReport() {
+  $("symGrid").innerHTML = SYMPTOMS.map(function (s) { return '<button type="button" class="sym" data-sym="' + esc(s[0]) + '"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></button>'; }).join("");
+  $("floorChips").innerHTML = FLOORS.map(function (f) { return '<button type="button" class="chip" data-fl="' + f + '">' + f + '</button>'; }).join("");
+  const blds = Array.from(new Set(eqList().map(function (e) { return e.bld; }).filter(Boolean)));
+  $("bldList").innerHTML = blds.map(function (b) { return '<option value="' + esc(b) + '">'; }).join("");
+  resetReport();
+}
+function resetReport() {
+  ["eqQ", "m_name", "m_model", "m_asset", "m_id", "m_mgr", "r_bld", "r_room", "r_line", "r_floor", "r_loc", "r_time", "r_ch", "r_alarm", "r_desc"].forEach(function (id) { $(id).value = ""; });
+  $("r_date").value = today();
+  const m = me();
+  $("r_name").value = m.name || ""; $("r_uid").value = m.uid || ""; $("r_tel").value = m.tel || ""; $("r_dept").value = m.dept || "";
+  S.sel = null; S.manual = false; S.sym = ""; S.urg = "일반"; S.step = 1;
+  MX.q = ""; $("mxQ").value = "";
+  $("manualBox").hidden = true;
+  document.querySelectorAll(".invalid").forEach(function (x) { x.classList.remove("invalid"); });
+  syncChips(); renderSel(); checkDup(); $("chCnt").hidden = true; $("locDiff").hidden = true;
+  goStep(1, true);
+}
+function syncChips() {
+  document.querySelectorAll("#symGrid .sym").forEach(function (b) { b.classList.toggle("on", b.dataset.sym === S.sym); });
+  document.querySelectorAll("#urgSeg button").forEach(function (b) { b.classList.toggle("on", b.dataset.urg === S.urg); });
+  const f = $("r_floor").value.trim();
+  document.querySelectorAll("#floorChips .chip").forEach(function (b) { b.classList.toggle("on", b.dataset.fl === f); });
+}
+function stepSummary(i) {
+  if (i === 1) return S.sel ? S.sel.name : (S.manual && v("m_name") ? v("m_name") + " (직접 입력)" : "어떤 장비인가요?");
+  if (i === 2) return [v("r_bld"), v("r_floor")].filter(Boolean).join(" ") || "어디에 있나요?";
+  if (i === 3) return S.sym ? S.sym + (S.urg === "긴급" ? " · 긴급" : "") : "어떤 문제인가요?";
+  return v("r_name") || "신고자 확인";
+}
+function goStep(n, force) {
+  if (!force && n > S.step) { for (let i = S.step; i < n; i++) { if (!validateStep(i)) { n = i; break; } } }
+  S.step = n;
+  document.querySelectorAll(".wstep").forEach(function (el) { el.hidden = +el.dataset.ws !== n; });
+  document.querySelectorAll("#wz li").forEach(function (li) {
+    const w = +li.dataset.w;
+    li.classList.toggle("on", w === n);
+    li.classList.toggle("done", w < n);
+    li.querySelector("b").innerHTML = w < n ? IC.check : w;
+    $("wz" + w).textContent = stepSummary(w);
+  });
+  $("wPrev").disabled = n === 1;
+  $("wNext").innerHTML = n === 4 ? IC.check + "고장 신고 접수하기" : "다음 단계";
+  $("wInfo").textContent = n + " / 4 단계";
+  if (n === 1) renderMatrix();
+  if (n === 2) checkLocDiff();
+  if (n === 4) renderSummary();
+  if (!force) window.scrollTo({top: 0, behavior: "smooth"});
+}
+function validateStep(i) {
+  if (i === 1) {
+    if (!S.sel && !S.manual && v("eqQ")) {
+      const q = v("eqQ").toLowerCase();
+      const ex = eqList().filter(function (e) { return e.name.toLowerCase() === q || String(e.id).toLowerCase() === q || String(e.asset) === q; });
+      if (ex.length === 1) pickEq(ex[0]);
+      else if (ex.length > 1) { ddOpen(); toast("같은 이름의 장비가 " + ex.length + "대 있습니다. 목록에서 정확한 장비를 골라 주세요.", "err"); return false; }
+      else { setManual(true, v("eqQ")); toast("목록에 없는 장비입니다. 장비 정보를 입력해 주세요.", "err"); return false; }
+    }
+    if (S.manual) { if (mark("w_mname", !v("m_name"))) { toast("장비명을 입력해 주세요.", "err"); $("m_name").focus(); return false; } return true; }
+    if (!S.sel) { toast("고장 난 장비를 선택해 주세요.", "err"); $("eqQ").focus(); return false; }
+    return true;
+  }
+  if (i === 2) {
+    const bad = [mark("w_bld", !v("r_bld")), mark("w_floor", !v("r_floor")), mark("w_loc", !v("r_loc"))];
+    if (bad.some(Boolean)) { toast("동, 층, 상세 위치를 입력해 주세요.", "err"); return false; }
+    return true;
+  }
+  if (i === 3) {
+    const bad = [mark("w_sym", !S.sym), mark("w_date", !v("r_date")), mark("w_desc", !v("r_desc"))];
+    if (bad.some(Boolean)) { toast("현상, 발생일, 상세 내용을 입력해 주세요.", "err"); return false; }
+    return true;
+  }
+  const bad = [mark("w_name", !v("r_name")), mark("w_uid", !v("r_uid"))];
+  if (bad.some(Boolean)) { toast("이름과 사내 ID를 입력해 주세요.", "err"); return false; }
+  return true;
+}
+function curEq() {
+  if (S.manual) return {id: v("m_id"), name: v("m_name"), model: v("m_model"), asset: v("m_asset"), mgr: v("m_mgr"), cls: $("m_cls").value};
+  return S.sel;
+}
+function renderSummary() {
+  const e = curEq() || {};
+  const chs = parseCh(v("r_ch"));
+  const rows = [["장비", (e.name || "") + (S.manual ? "  (직접 입력)" : "") + (e.model ? "\n" + e.model : "") + (e.id ? " · " + e.id : "")],
+    ["위치", ["대전", v("r_bld"), v("r_floor"), v("r_room"), v("r_line")].filter(Boolean).join(" · ") + "\n" + v("r_loc")],
+    ["현상", S.sym + " · " + S.urg], ["발생", [v("r_date"), v("r_time")].filter(Boolean).join(" ")], ["채널", v("r_ch") ? v("r_ch") + " (" + chs.length + "채널)" : "-"],
+    ["알람", v("r_alarm") || "-"], ["상세 내용", v("r_desc")]];
+  $("sumBox").innerHTML = rows.map(function (r) { return '<div class="sr"><b>' + r[0] + '</b><div>' + esc(r[1]) + '</div></div>'; }).join("");
+}
+async function submitReport(btn) {
+  for (let i = 1; i <= 4; i++) { if (!validateStep(i)) { goStep(i, true); return; } }
+  setBusy(btn, true, "접수 중...");
+  try {
+    let e = S.sel;
+    if (S.manual) {
+      e = {id: v("m_id") || ("NEW_" + Date.now().toString(36).toUpperCase()), name: v("m_name"), model: v("m_model"), asset: v("m_asset"),
+        bld: v("r_bld"), floor: v("r_floor"), room: v("r_room"), line: v("r_line"), mgr: v("m_mgr"), cls: $("m_cls").value,
+        regBy: v("r_name") + "(" + v("r_uid") + ")", regAt: nowStr(), custom: true};
+      if ($("m_reg").checked) { await addEquip(e); initReportLists(); }
+    }
+    const chs = parseCh(v("r_ch")), alarm = v("r_alarm");
+    const moved = !S.manual && e && (e.bld || e.floor) && (v("r_bld") !== (e.bld || "") || v("r_floor") !== (e.floor || ""));
+    let t = {
+      seq: 0, 발생일: v("r_date"), 발생시각: v("r_time"), 접수일: "", 수리종료일: "", 상태: "고장접수",
+      장비명: e.name, 장비ID: e.id || "", 모델명: e.model || "", 자산번호: e.asset || "", 신규장비: !!S.manual, 사업장: "대전",
+      동: v("r_bld"), 층: v("r_floor"), 호: v("r_room"), 라인: v("r_line"), 상세위치: v("r_loc"), 위치변경: !!moved,
+      신고자: v("r_name"), 신고자ID: v("r_uid"), 연락처: v("r_tel"), 부서: v("r_dept"),
+      긴급도: S.urg, 현상: S.sym, 채널목록: v("r_ch"), 채널수: chs.length, 알람: alarm,
+      고장내용: (alarm ? "[알람] " + alarm + "\n" : "") + v("r_desc"),
+      장비관리자: e.mgr || "", 접수내용: "", 점검내용: "", 고장원인: "", 업체명: "", 정산상태: "", 점검비용: "", 업체점검일: "", 고장부품: "",
+      견적금액: 0, 수리기간: 0, 총금액: 0, 수리내용: "", 수리유형: "", 내부메모: "", 고객확인: null, 고객문의: false, 등록일시: nowStr(),
+      history: [{ts: nowStr(), st: "고장접수", by: v("r_name"), memo: "고장 신고 등록" + (moved ? " (등록 위치와 다른 위치로 신고)" : ""), kind: "cust"}]
+    };
+    t = await saveTicket(t);
+    setMe({name: v("r_name"), uid: v("r_uid"), tel: v("r_tel"), dept: v("r_dept")});
+    S.home.scope = "mine";
+    renderBadges();
+    resetReport();
+    setBusy(btn, false);
+    openModal('<div class="bigic">' + IC.check.replace(/16/g, "30") + '</div><h3>고장 신고가 접수되었습니다</h3><div class="tno">#' + t.seq + '</div>' +
+      '<p style="color:var(--tx);font-size:15px"><b>' + esc(t.장비명) + '</b> · ' + esc(t.현상) + '</p><p style="margin-top:6px">PNE 담당자가 확인하면 [내 신고 현황]에서 진행 상황을 바로 볼 수 있습니다.</p>' +
+      '<div class="acts"><button class="btn" data-act="closeModal">추가 신고하기</button><button class="btn pri" data-act="goMine" data-seq="' + t.seq + '">내 신고 현황 보기</button></div>' +
+      '<p style="margin-top:14px;font-size:12px">잘못 신고하셨나요? 담당자가 접수하기 전까지는 <button class="link" data-act="wdFromDone" data-seq="' + t.seq + '">바로 회수</button>할 수 있습니다.</p>', true);
+  } catch (err) { toast("접수 실패: " + err.message, "err"); setBusy(btn, false); }
+}
+function initReportLists() {
+  const blds = Array.from(new Set(eqList().map(function (e) { return e.bld; }).filter(Boolean)));
+  $("bldList").innerHTML = blds.map(function (b) { return '<option value="' + esc(b) + '">'; }).join("");
+}
+
+/* ---------- equipment pick ---------- */
+function pickEq(e) {
+  S.sel = e; S.manual = false;
+  ddClose();
+  $("eqQ").value = e.name;
+  $("manualBox").hidden = true;
+  $("r_bld").value = e.bld || ""; $("r_floor").value = e.floor || ""; $("r_room").value = e.room || ""; $("r_line").value = e.line || "";
+  mark("w_bld", false); mark("w_floor", false);
+  syncChips(); renderSel(); checkDup();
+  $("wz1").textContent = stepSummary(1);
+  toast("'" + e.name + "' 선택됨 · [다음 단계]를 눌러 주세요.", "ok");
+}
+function renderSel() {
+  const e = S.sel;
+  $("selCard").hidden = !e;
+  $("pickArea").hidden = !!e || S.manual;
+  $("mxCard").hidden = !!e || S.manual;
+  if (!e) { $("selCard").innerHTML = ""; return; }
+  $("selCard").innerHTML = '<div class="selcard"><div class="ic">' + IC.dev + '</div><div class="sb"><div class="sl">선택한 장비</div><h4>' + esc(e.name) + (e.model ? ' <span class="tag blue">' + esc(e.model) + '</span>' : "") + (e.custom ? ' <span class="tag">직접등록</span>' : "") + '</h4>' +
+    '<div class="kv"><span><b>장비ID</b>' + esc(e.id || "-") + '</span><span><b>자산번호</b>' + esc(e.asset || "-") + '</span><span><b>관리자</b>' + esc(e.mgr || "-") + '</span><span><b>등록 위치</b>' + esc([e.bld, e.floor, e.room].filter(Boolean).join(" ") || "미등록") + '</span></div></div>' +
+    '<button type="button" class="btn" data-act="eqChange">다른 장비 선택</button></div>';
+}
+function setManual(on, name) {
+  S.manual = on;
+  $("manualBox").hidden = !on;
+  if (on) {
+    ddClose(); S.sel = null;
+    $("m_name").value = name || $("m_name").value || "";
+    if (!$("r_bld").value && MX.b && MX.b !== "미지정") $("r_bld").value = MX.b;
+    if (!$("r_floor").value && MX.f && MX.f !== "미지정") $("r_floor").value = MX.f;
+    syncChips();
+    setTimeout(function () { $("m_name").focus(); }, 30);
+  }
+  renderSel(); checkDup();
+  $("wz1").textContent = stepSummary(1);
+}
+function checkDup() {
+  const w = $("dupWarn");
+  if (!S.sel) { w.hidden = true; return; }
+  const op = S.tickets.filter(function (t) { return !isFinal(t) && ((S.sel.id && t.장비ID === S.sel.id) || (!S.sel.id && t.장비명 === S.sel.name)); });
+  if (!op.length) { w.hidden = true; return; }
+  w.hidden = false;
+  w.innerHTML = '<b style="flex:none">!</b><div>이 장비는 이미 처리 중인 신고가 있습니다: ' + op.map(function (t) {
+    return '<button type="button" class="link" data-open="' + t.seq + '">#' + t.seq + ' ' + esc(t.현상 || "") + ' (' + esc(ST_LABEL[t.상태] || t.상태) + ')</button>';
+  }).join(", ") + '<br>같은 고장이면 새로 신고하지 말고 해당 신고에서 [추가 내용 전달]을 이용해 주세요. 다른 고장이면 그대로 진행하시면 됩니다.</div>';
+}
+function checkLocDiff() {
+  const d = $("locDiff"), e = S.sel;
+  if (!e || S.manual || (!e.bld && !e.floor)) { d.hidden = true; return; }
+  const ch = v("r_bld") !== (e.bld || "") || v("r_floor") !== (e.floor || "");
+  d.hidden = !ch;
+  if (ch) d.innerHTML = '<b style="flex:none">i</b><div>장비 목록에 등록된 위치(<b>' + esc([e.bld, e.floor].filter(Boolean).join(" ")) + '</b>)와 다릅니다. 장비가 옮겨진 경우 담당자에게 함께 전달됩니다.</div>';
+}
+function renderRecent() {
+  const mine = S.tickets.filter(isMine).sort(function (a, b) { return b.seq - a.seq; });
+  const seen = {}, list = [];
+  mine.forEach(function (t) {
+    const k = t.장비ID || t.장비명;
+    if (seen[k] || list.length >= 6) return;
+    seen[k] = 1;
+    const e = eqList().find(function (x) { return (t.장비ID && x.id === t.장비ID) || x.name === t.장비명; });
+    if (e) list.push(e);
+  });
+  $("recentEq")._list = list;
+  $("recentEq").innerHTML = list.length ? '<span class="lb">최근 신고한 장비</span>' + list.map(function (e, i) { return '<button type="button" class="pill" data-re="' + i + '">' + esc(e.name) + '</button>'; }).join("") : "";
+}
+
+/* ---------- combobox ---------- */
+function ddRender() {
+  const raw = $("eqQ").value.trim(), tm = terms(raw), om = openMap();
+  let L = eqList();
+  if (tm.length) {
+    L = L.filter(function (e) { return match(e, tm); }).sort(function (a, b) {
+      const q = tm[0], sa = a.name.toLowerCase().indexOf(q) === 0 ? 0 : 1, sb = b.name.toLowerCase().indexOf(q) === 0 ? 0 : 1;
+      return (sa - sb) || nameSort(a, b);
+    });
+  } else {
+    L = L.slice().sort(function (a, b) { return ((bOf(a) === "미지정") - (bOf(b) === "미지정")) || bOf(a).localeCompare(bOf(b), "ko") || fSort(fOf(a), fOf(b)) || nameSort(a, b); });
+  }
+  DD.items = tm.length ? L.slice(0, 300) : L;
+  DD.idx = tm.length && DD.items.length ? 0 : -1;
+  $("ddHead").innerHTML = '<span>' + (tm.length ? "<b>" + L.length + "대</b> 검색됨" + (L.length > 300 ? " (상위 300대 표시)" : "") : "전체 <b>" + L.length + "대</b> · 동 → 층 순서") + '</span><span>↑↓ 이동 · Enter 선택 · Esc 닫기</span>';
+  let h = "", g = null;
+  DD.items.forEach(function (e, i) {
+    const gk = bOf(e) + " " + (tm.length ? "" : fOf(e));
+    if (!tm.length && gk !== g) { g = gk; h += '<div class="ddg">' + esc(gk) + '</div>'; }
+    const op = openCnt(e, om);
+    h += '<button type="button" class="opt' + (i === DD.idx ? " act" : "") + '" data-di="' + i + '"><span class="oi">' + IC.dev + '</span><span class="ob"><div class="on">' + hl(e.name, tm) + (e.custom ? ' <span class="tag">직접등록</span>' : "") + '</div><div class="om">' + hl([e.model, tail(e.id), e.asset, [e.bld, e.floor, e.room].filter(Boolean).join(" "), e.mgr].filter(Boolean).join(" · "), tm) + '</div></span>' + (op ? '<span class="tag red">처리중</span>' : "") + '</button>';
+  });
+  if (!DD.items.length) h = '<div class="ddempty">검색 결과가 없습니다. 아래 버튼으로 직접 입력해 주세요.</div>';
+  $("ddList").innerHTML = h;
+  $("ddAdd").innerHTML = '+ ' + (raw ? "'" + esc(raw) + "' 직접 입력해서 신고" : "목록에 없는 장비 직접 입력");
+}
+function ddOpen() { DD.open = true; $("eqDD").hidden = false; ddRender(); $("ddList").scrollTop = 0; }
+function ddClose() { DD.open = false; $("eqDD").hidden = true; }
+function ddMove(d) {
+  if (!DD.items.length) return;
+  DD.idx = Math.max(0, Math.min(DD.items.length - 1, DD.idx + d));
+  const opts = $("ddList").querySelectorAll(".opt");
+  opts.forEach(function (o) { o.classList.toggle("act", +o.dataset.di === DD.idx); });
+  const a = $("ddList").querySelector('.opt[data-di="' + DD.idx + '"]');
+  if (a) a.scrollIntoView({block: "nearest"});
+}
+
+/* ---------- location matrix ---------- */
+function renderMatrix() {
+  const all = eqList(), tm = terms(MX.q), om = openMap();
+  const cnt = {}, hit = {}, bad = {}, rows = {}, cols = {};
+  all.forEach(function (e) {
+    const b = bOf(e), f = fOf(e), k = b + "|" + f;
+    rows[b] = (rows[b] || 0) + 1; cols[f] = 1; cnt[k] = (cnt[k] || 0) + 1;
+    if (!tm.length || match(e, tm)) hit[k] = (hit[k] || 0) + 1;
+    if (openCnt(e, om)) bad[k] = (bad[k] || 0) + 1;
+  });
+  const R = Object.keys(rows).sort(function (a, b) { return ((a === "미지정") - (b === "미지정")) || (rows[b] - rows[a]); });
+  const C = Object.keys(cols).sort(fSort);
+  let max = 0;
+  Object.keys(hit).forEach(function (k) { if (hit[k] > max) max = hit[k]; });
+  const selK = S.sel ? bOf(S.sel) + "|" + fOf(S.sel) : "";
+  let h = '<table class="mx"><thead><tr><th style="text-align:left">동 \\ 층</th>' + C.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join("") + '</tr></thead><tbody>';
+  R.forEach(function (b) {
+    const rh = C.reduce(function (s, f) { return s + (hit[b + "|" + f] || 0); }, 0);
+    h += '<tr><th class="rh"><button type="button" class="' + (MX.b === b && MX.f == null ? "on" : "") + '" data-mb="' + esc(b) + '">' + esc(b) + '<em>' + rh + '</em></button></th>';
+    C.forEach(function (f) {
+      const k = b + "|" + f, n = cnt[k] || 0, hn = hit[k] || 0;
+      if (!n) { h += '<td class="nil"><span></span></td>'; return; }
+      const lv = hn ? Math.min(4, 1 + Math.floor((hn / Math.max(max, 1)) * 3.999)) : 0;
+      h += '<td><button type="button" class="cell l' + lv + (MX.b === b && MX.f === f ? " on" : "") + (selK === k ? " me" : "") + '" data-mb="' + esc(b) + '" data-mf="' + esc(f) + '" title="' + esc(b + " " + f + " · " + n + "대") + '">' + hn + (bad[k] ? '<b class="rd">' + bad[k] + '</b>' : "") + '</button></td>';
+    });
+    h += '</tr>';
+  });
+  $("mxGrid").innerHTML = h + '</tbody></table>';
+  document.querySelectorAll("#mxSeg button").forEach(function (b) { b.classList.toggle("on", b.dataset.g === MX.g); });
+  renderTiles(R);
+}
+function renderTiles(R) {
+  const tm = terms(MX.q), om = openMap();
+  const box = $("mxTiles");
+  MX.items = [];
+  if (MX.b == null && !tm.length) {
+    $("mxTitle").innerHTML = "위치를 골라 주세요";
+    box.innerHTML = '<div class="mxph" style="grid-column:1/-1"><b>왼쪽 표에서 칸을 눌러 주세요</b>해당 동·층의 장비가 카드로 나옵니다. 자주 찾는 동을 바로 고를 수도 있습니다.<div class="bldq">' +
+      (R || []).filter(function (b) { return b !== "미지정"; }).slice(0, 8).map(function (b) { return '<button type="button" class="pill" data-mb="' + esc(b) + '">' + esc(b) + '</button>'; }).join("") + '</div></div>';
+    return;
+  }
+  const list = eqList().filter(function (e) { return (MX.b == null || bOf(e) === MX.b) && (MX.f == null || fOf(e) === MX.f) && (!tm.length || match(e, tm)); });
+  const scope = MX.b == null ? "전체 위치" : MX.b + (MX.f != null ? " " + MX.f : " 전체");
+  $("mxTitle").innerHTML = esc(scope) + (tm.length ? " · 검색 결과" : "") + '<small>' + list.length + '대</small>';
+  if (!list.length) {
+    box.innerHTML = '<div class="mxph" style="grid-column:1/-1"><b>조건에 맞는 장비가 없습니다</b>검색어를 바꾸거나 아래 [목록에 없는 장비 직접 입력]을 이용해 주세요.</div>';
+    return;
+  }
+  const keyFn = MX.g === "mgr" ? function (e) { return e.mgr || "관리자 미등록"; } : MX.g === "room" ? function (e) { return e.room || "호실 미등록"; } : function (e) { return e.model || "모델 미등록"; };
+  const groups = {};
+  list.forEach(function (e) {
+    const pre = MX.b == null ? bOf(e) + " " + fOf(e) : (MX.f == null ? fOf(e) : "");
+    const key = (pre ? pre + " · " : "") + keyFn(e);
+    if (!groups[key]) groups[key] = {f: MX.b == null ? bOf(e) + fOf(e) : fOf(e), fl: fOf(e), k: keyFn(e), arr: []};
+    groups[key].arr.push(e);
+  });
+  const gk = Object.keys(groups).sort(function (a, b) {
+    const A = groups[a], B = groups[b];
+    if (MX.b == null && A.f !== B.f) return A.f.localeCompare(B.f, "ko");
+    const fs = fSort(A.fl, B.fl);
+    if (MX.b != null && MX.f == null && fs) return fs;
+    const ua = /미등록$/.test(A.k) ? 1 : 0, ub = /미등록$/.test(B.k) ? 1 : 0;
+    return (ua - ub) || A.k.localeCompare(B.k, "ko", {numeric: true});
+  });
+  let h = "";
+  gk.forEach(function (g) {
+    const arr = groups[g].arr.sort(nameSort);
+    h += '<div class="tg">' + esc(g) + '<em>' + arr.length + '</em></div>';
+    arr.forEach(function (e) {
+      const i = MX.items.length; MX.items.push(e);
+      const op = openCnt(e, om);
+      const sel = S.sel && S.sel.id === e.id && S.sel.name === e.name;
+      h += '<button type="button" class="tile' + (sel ? " sel" : "") + (op ? " bad" : "") + '" data-ti="' + i + '"><span class="tn">' + hl(e.name, tm) + '</span><span class="tm">' + esc(e.model || "모델 미등록") + '</span><span class="tf"><span>' + esc(tail(e.id)) + '</span><span>' + esc(e.mgr || "") + '</span></span>' + (op ? '<span class="tb">처리중</span>' : "") + '</button>';
+    });
+  });
+  box.innerHTML = h;
+  box.scrollTop = 0;
+}
+
+/* ---------- settings ---------- */
+function renderSettings() {
+  $("fbCard").hidden = !FB.on; $("gasCard").hidden = FB.on; $("pinWrap").hidden = FB.on;
+  if (FB.on) {
+    const c = fbCfg() || {};
+    $("fbCard").innerHTML = '<div class="ch"><h3>공유 저장소 (Firebase)</h3><p>모든 PC가 같은 Firestore 데이터를 실시간으로 봅니다.</p></div>' +
+      '<table class="sttbl"><tr><th>프로젝트</th><td>' + esc(c.projectId) + '</td></tr><tr><th>로그인 계정</th><td>' + esc(FB.user ? "익명 접속 · 기기 ID " + FB.user.uid : "-") + ' (' + (FB.role === "admin" ? "관리자" : "고객") + ')</td></tr>' +
+      '<tr><th>장비 마스터</th><td>' + EQ.length + '대</td></tr><tr><th>신고</th><td>' + S.tickets.length + '건</td></tr></table>' +
+      '<div class="acts"><button class="btn pri" data-act="seedUp">초기 데이터 올리기 (seed_data.json / 백업 파일)</button><button class="btn" data-act="upload">이 PC(로컬 모드) 데이터 올리기</button><button class="btn" data-act="fbOut">계정 로그아웃</button></div>' +
+      '<div class="note info">장비 목록을 바꾸려면 새 seed_data.json을 다시 올리면 됩니다. 기존 장비 마스터는 통째로 교체되고, 신고는 같은 번호만 덮어씁니다.</div>';
+  }
+  $("s_gas").value = S.cfg.gas || "";
+  $("s_admin").value = S.cfg.admin || "";
+  $("s_pin").value = "";
+  $("gasNote").textContent = gasUrl() ? "현재 공유 모드입니다." + (DEFAULT_GAS && !S.cfg.gas ? " (파일에 기본 주소가 들어 있음)" : "") : "현재 로컬 모드입니다. 데이터가 이 PC 브라우저에만 저장됩니다.";
+  const ce = S.customEq || [];
+  $("ceList").innerHTML = ce.length ? '<table class="sttbl"><tr><th>장비명</th><th>위치</th><th>등록</th><th></th></tr>' + ce.map(function (e, i) {
+    return '<tr><td><b>' + esc(e.name) + '</b><div class="mut small">' + esc([e.model, e.id].filter(Boolean).join(" · ")) + '</div></td><td>' + esc([e.bld, e.floor, e.room].filter(Boolean).join(" ")) + '</td><td class="small">' + esc(e.regBy || "") + '<br>' + esc(e.regAt || "") + '</td><td>' + (gasUrl() ? "" : '<button class="btn sm" data-act="delCe" data-i="' + i + '">삭제</button>') + '</td></tr>';
+  }).join("") + '</table>' + (gasUrl() ? '<p class="mut small" style="margin-top:8px">공유 모드에서는 Google 시트의 직접등록 장비 탭에서 정리해 주세요.</p>' : "") : '<div class="mut">직접 등록된 장비가 없습니다.</div>';
+}
+
+/* ---------- events ---------- */
+async function act(a, el) {
+  switch (a) {
+    case "closeDw": closeDw(); break;
+    case "closeModal": closeModal(); break;
+    case "print": printTicket(); break;
+    case "saveAdm": await saveAdmin("", el); break;
+    case "reply": await sendReply(el); break;
+    case "okc": await custConfirm(true, el); break;
+    case "redo": await custConfirm(false, el); break;
+    case "sendMsg": await sendMsg(el); break;
+    case "wdOpen": { const t = find(S.cur); if (!t) break; wdModal(t.seq, S.admin && S.dtab === "edit" ? "adm" : (WD_NOW.indexOf(t.상태) >= 0 ? "now" : "req")); break; }
+    case "wdR": S.wd.reason = el.dataset.r; document.querySelectorAll("#wdRsn button").forEach(function (b) { b.classList.toggle("on", b === el); }); break;
+    case "wdGo": await wdGo(el); break;
+    case "wdCancel": await wdCancel(el); break;
+    case "wdOk": await wdDecide(true, el); break;
+    case "wdRej": await wdDecide(false, el); break;
+    case "reopen": await reopen(el); break;
+    case "wdFromDone": { const sq = el.dataset.seq; closeModal(); setView("home"); openDetail(sq); wdModal(sq, "now"); break; }
+    case "eqChange": S.sel = null; renderSel(); checkDup(); renderMatrix(); $("eqQ").value = ""; $("eqQ").focus(); $("wz1").textContent = stepSummary(1); break;
+    case "manualOn": setManual(true, MX.q || ""); break;
+    case "manualFromDD": setManual(true, $("eqQ").value.trim()); break;
+    case "manualOff": setManual(false); $("eqQ").focus(); break;
+    case "me": meModal(); break;
+    case "meSave": setMe({name: v("me_name"), uid: v("me_uid"), tel: v("me_tel"), dept: v("me_dept")}); closeModal(); if (v("r_name") === "") resetMeFields(); if (me().uid) S.home.scope = "mine"; renderBadges(); if (S.view === "home") renderHome(); toast("저장했습니다.", "ok"); break;
+    case "nomeSave":
+      if (!v("nm_name") || !v("nm_uid")) { toast("이름과 사내 ID를 입력해 주세요.", "err"); return; }
+      setMe(Object.assign(me(), {name: v("nm_name"), uid: v("nm_uid")})); resetMeFields(); renderBadges(); renderHome(); break;
+    case "goMine": { const sq = el.dataset.seq; closeModal(); setView("home"); openDetail(sq); break; }
+    case "pinGo": pinGo(); break;
+    case "fbAdmGo": {
+      const nx = el.dataset.next || "admin";
+      setBusy(el, true, "확인 중...");
+      if (!FB.user) { toast("서버에 아직 연결되지 않았습니다. 잠시 뒤 다시 눌러 주세요.", "err"); setBusy(el, false); break; }
+      FB.role = await fbCheckRole(FB.user);
+      if (FB.role === "admin") { closeModal(); enterAdmin(nx); }
+      else { toast("아직 관리자 기기로 등록되지 않았습니다. roles 문서 ID와 role 값(admin)을 확인해 주세요.", "err"); setBusy(el, false); }
+      break;
+    }
+    case "copyUid": {
+      const u = fbUid(), inp = $("uidIn");
+      try { await navigator.clipboard.writeText(u); toast("기기 ID를 복사했습니다.", "ok"); }
+      catch (e) { if (inp) { inp.select(); document.execCommand("copy"); toast("기기 ID를 복사했습니다.", "ok"); } }
+      break;
+    }
+    case "gateGo": {
+      setBusy(el, true, "연결 중...");
+      showGate();
+      await fbAnon();
+      setBusy(el, false);
+      break;
+    }
+    case "fbOut": S.admin = false; sessionStorage.removeItem("djlges_admin"); closeModal(); closeDw(); renderMe(); renderBadges(); setView("home"); toast("관리자 모드를 종료했습니다. (기기 등록은 유지됩니다)"); break;
+    case "seedUp": $("seedFile").click(); break;
+    case "logout": S.admin = false; sessionStorage.removeItem("djlges_admin"); closeDw(); renderMe(); renderBadges(); setView("home"); toast("관리자 모드를 종료했습니다."); break;
+    case "refresh": setBusy(el, true, "불러오는 중..."); await loadAll(); setBusy(el, false); refreshViews(); toast("최신 데이터를 불러왔습니다."); break;
+    case "csv": exportCsv(); break;
+    case "backup": download("고장접수_백업_" + today().replace(/-/g, "") + ".json", JSON.stringify({at: nowStr(), tickets: S.tickets, customEq: S.customEq}, null, 1), "application/json"); break;
+    case "restore": $("restoreFile").click(); break;
+    case "upload": await uploadLocal(el); break;
+    case "gasTest": {
+      const u = v("s_gas") || gasUrl();
+      if (!u) { toast("URL을 입력해 주세요.", "err"); return; }
+      setBusy(el, true, "확인 중...");
+      try { const r = await fetch(u + "?action=list", {cache: "no-store"}); const j = await r.json(); if (!j.ok) throw new Error(j.error || "응답 오류"); toast("연결 성공 · 신고 " + (j.tickets || []).length + "건", "ok"); }
+      catch (err) { toast("연결 실패: " + err.message, "err"); }
+      setBusy(el, false); break;
+    }
+    case "gasSave": S.cfg.gas = v("s_gas"); saveCfg(); await loadAll(); startPoll(); renderSettings(); renderBadges(); toast("저장했습니다.", "ok"); break;
+    case "gasClear": S.cfg.gas = ""; saveCfg(); await loadAll(); startPoll(); renderSettings(); renderBadges(); toast("로컬 모드로 전환했습니다."); break;
+    case "adminSave": S.cfg.admin = v("s_admin"); if (v("s_pin")) S.cfg.pin = v("s_pin"); saveCfg(); renderSettings(); toast("저장했습니다.", "ok"); break;
+    case "delCe": if (confirm("이 장비를 목록에서 삭제할까요?")) {
+      if (FB.on) { const ce = S.customEq[+el.dataset.i]; try { if (ce && ce._fid) await FB.db.collection("customEquip").doc(ce._fid).delete(); S.customEq.splice(+el.dataset.i, 1); } catch (err) { toast("삭제 실패: " + err.message, "err"); } }
+      else { S.customEq.splice(+el.dataset.i, 1); persistLocal(); }
+      resetEq(); renderSettings();
+    } break;
+  }
+}
+function resetMeFields() { const m = me(); $("r_name").value = m.name || ""; $("r_uid").value = m.uid || ""; $("r_tel").value = m.tel || ""; $("r_dept").value = m.dept || ""; }
+async function uploadLocal(btn) {
+  if (FB.on) {
+    let lt = [], le = [];
+    try { lt = JSON.parse(localStorage.getItem(LS.t) || "[]"); le = JSON.parse(localStorage.getItem(LS.e) || "[]"); } catch (e) {}
+    if (!lt.length && !le.length) { toast("이 PC에 저장된 로컬 데이터가 없습니다."); return; }
+    await fbImport({tickets: lt, customEq: le}, btn);
+    return;
+  }
+  if (!gasUrl()) { toast("먼저 공유 저장소 URL을 저장해 주세요.", "err"); return; }
+  let lt = [], le = [];
+  try { lt = JSON.parse(localStorage.getItem(LS.t) || "[]"); le = JSON.parse(localStorage.getItem(LS.e) || "[]"); } catch (e) {}
+  if (!lt.length && !le.length) { toast("이 PC에 저장된 데이터가 없습니다."); return; }
+  if (!confirm("이 PC의 신고 " + lt.length + "건, 장비 " + le.length + "대를 공유 저장소로 올립니다. 같은 번호의 신고는 덮어씁니다. 계속할까요?")) return;
+  setBusy(btn, true, "업로드 중...");
+  try {
+    for (const t of lt) await post({action: "upsert", ticket: t});
+    for (const e of le) await post({action: "addEquip", equip: e});
+    await loadAll(); refreshViews(); toast("업로드했습니다.", "ok");
+  } catch (err) { toast("업로드 실패: " + err.message, "err"); }
+  setBusy(btn, false);
+}
+
+document.addEventListener("click", async function (e) {
+  const T = e.target;
+  if (DD.open && !T.closest("#combo")) ddClose();
+  if (T === $("modal")) { closeModal(); return; }
+  let x;
+  if ((x = T.closest("[data-act]"))) { if (x.disabled) return; await act(x.dataset.act, x); return; }
+  if ((x = T.closest("[data-go]"))) { setView(x.dataset.go); return; }
+  if ((x = T.closest("[data-q]"))) { await saveAdmin(x.dataset.q, x); return; }
+  if ((x = T.closest("[data-dt]"))) { S.dtab = x.dataset.dt; renderDetail(); return; }
+  if ((x = T.closest("[data-di]"))) { pickEq(DD.items[+x.dataset.di]); return; }
+  if ((x = T.closest("[data-ti]"))) { pickEq(MX.items[+x.dataset.ti]); return; }
+  if ((x = T.closest("[data-re]"))) { pickEq($("recentEq")._list[+x.dataset.re]); return; }
+  if ((x = T.closest("[data-mb]"))) {
+    const b = x.dataset.mb, f = x.dataset.mf == null ? null : x.dataset.mf;
+    if (MX.b === b && MX.f === f) { MX.b = null; MX.f = null; } else { MX.b = b; MX.f = f; }
+    renderMatrix(); return;
+  }
+  if ((x = T.closest("[data-g]"))) { MX.g = x.dataset.g; renderMatrix(); return; }
+  if ((x = T.closest("[data-open]"))) { openDetail(x.dataset.open); return; }
+  if ((x = T.closest("[data-kg]"))) { S.home.grp = S.home.grp === x.dataset.kg ? "" : x.dataset.kg; renderHome(); return; }
+  if ((x = T.closest("[data-s]"))) { S.home.scope = x.dataset.s; S.home.grp = ""; renderHome(); return; }
+  if ((x = T.closest("[data-ak]"))) { S.af.kpi = S.af.kpi === x.dataset.ak ? "" : x.dataset.ak; renderAdmin(); return; }
+  if ((x = T.closest("[data-sym]"))) { S.sym = x.dataset.sym; mark("w_sym", false); syncChips(); return; }
+  if ((x = T.closest("[data-urg]"))) { S.urg = x.dataset.urg; syncChips(); return; }
+  if ((x = T.closest("[data-fl]"))) { $("r_floor").value = x.dataset.fl; mark("w_floor", false); syncChips(); checkLocDiff(); return; }
+  if ((x = T.closest("#wz li"))) { goStep(+x.dataset.w); return; }
+});
+document.addEventListener("change", function (e) {
+  const s = e.target.closest("[data-tpl]");
+  if (s && s.value) {
+    const ta = $(s.dataset.tpl);
+    ta.value = (ta.value ? ta.value.replace(/\s+$/, "") + "\n" : "") + s.value;
+    s.value = ""; ta.focus();
+  }
+});
+document.addEventListener("input", function (e) {
+  const w = e.target.closest(".invalid");
+  if (w && e.target.value) w.classList.remove("invalid");
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") { if (!$("modal").hidden) closeModal(); else if (!$("drawer").hidden) closeDw(); else if (DD.open) ddClose(); }
+  if (e.key === "Enter" && e.target.id === "pinIn") pinGo();
+});
+
+function bindStatic() {
+  $("wPrev").onclick = function () { if (S.step > 1) goStep(S.step - 1); };
+  $("wNext").onclick = function () { if (S.step < 4) goStep(S.step + 1); else submitReport(this); };
+  let tq = null;
+  $("homeQ").addEventListener("input", function () { clearTimeout(tq); const val = this.value; tq = setTimeout(function () { S.home.q = val; renderHome(); }, 120); });
+  $("a_q").addEventListener("input", function () { clearTimeout(tq); const val = this.value; tq = setTimeout(function () { S.af.q = val; renderAdmin(); }, 120); });
+  $("a_fst").onchange = function () { S.af.st = this.value; renderAdmin(); };
+  $("a_fbld").onchange = function () { S.af.bld = this.value; renderAdmin(); };
+  $("a_sort").onchange = function () { S.af.sort = this.value; renderAdmin(); };
+  const q = $("eqQ");
+  let td = null;
+  q.addEventListener("input", function () { clearTimeout(td); td = setTimeout(ddOpen, 90); });
+  q.addEventListener("focus", function () { if (q.value.trim()) ddOpen(); });
+  q.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown") { e.preventDefault(); if (!DD.open) ddOpen(); else ddMove(1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); ddMove(-1); }
+    else if (e.key === "Enter") { e.preventDefault(); if (DD.open && DD.idx >= 0 && DD.items[DD.idx]) pickEq(DD.items[DD.idx]); else goStep(2); }
+  });
+  $("ddBtn").onclick = function (e) { e.stopPropagation(); if (DD.open) ddClose(); else { ddOpen(); q.focus(); } };
+  let tm = null;
+  $("mxQ").addEventListener("input", function () { clearTimeout(tm); const val = this.value; tm = setTimeout(function () { MX.q = val; renderMatrix(); }, 120); });
+  $("r_floor").addEventListener("input", function () { syncChips(); checkLocDiff(); });
+  $("r_bld").addEventListener("input", checkLocDiff);
+  $("r_ch").addEventListener("input", function () { const n = parseCh(this.value).length; $("chCnt").hidden = !n; $("chCnt").textContent = n + "채널"; });
+  $("seedFile").onchange = function () {
+    const f = this.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = async function () {
+      try { await fbImport(JSON.parse(rd.result), document.querySelector('[data-act="seedUp"]')); }
+      catch (err) { toast("파일을 읽지 못했습니다: " + err.message, "err"); }
+    };
+    rd.readAsText(f);
+    this.value = "";
+  };
+  $("restoreFile").onchange = function () {
+    const f = this.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = function () {
+      try {
+        const j = JSON.parse(rd.result);
+        if (!Array.isArray(j.tickets)) throw new Error("형식이 맞지 않습니다.");
+        if (gasUrl() || FB.on) { toast("공유 모드에서는 복원할 수 없습니다. 로컬 모드에서 복원한 뒤 [공유 저장소로 올리기]를 이용해 주세요.", "err"); return; }
+        if (!confirm("신고 " + j.tickets.length + "건으로 현재 데이터를 바꿉니다. 계속할까요?")) return;
+        S.tickets = j.tickets; S.customEq = j.customEq || []; persistLocal(); resetEq(); refreshViews(); renderSettings(); toast("복원했습니다.", "ok");
+      } catch (err) { toast("복원 실패: " + err.message, "err"); }
+    };
+    rd.readAsText(f);
+    this.value = "";
+  };
+}
+
+let pollT = null;
+function startPoll() {
+  clearInterval(pollT);
+  if (FB.on) return;   // Firebase는 onSnapshot 실시간 반영
+  if (!gasUrl()) return;
+  pollT = setInterval(async function () {
+    if (document.hidden) return;
+    const before = S.tickets.filter(function (t) { return t.상태 === "고장접수"; }).map(function (t) { return String(t.seq); });
+    const wdBefore = S.tickets.filter(function (t) { return t.상태 === "회수요청"; }).map(function (t) { return String(t.seq); });
+    const ok = await loadAll();
+    if (!ok) return;
+    const nw = S.tickets.filter(function (t) { return t.상태 === "고장접수" && before.indexOf(String(t.seq)) < 0; });
+    if (S.admin && nw.length) toast("새 고장 신고 " + nw.length + "건이 들어왔습니다.");
+    const nwd = S.tickets.filter(function (t) { return t.상태 === "회수요청" && wdBefore.indexOf(String(t.seq)) < 0; });
+    if (S.admin && nwd.length) toast("회수 요청 " + nwd.length + "건이 들어왔습니다.");
+    const editing = !$("drawer").hidden && S.admin && S.dtab === "edit";
+    refreshViews(!editing);
+  }, 30000);
+}
+
+async function appStart() {
+  S.home.scope = me().uid ? "mine" : "all";
+  await loadAll();
+  initReport();
+  renderMe();
+  renderBadges();
+  setView("home");
+  startPoll();
+}
+(async function init() {
+  loadCfg();
+  bindStatic();
+  if (fbInit()) { if (FB.on) fbBoot(); return; }   // Firebase 설정이 있으면 로그인 후 시작
+  S.admin = sessionStorage.getItem("djlges_admin") === "1";
+  await appStart();
+})();
+
+</script>
+</body>
+</html>
