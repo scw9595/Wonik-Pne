@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>대전 LGES 고장접수 · PNE</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#f4f6fb;--card:#fff;--line:#e4e7ee;--line2:#eef0f5;--tx:#0f1729;--tx2:#344054;--mut:#667085;--mut2:#98a2b3;--pri:#2f5bea;--pri2:#2348c7;--pril:#eef2ff;--red:#e5484d;--redl:#fff1f1;--grn:#12b76a;--r:16px;--sh2:0 16px 40px rgba(16,24,40,.16)}
@@ -21,8 +23,8 @@ svg{flex:none}
 .top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
 .topin{display:flex;align-items:center;gap:28px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;flex:none}
-.logo{width:38px;height:38px;border-radius:11px;background:var(--pri);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;letter-spacing:.5px}
-.brand b{display:block;font-size:15px;font-weight:800}.brand small{display:block;color:var(--mut);font-size:12px;margin-top:-2px}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--pri);color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center;letter-spacing:.5px}
+.brand b{display:block;font-size:15px;font-weight:700}.brand small{display:block;color:var(--mut);font-size:12px;margin-top:-2px}
 nav{display:flex;gap:2px;flex:1;overflow-x:auto}
 nav button{height:64px;padding:0 14px;font-weight:600;color:var(--mut);border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px;white-space:nowrap}
 nav button.on{color:var(--tx);border-bottom-color:var(--pri)}
@@ -35,16 +37,16 @@ nav button:hover{color:var(--tx)}
 .sync.ok::before{background:var(--grn)}.sync.err::before{background:var(--red)}
 .mechip{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:13px}
 .mechip:hover{background:#f8f9fc}
-.av{width:28px;height:28px;border-radius:50%;background:var(--pril);color:var(--pri);display:grid;place-items:center;font-size:12px;font-weight:800}
+.av{width:28px;height:28px;border-radius:50%;background:var(--pril);color:var(--pri);display:grid;place-items:center;font-size:12px;font-weight:700}
 main{padding:28px 0 90px}
 /* common */
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
 .card+.card{margin-top:14px}
-.card h3{font-size:16px;font-weight:800;letter-spacing:-.3px}
+.card h3{font-size:16px;font-weight:700;letter-spacing:-.3px}
 .ch{margin-bottom:16px}.ch p{color:var(--mut);font-size:13px;margin-top:3px}
 .ch.row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
-.ph h2{font-size:24px;font-weight:800;letter-spacing:-.5px}.ph p{color:var(--mut);margin-top:2px}
+.ph h2{font-size:24px;font-weight:700;letter-spacing:-.5px}.ph p{color:var(--mut);margin-top:2px}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .btn{height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background .15s,border-color .15s}
 .btn:hover{background:#f6f7fb;border-color:#d4d9e3}
@@ -59,7 +61,7 @@ main{padding:28px 0 90px}
 .link:hover{text-decoration:underline}
 .tag{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;background:var(--line2);color:var(--tx2);font-size:11px;font-weight:700;vertical-align:middle}
 .tag.red{background:var(--redl);color:#c62a2f}.tag.blue{background:var(--pril);color:var(--pri2)}.tag.pink{background:#fdf0f7;color:#be185d}
-.urg{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:var(--red);color:#fff;font-size:11px;font-weight:800}
+.urg{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:var(--red);color:#fff;font-size:11px;font-weight:700}
 .grid{display:grid;gap:0 14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 .f{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;min-width:0}
 .f>span,.fl{font-size:13px;font-weight:700;color:var(--tx2);display:flex;align-items:center;gap:8px}
@@ -124,9 +126,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--pri)!important;box-sh
 .hero{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#1f3fb8;background:linear-gradient(120deg,#2348c7 0%,#3b6bff 100%);color:#fff;border-radius:22px;padding:30px 34px;margin-bottom:18px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-60px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.08)}
 .hero .hi{opacity:.85;font-size:14px;font-weight:600}
-.hero h1{font-size:27px;font-weight:800;margin:4px 0 6px;letter-spacing:-.6px}
+.hero h1{font-size:27px;font-weight:700;margin:4px 0 6px;letter-spacing:-.6px}
 .hero p{opacity:.88;font-size:14px}
-.hero .btn{position:relative;z-index:1;background:#fff;color:var(--pri2);border:0;height:54px;padding:0 26px;font-size:16px;font-weight:800;border-radius:14px}
+.hero .btn{position:relative;z-index:1;background:#fff;color:var(--pri2);border:0;height:54px;padding:0 26px;font-size:16px;font-weight:700;border-radius:14px}
 .hero .btn:hover{background:#f0f4ff}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;text-align:left;display:flex;flex-direction:column;gap:4px;position:relative;transition:border-color .15s,box-shadow .15s}
@@ -134,7 +136,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--pri)!important;box-sh
 .kpi.on{border-color:var(--c);box-shadow:0 0 0 3px var(--cl)}
 .kpi .kl{display:flex;align-items:center;gap:8px;color:var(--tx2);font-weight:700;font-size:14px}
 .kpi .kl i{width:9px;height:9px;border-radius:3px;background:var(--c)}
-.kpi .kn{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.2;color:var(--tx)}
+.kpi .kn{font-size:34px;font-weight:700;letter-spacing:-1px;line-height:1.2;color:var(--tx)}
 .kpi .kn small{font-size:14px;font-weight:600;color:var(--mut);margin-left:3px}
 .kpi.hot .kn{color:var(--ct)}
 .kpi .kc{font-size:12px;color:var(--mut)}
@@ -143,9 +145,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--pri)!important;box-sh
 .acth b{font-size:15px}.acth span{font-size:13px;opacity:.85}
 .actrow{display:flex;align-items:center;gap:14px;padding:14px 20px;border-top:1px solid var(--line2);cursor:pointer}
 .actrow:hover{background:#fafcfc}
-.actrow .t{font-weight:800;font-size:15px}.actrow .d{color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:520px}
+.actrow .t{font-weight:700;font-size:15px}.actrow .d{color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:520px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-.bar h3{font-size:17px;font-weight:800}
+.bar h3{font-size:17px;font-weight:700}
 .tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(370px,1fr));gap:14px}
 .tc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px 16px 22px;cursor:pointer;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;transition:border-color .15s,box-shadow .15s,transform .15s}
 .tc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
@@ -153,7 +155,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--pri)!important;box-sh
 .tch{display:flex;align-items:center;gap:8px}
 .no{font-weight:700;color:var(--mut);font-size:13px}
 .age{font-size:12px;color:var(--mut);font-weight:600}.age.late{color:var(--red)}
-.tc h3{font-size:19px;font-weight:800;letter-spacing:-.4px;line-height:1.3;word-break:break-all}
+.tc h3{font-size:19px;font-weight:700;letter-spacing:-.4px;line-height:1.3;word-break:break-all}
 .meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--tx2);font-size:13px}
 .meta span{display:inline-flex;align-items:center;gap:5px}
 .meta svg{color:var(--mut2)}
@@ -186,7 +188,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--pri)!important;box-sh
 .dd{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh2);z-index:25;overflow:hidden}
 .ddl{max-height:420px;overflow:auto;padding:6px}
 .ddhead{padding:10px 14px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--line2);display:flex;justify-content:space-between}
-.ddg{position:sticky;top:-6px;background:#fff;padding:10px 10px 4px;font-size:12px;font-weight:800;color:var(--pri2);z-index:1}
+.ddg{position:sticky;top:-6px;background:#fff;padding:10px 10px 4px;font-size:12px;font-weight:700;color:var(--pri2);z-index:1}
 .opt{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:9px;width:100%;text-align:left}
 .opt:hover,.opt.act{background:var(--pril)}
 .opt .oi{width:34px;height:34px;border-radius:9px;background:var(--line2);color:var(--mut);display:grid;place-items:center;flex:none}
@@ -203,7 +205,7 @@ mark{background:#ffec99;color:inherit;border-radius:3px;padding:0 1px}
 .selcard .ic{width:52px;height:52px;border-radius:14px;background:var(--pri);color:#fff;display:grid;place-items:center;flex:none}
 .selcard .sb{flex:1;min-width:0}
 .selcard .sl{font-size:12px;font-weight:700;color:var(--pri2)}
-.selcard h4{font-size:20px;font-weight:800;letter-spacing:-.4px;margin:1px 0 6px}
+.selcard h4{font-size:20px;font-weight:700;letter-spacing:-.4px;margin:1px 0 6px}
 .kv{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--tx2)}.kv b{color:var(--mut);font-weight:500;margin-right:5px}
 .manual{border:1.5px dashed #b9c6f5;background:#fafbff;border-radius:14px;padding:20px 20px 6px}
 .manual .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
@@ -222,27 +224,27 @@ table.mx{border-collapse:separate;border-spacing:4px}
 .mx th.rh button em{font-style:normal;color:var(--mut2);font-size:12px;font-weight:600}
 .mx th.rh button:hover{border-color:var(--pri)}
 .mx th.rh button.on{background:var(--tx);border-color:var(--tx);color:#fff}.mx th.rh button.on em{color:#cbd5e1}
-.cell{width:58px;height:42px;border-radius:9px;font-weight:800;position:relative;background:#f1f3f8;color:var(--mut2);font-size:14px;transition:transform .1s}
+.cell{width:58px;height:42px;border-radius:9px;font-weight:700;position:relative;background:#f1f3f8;color:var(--mut2);font-size:14px;transition:transform .1s}
 .cell:hover{transform:scale(1.06)}
 .cell.l1{background:#e3eaff;color:#2348c7}.cell.l2{background:#c2d2ff;color:#1e3a8a}.cell.l3{background:#7d9bff;color:#fff}.cell.l4{background:#3159e6;color:#fff}
 .cell.on{outline:2.5px solid var(--tx);outline-offset:1px}
 .cell.me::before{content:"";position:absolute;left:4px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--grn);border:1.5px solid #fff}
-.cell .rd{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;border-radius:10px;background:var(--red);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px;border:2px solid #fff}
+.cell .rd{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;border-radius:10px;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px;border:2px solid #fff}
 td.nil span{display:block;width:58px;height:42px;border-radius:9px;border:1px dashed var(--line)}
 .mxside{min-width:0}
 .mxhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
-.mxhead .tt{font-size:16px;font-weight:800}.mxhead .tt small{font-size:13px;color:var(--mut);font-weight:600;margin-left:6px}
+.mxhead .tt{font-size:16px;font-weight:700}.mxhead .tt small{font-size:13px;color:var(--mut);font-weight:600;margin-left:6px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;max-height:500px;overflow:auto;padding:2px 4px 2px 2px;align-content:start}
-.tg{grid-column:1/-1;font-size:12px;font-weight:800;color:var(--tx2);padding:10px 2px 2px;display:flex;align-items:center;gap:6px}
+.tg{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--tx2);padding:10px 2px 2px;display:flex;align-items:center;gap:6px}
 .tg em{font-style:normal;color:var(--mut2);font-weight:600}
 .tile{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;text-align:left;display:flex;flex-direction:column;gap:2px;position:relative;transition:border-color .12s,background .12s}
 .tile:hover{border-color:var(--pri);background:#fafbff}
 .tile.sel{border-color:var(--pri);background:var(--pril);box-shadow:inset 0 0 0 1.5px var(--pri)}
 .tile.bad{border-color:#f5b5b7;background:#fffafa}
-.tn{font-weight:800;font-size:14px;word-break:break-all;padding-right:34px}
+.tn{font-weight:700;font-size:14px;word-break:break-all;padding-right:34px}
 .tm{font-size:12px;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tf{font-size:11px;color:var(--mut2);display:flex;justify-content:space-between;gap:6px}
-.tb{position:absolute;top:9px;right:9px;font-size:10px;font-weight:800;color:#c62a2f;background:var(--redl);padding:1px 6px;border-radius:5px}
+.tb{position:absolute;top:9px;right:9px;font-size:10px;font-weight:700;color:#c62a2f;background:var(--redl);padding:1px 6px;border-radius:5px}
 .mxph{border:1.5px dashed var(--line);border-radius:12px;padding:40px 20px;text-align:center;color:var(--mut)}
 .mxph b{display:block;font-size:15px;color:var(--tx);margin-bottom:4px}
 .bldq{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
@@ -276,7 +278,7 @@ td.nil span{display:block;width:58px;height:42px;border-radius:9px;border:1px da
 .dwh{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:18px 26px 0;z-index:5}
 .dwt{display:flex;align-items:center;gap:8px}
 .x{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:var(--mut)}.x:hover{background:var(--line2)}
-.dwh h2{font-size:22px;font-weight:800;letter-spacing:-.5px;margin:6px 0 4px;word-break:break-all}
+.dwh h2{font-size:22px;font-weight:700;letter-spacing:-.5px;margin:6px 0 4px;word-break:break-all}
 .dwh .meta{padding-bottom:16px}
 .tabs{display:flex;gap:4px;margin-top:-4px}
 .tabs button{height:44px;padding:0 14px;font-weight:700;color:var(--mut);border-bottom:2px solid transparent}
@@ -286,14 +288,14 @@ td.nil span{display:block;width:58px;height:42px;border-radius:9px;border:1px da
 .dwf{position:sticky;bottom:0;background:rgba(244,246,251,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:14px 26px;display:flex;gap:8px;align-items:center;margin:20px -26px -30px}
 .stbox{border-color:var(--c);border-width:1.5px}
 .sth{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}
-.sth h4{font-size:18px;font-weight:800;letter-spacing:-.4px;margin-top:10px;color:var(--tx)}
-.sth .el{text-align:right;font-size:12px;color:var(--mut);flex:none}.sth .el b{display:block;font-size:22px;color:var(--tx);font-weight:800}
+.sth h4{font-size:18px;font-weight:700;letter-spacing:-.4px;margin-top:10px;color:var(--tx)}
+.sth .el{text-align:right;font-size:12px;color:var(--mut);flex:none}.sth .el b{display:block;font-size:22px;color:var(--tx);font-weight:700}
 .stepper{display:grid;grid-template-columns:repeat(5,1fr)}
 .stp{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;text-align:center}
 .stp::before{content:"";position:absolute;top:16px;left:-50%;right:50%;height:3px;background:var(--line)}
 .stp:first-child::before{display:none}
 .stp.done::before,.stp.cur::before{background:var(--c)}
-.stp .dot{width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--mut2);position:relative;z-index:1;font-size:13px}
+.stp .dot{width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--mut2);position:relative;z-index:1;font-size:13px}
 .stp.done .dot{background:var(--c);border-color:var(--c);color:#fff}
 .stp.cur .dot{border-color:var(--c);color:var(--ct);box-shadow:0 0 0 6px var(--cl);background:#fff}
 .stp b{font-size:13px;color:var(--tx2)}.stp.cur b{color:var(--ct)}.stp small{font-size:12px;color:var(--mut);margin-top:-4px}
@@ -332,7 +334,7 @@ td.nil span{display:block;width:58px;height:42px;border-radius:9px;border:1px da
 .tbl tr:last-child td{border-bottom:0}
 .tbl tbody tr{cursor:pointer}.tbl tbody tr:hover td{background:#f8faff}
 .tbl tr.nw td:first-child{box-shadow:inset 3px 0 0 var(--red)}
-.tbl .nm{font-weight:800;font-size:14px}.tbl .sub{font-size:12px;color:var(--mut)}
+.tbl .nm{font-weight:700;font-size:14px}.tbl .sub{font-size:12px;color:var(--mut)}
 .tbl .r{text-align:right}
 .tbl .clip{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx2)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
@@ -347,12 +349,12 @@ td.nil span{display:block;width:58px;height:42px;border-radius:9px;border:1px da
 .md{position:fixed;inset:0;z-index:70;background:rgba(15,23,41,.5);display:grid;place-items:center;padding:20px}
 .mdbox{background:#fff;border-radius:20px;padding:28px;width:min(460px,100%);box-shadow:var(--sh2);animation:pop .18s ease;max-height:90vh;overflow:auto}
 @keyframes pop{from{transform:scale(.96);opacity:0}}
-.mdbox h3{font-size:19px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
+.mdbox h3{font-size:19px;font-weight:700;letter-spacing:-.4px;margin-bottom:6px}
 .mdbox p{color:var(--mut);font-size:13px}
 .mdbox .acts{justify-content:flex-end;margin-top:20px}
 .mdbox.ctr{text-align:center}.mdbox.ctr .acts{justify-content:center}
 .bigic{width:64px;height:64px;border-radius:50%;background:#ecfdf3;color:var(--grn);display:grid;place-items:center;margin:0 auto 14px}
-.tno{display:inline-block;font-size:28px;font-weight:800;color:var(--pri2);background:var(--pril);border-radius:12px;padding:4px 18px;margin:10px 0}
+.tno{display:inline-block;font-size:28px;font-weight:700;color:var(--pri2);background:var(--pril);border-radius:12px;padding:4px 18px;margin:10px 0}
 #toasts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center}
 .toast{background:var(--tx);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:var(--sh2);animation:pop .2s ease;max-width:90vw}
 .toast.err{background:#c62a2f}.toast.ok{background:#067647}
@@ -398,6 +400,136 @@ td.nil span{display:block;width:58px;height:42px;border-radius:9px;border:1px da
 .gatebox p{color:var(--mut)}
 .gatebox p.err{color:var(--red);font-weight:600}
 .gatebox .link{align-self:center;color:var(--mut);font-size:13px}
+
+/* ===== v6.4 UI polish ===== */
+:root{--bg:#f5f7fb;--line:#e6e9f0;--line2:#f0f2f6;--tx:#101828;--tx2:#344054;--mut:#667085;--mut2:#a0a8b8;--pri:#3a5bef;--pri2:#2c47cc;--pril:#eef2ff;--r:14px;--sh1:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.03);--sh2:0 18px 44px -12px rgba(16,24,40,.22)}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14.5px;letter-spacing:-.01em;line-height:1.55;color:var(--tx);background:var(--bg);font-feature-settings:"ss06","tnum"}
+h1,h2,h3,h4,b,strong{letter-spacing:-.02em}
+::selection{background:#dfe6ff}
+*::-webkit-scrollbar{width:10px;height:10px}*::-webkit-scrollbar-thumb{background:#d3d8e2;border-radius:10px;border:3px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background-color:#b9c0cd}
+.top{background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid rgba(228,231,238,.9)}
+.topin{height:62px}
+.logo{background:linear-gradient(135deg,#4d6bff,#2c47cc);border-radius:10px;font-weight:700;letter-spacing:.3px}
+.brand b{font-weight:700;font-size:15px;letter-spacing:-.02em}
+nav{gap:4px}
+nav button{height:38px;margin:12px 0;padding:0 14px;border:0;border-radius:9px;font-weight:600;color:var(--mut);transition:background .15s,color .15s}
+nav button:hover{background:#f1f3f8;color:var(--tx)}
+nav button.on{background:var(--pril);color:var(--pri2)}
+.mechip{border-color:var(--line);background:#fff}
+.card{border-color:var(--line);border-radius:var(--r);box-shadow:var(--sh1)}
+.card h3{font-weight:700;font-size:16px}
+.ph h2{font-weight:700;font-size:23px;letter-spacing:-.03em}
+.btn{font-weight:600;border-radius:9px;box-shadow:0 1px 2px rgba(16,24,40,.05);transition:background .15s,border-color .15s,box-shadow .15s,transform .05s}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--pri);border-color:var(--pri);box-shadow:0 1px 2px rgba(58,91,239,.25),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn.pri:hover{background:var(--pri2);border-color:var(--pri2)}
+.btn.lg{font-weight:700}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{border-color:#dfe3eb;border-radius:9px;background:#fff;font-size:14.5px}
+input:not([type=checkbox]):not([type=radio]):not([type=file]):hover,select:hover,textarea:hover{border-color:#c9cfdb}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(58,91,239,.12)}
+input::placeholder,textarea::placeholder{color:#a3abba}
+.f>span,.fl{font-weight:600;font-size:13px}
+.tag{font-weight:600;border-radius:5px}
+.seg{background:#eef0f5}
+.seg button.on{box-shadow:0 1px 2px rgba(16,24,40,.08),0 0 0 1px rgba(16,24,40,.04)}
+.hero{background:linear-gradient(125deg,#1d2b6b 0%,#2c47cc 55%,#4d6bff 100%);border-radius:18px;padding:30px 34px;box-shadow:0 12px 30px -14px rgba(44,71,204,.55)}
+.hero::after{right:-40px;top:-120px;width:340px;height:340px;background:radial-gradient(closest-side,rgba(255,255,255,.16),rgba(255,255,255,0))}
+.hero h1{font-weight:700;font-size:26px;letter-spacing:-.03em}
+.hero .hi{font-weight:500;opacity:.8}
+.hero .btn{font-weight:700;border-radius:12px;box-shadow:0 6px 16px -6px rgba(0,0,0,.35)}
+.kpi{box-shadow:var(--sh1);border-radius:var(--r)}
+.kpi:hover{border-color:#cfd5e2;box-shadow:0 6px 16px -8px rgba(16,24,40,.15)}
+.kpi .kl{font-weight:600;font-size:13px;color:var(--mut)}
+.kpi .kn{font-weight:700;font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tc{box-shadow:var(--sh1);border-radius:var(--r)}
+.tc::before{width:3px}
+.tc:hover{box-shadow:0 14px 30px -14px rgba(16,24,40,.22)}
+.tc h3{font-weight:700;font-size:18px;letter-spacing:-.03em}
+.no{font-weight:600;font-variant-numeric:tabular-nums}
+.tc .cta{font-weight:600}
+.bar h3{font-weight:700}
+.wz li{font-weight:600;box-shadow:var(--sh1)}
+.wz li b{font-weight:700}
+.combo input{border-width:1px!important;box-shadow:var(--sh1)}
+.ddbtn{font-weight:600}
+.dd{border-radius:12px}
+.ddg{font-weight:700;letter-spacing:.02em}
+.opt{border-radius:8px}
+.tbl th{font-weight:600;font-size:12px;color:var(--mut);background:#f9fafc;letter-spacing:.01em}
+.tbl td{font-variant-numeric:tabular-nums}
+.akpis .kpi .kn{font-weight:700}
+.note{border-radius:9px}
+.toast{border-radius:10px;font-weight:500;box-shadow:0 12px 28px -10px rgba(16,24,40,.35)}
+.mdbox,.dwp{box-shadow:0 24px 60px -16px rgba(16,24,40,.35)}
+.gatebox{box-shadow:0 20px 50px -20px rgba(16,24,40,.25);border-radius:18px}
+.gatebox h2{font-weight:700;letter-spacing:-.03em}
+@media(max-width:760px){nav button{padding:0 10px}.hero h1{font-size:22px}}
+
+/* ===== v6.5 장비 찾기 · 삭제 ===== */
+.ch.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.qclr{position:absolute;right:12px;width:32px;height:32px;border-radius:8px;font-size:22px;line-height:1;color:var(--mut);background:var(--line2)}
+.qclr:hover{background:var(--line);color:var(--tx)}
+.fhint{margin-top:8px;font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fhint b{color:var(--tx2);font-weight:600}
+.exb{height:24px;padding:0 9px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:12px;font-weight:600;color:var(--pri2)}
+.exb:hover{border-color:var(--pri)}
+.ffilt{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:#fafbfd}
+.frow{display:flex;gap:10px;align-items:flex-start}
+.flb{flex:none;width:32px;padding-top:6px;font-size:12px;font-weight:700;color:var(--mut)}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.fchip{height:30px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13px;font-weight:600;color:var(--tx2);display:inline-flex;align-items:center;gap:6px}
+.fchip em{font-style:normal;font-size:11.5px;color:var(--mut2);font-weight:600;font-variant-numeric:tabular-nums}
+.fchip:hover{border-color:var(--pri);color:var(--pri2)}
+.fchip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.fchip.on em{color:rgba(255,255,255,.8)}
+.fchip.zero{opacity:.45}
+.fhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 8px;font-size:13px;color:var(--mut)}
+.fhead b{color:var(--tx)}
+.fres{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;max-height:560px;overflow:auto;padding:2px}
+.fgrp{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--mut);padding:10px 2px 2px;border-bottom:1px solid var(--line2);position:sticky;top:0;background:#fff;z-index:1}
+.ftile{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff;cursor:pointer;display:flex;flex-direction:column;gap:3px;position:relative;outline:none;transition:border-color .12s,background .12s}
+.ftile:hover,.ftile:focus{border-color:var(--pri);background:#fafbff}
+.ftile.act{border-color:var(--pri);box-shadow:0 0 0 3px var(--pril)}
+.ftile.bad{border-left:3px solid var(--red)}
+.ft1{display:flex;align-items:center;gap:6px}
+.fn{flex:1;min-width:0;font-weight:700;font-size:14.5px;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fstar{flex:none;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:16px;color:var(--line);cursor:pointer}
+.fstar:hover{background:var(--line2);color:#f5a524}
+.fstar.on{color:#f5a524}
+.floc{font-size:12.5px;color:var(--tx2);display:flex;align-items:center;gap:4px}
+.floc svg{color:var(--mut2)}
+.fmeta{font-size:11.5px;color:var(--mut2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ftile .tag{align-self:flex-start;margin-top:2px}
+.fempty{grid-column:1/-1;padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:12px}
+.fmore{display:flex;justify-content:center;margin-top:10px}
+.fmore:empty{display:none}
+.recent .pill.fav::before{content:"\2605";color:#f5a524;margin-right:4px}
+.btn.danger{color:#fff;background:var(--red);border-color:var(--red)}
+.btn.danger:hover{background:#d13438;border-color:#d13438}
+.btn.dangerl{color:var(--red);border-color:#f7c1c3;background:#fff}
+.btn.dangerl:hover{background:var(--redl)}
+.bulk{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:10px 14px;border:1px solid #f7c1c3;background:var(--redl);border-radius:10px;font-size:13px}
+.bulk .sp{flex:1}
+.tbl .ck{width:38px;padding-right:0!important;cursor:default}
+.tbl .ck input{width:16px;height:16px;accent-color:var(--pri);cursor:pointer}
+.tbl tr.ckd td{background:#f5f8ff}
+.delbox ul{margin:10px 0;padding-left:18px;font-size:13px;color:var(--tx2);text-align:left}
+.delbox .f{text-align:left;margin-top:12px}
+.selnext{margin-top:12px;display:flex;justify-content:flex-end}
+
+/* ===== v6.6 로그인 ===== */
+.lgate{z-index:65;background:radial-gradient(1200px 500px at 50% -10%,rgba(37,99,235,.10),transparent 60%),var(--bg)}
+.lgate .gatebox{max-width:420px;padding:36px 32px;gap:16px}
+.lgate .gatebox p{line-height:1.6}
+.idbox{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.idbox:focus-within{border-color:var(--pri,#2563eb);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.idbox input{flex:1;min-width:0;border:0 !important;box-shadow:none !important;outline:0;height:50px;padding:0 14px;font-size:16px;background:transparent}
+.idbox em{font-style:normal;display:flex;align-items:center;padding:0 14px;color:var(--mut);background:rgba(100,116,139,.08);font-size:14px;white-space:nowrap}
+.lgate .btn.lg{width:100%;justify-content:center;height:50px;font-size:16px}
+#lg_err{min-height:18px;margin:-6px 0 0;color:var(--red);font-size:13px;font-weight:600}
+.lgadm{align-self:center;background:none;border:0;color:var(--mut);font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px}
+.lgadm:hover{color:var(--fg,#111827)}
+.lgnote{font-size:12.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -440,16 +572,28 @@ td.nil span{display:block;width:58px;height:42px;border-radius:9px;border:1px da
 
   <div class="wstep" data-ws="1">
     <div class="card">
-      <div class="ch"><h3>어떤 장비가 고장 났나요?</h3><p>장비명을 입력하거나 [전체 목록]을 눌러 스크롤해서 고르세요. 아래 위치 표에서 동·층으로 찾을 수도 있습니다.</p></div>
+      <div class="ch row"><div><h3>어떤 장비가 고장 났나요?</h3><p>장비 번호 일부만 입력하거나, 아래 동·층 버튼을 눌러 좁혀 보세요. 카드를 누르면 바로 선택됩니다.</p></div>
+        <div class="seg" id="fMode"><button type="button" data-fm="list">검색 · 목록</button><button type="button" data-fm="map">동 × 층 표</button></div></div>
       <div id="selCard" hidden></div>
       <div id="pickArea">
-        <div class="combo" id="combo">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="eqQ" autocomplete="off" placeholder="장비명 · 장비ID · 자산번호 · 모델명 · 관리자">
-          <button type="button" class="ddbtn" id="ddBtn">전체 목록<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
-          <div class="dd" id="eqDD" hidden><div class="ddhead" id="ddHead"></div><div class="ddl" id="ddList"></div><div class="ddfoot"><button type="button" class="opt" data-act="manualFromDD" id="ddAdd"></button></div></div>
+        <div id="finder">
+          <div class="combo" id="combo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="eqQ" autocomplete="off" placeholder="장비 번호만 입력해도 됩니다 · 예: 071, 500-071, 3층 071">
+            <button type="button" class="qclr" id="qClr" data-act="qClear" title="지우기" hidden>&times;</button>
+          </div>
+          <div class="fhint">예시 <button type="button" class="exb" data-ex="071">071</button><button type="button" class="exb" data-ex="500-07">500-07</button><button type="button" class="exb" data-ex="3층">3층</button> · 띄어 쓰면 조건을 함께 찾습니다 · <b>↑↓</b> 이동, <b>Enter</b> 선택</div>
+          <div class="recent" id="recentEq"></div>
+          <div class="ffilt">
+            <div class="frow"><span class="flb">동</span><div class="fchips" id="fBld"></div></div>
+            <div class="frow"><span class="flb">층</span><div class="fchips" id="fFl"></div></div>
+            <div class="frow"><span class="flb">보기</span><div class="fchips" id="fEtc"></div></div>
+          </div>
+          <div class="fhead" id="fHead"></div>
+          <div class="fres" id="fRes"></div>
+          <div class="fmore" id="fMore"></div>
+          <div class="mxfoot">찾는 장비가 없나요?<button type="button" class="link" data-act="manualFromDD">목록에 없는 장비 직접 입력</button></div>
         </div>
-        <div class="recent" id="recentEq"></div>
       </div>
       <div id="dupWarn" class="note warn" hidden></div>
       <div id="manualBox" class="manual" hidden>
@@ -520,7 +664,7 @@ td.nil span{display:block;width:58px;height:42px;border-radius:9px;border:1px da
         <div class="ch"><h3>신고자 정보</h3><p>처리 결과를 확인하실 분의 정보입니다. 한 번 입력하면 다음에는 자동으로 채워집니다.</p></div>
         <div class="grid g2">
           <label class="f" id="w_name"><span>이름 <i>*</i></span><input id="r_name"></label>
-          <label class="f" id="w_uid"><span>사내 ID <i>*</i></span><input id="r_uid" placeholder="예: juryoun"></label>
+          <label class="f" id="w_uid"><span>메일 아이디 <i>*</i></span><input id="r_uid" placeholder="예: hong.gildong"></label>
           <label class="f"><span>연락처</span><input id="r_tel" placeholder="내선 또는 휴대폰"></label>
           <label class="f"><span>부서</span><input id="r_dept"></label>
         </div>
@@ -547,6 +691,7 @@ td.nil span{display:block;width:58px;height:42px;border-radius:9px;border:1px da
       <select id="a_fst"></select><select id="a_fbld"></select>
       <select id="a_sort"><option value="new">최신 신고순</option><option value="urg">긴급 우선</option><option value="age">경과일 긴 순</option></select>
     </div>
+    <div class="bulk" id="admBulk" hidden><span><b id="bulkN">0</b>건 선택됨</span><span class="sp"></span><button class="btn sm" data-act="ckClear">선택 해제</button><button class="btn sm danger" data-act="delSel">선택한 신고 삭제</button></div>
     <div class="tblw"><table class="tbl" id="admTbl"></table></div>
   </div>
 </section>
@@ -563,7 +708,7 @@ td.nil span{display:block;width:58px;height:42px;border-radius:9px;border:1px da
       <div class="note info" id="gasNote"></div>
     </div>
     <div class="card">
-      <div class="ch"><h3>관리자</h3><p>PIN은 고객 화면과 관리자 화면을 나누는 용도입니다. 보안 기능은 아닙니다.</p></div>
+      <div class="ch"><h3>관리자</h3><p id="pinNote">PIN은 고객 화면과 관리자 화면을 나누는 용도입니다. 보안 기능은 아닙니다.</p></div>
       <div class="grid g2">
         <label class="f"><span>처리 담당자 이름</span><input id="s_admin" placeholder="처리 이력에 표시 (기본: PNE)"></label>
         <label class="f" id="pinWrap"><span>새 PIN</span><input id="s_pin" type="password" placeholder="변경할 때만 입력"></label>
@@ -588,6 +733,17 @@ td.nil span{display:block;width:58px;height:42px;border-radius:9px;border:1px da
 <div id="toasts"></div>
 <div id="printArea"></div>
 
+
+<div id="loginGate" class="gate lgate" hidden><div class="gatebox">
+  <div class="logo">PNE</div>
+  <h2>대전 LGES 고장접수</h2>
+  <p>LGES 메일 아이디를 입력하면 바로 시작합니다.<br>가입이나 비밀번호는 필요 없습니다.</p>
+  <label class="f"><span>메일 아이디</span><div class="idbox"><input id="lg_id" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="예: hong.gildong"><em id="lg_dom"></em></div></label>
+  <p id="lg_err"></p>
+  <button class="btn pri lg" data-act="loginGo">시작하기</button>
+  <button class="lgadm" data-act="loginAdm">PNE 담당자이신가요? 관리자 PIN으로 들어가기</button>
+  <div class="lgnote">입력한 아이디로 내 신고를 모아 보여 드립니다. 이 PC에 저장되므로 다음부터는 바로 들어갑니다.</div>
+</div></div>
 <div id="fbGate" class="gate" hidden><div class="gatebox">
   <div class="logo">PNE</div>
   <h2>대전 LGES 고장접수</h2>
@@ -629,15 +785,29 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 <script>
 
-/* ===== 대전 LGES 고장접수 시스템 v6.3 (Firebase 저장소 · 비밀번호·Google 로그인 없는 접속(기기 등록 방식) · GitHub Pages 단일 파일 배포) ===== */
+/* ===== 대전 LGES 고장접수 시스템 v6.6 (고객: 메일 아이디 입력 로그인 · 관리자: PIN 인증(Firestore 규칙에서 확인) · 장비 찾기 개선 · 관리자 신고 삭제 · UI 개선 · 충방전기 장비 기본 내장 · Firebase 저장소 · 비밀번호·Google 로그인 없는 접속(기기 등록 방식) · GitHub Pages 단일 파일 배포) ===== */
 const DEFAULT_GAS = "";   // 공유 저장소 URL을 넣어 두면 이 파일을 여는 모든 PC가 자동으로 공유 모드로 연결됩니다.
-let EQ_RAW = [];   /* v6: 장비 목록은 Firestore(equipMaster)에서 불러옵니다. 공개 저장소에 데이터를 넣지 않기 위함 */
+/* v6.4: 충방전기 시트 장비 840대 기본 내장 (장비ID·장비명·모델명·위치만. 자산번호·장비관리자 이름은 공개 저장소에 넣지 않음)
+   Firestore(equipMaster)에 장비 마스터가 있으면 같은 장비ID는 그 값으로 덮어쓰고, 없는 장비는 추가됩니다. */
+const BUILTIN_EQ = [["2010090600019","PNE-500-071","","","충방전동","3층","","","","충방전기"],["2010090600020","PNE-500-072(수리 불가)","","","충방전동","4층","","","","충방전기"],["2010090600022","PNE-500-074","","","충방전동","3층","","","","충방전기"],["2010060800010","PNE-150-004","","","충방전동","3층","","","","충방전기"],["2010090600078","PNE-150-252(미래기술)","","","충방전동","3층","","","","충방전기"],["2010101200010","PNE-200-142","","","충방전동","3층","","","","충방전기"],["2010101200013","PNE-150-130","","","충방전동","3층","","","","충방전기"],["2010101200015","PNE-200-132","","","충방전동","3층","","","","충방전기"],["2010060800051","PNE-200-034(CTO)","","","충방전동","4층","","","","충방전기"],["2010060800052","PNE-200-035","","","충방전동","4층","","","","충방전기"],["2010060800056","PNE-200-039","","","충방전동","4층","","","","충방전기"],["2010090600023","PNE-500-075","","","충방전동","4층","","","","충방전기"],["2011072500001","PNE-200-385","","","충방전동","2층","","","","충방전기"],["2011072500003","PNE-200-387","","","충방전동","3층","","","","충방전기"],["2011081900004","PNE-400-388","","","충방전동","4층","","","","충방전기"],["2011051300001","PNE-100-363","","","충방전동","4층","","","","충방전기"],["2011051300002","PNE-100-364","","","충방전동","4층","","","","충방전기"],["2012012603963","PNE-250-411","","","충방전동","지하","","","","충방전기"],["2012011603923","PNE-400-409(미래기술)","","","충방전동","2층","","","","충방전기"],["2012081704203","PNE-400-426","","","충방전동","지하","","","","충방전기"],["2012082104223","PNE-200-427","","","충방전동","2층","","","","충방전기"],["2012091404243","PNE-600-428","","","충방전동","2층","","","","충방전기"],["2012091404263","PNE-600-429","","","충방전동","2층","","","","충방전기"],["2012103104303","ETH-250-005","","","충방전동","지하","","","","충방전기"],["2013011004363","PNE-200-433","","","충방전동","2층","","","","충방전기"],["2013011004383","PNE-200-434","","","충방전동","2층","","","","충방전기"],["2013011004403","PNE-300-435","","","충방전동","4층","","","","충방전기"],["2013011004423","PNE-300-436","","","충방전동","4층","","","","충방전기"],["2013011004443","PNE-300-437","","","충방전동","4층","","","","충방전기"],["2013011004483","PNE-250-439","","","충방전동","지하","","","","충방전기"],["2010090600025","PNE-500-077","","","충방전동","3층","","","","충방전기"],["2010090600026","PNE-500-078","","","충방전동","2층","","","","충방전기"],["2010090600127","PNE-200-179","","","충방전동","4층","","","","충방전기"],["2010090600128","PNE-200-180","","","충방전동","4층","","","","충방전기"],["2010090600129","PNE-200-181","","","충방전동","4층","","","","충방전기"],["2010090600096","PNE-400-148","","","충방전동","4층","","","","충방전기"],["2010090600097","PNE-400-149(AR)","","","충방전동","4층","","","","충방전기"],["2010090600098","PNE-400-150","","","충방전동","4층","","","","충방전기"],["2010090600099","PNE-400-151","","","충방전동","4층","","","","충방전기"],["2010090600100","PNE-200-152","","","충방전동","4층","","","","충방전기"],["2010090600103","PNE-200-155","","","충방전동","4층","","","","충방전기"],["2010090600107","PNE-150-159(CTO)","","","충방전동","4층","","","","충방전기"],["2010090600113","PNE-400-165","","","충방전동","4층","","","","충방전기"],["2010090600114","PNE-400-166","","","충방전동","4층","","","","충방전기"],["2010090600115","PNE-400-167","","","충방전동","4층","","","","충방전기"],["2010090600116","PNE-400-168","","","충방전동","4층","","","","충방전기"],["2010101200021","PNE-150-114","","","충방전동","3층","","","","충방전기"],["2017020605713","CNS-350-005","","","충방전동","지하","","","","충방전기"],["2017022005792","PNE-300-551","","","충방전동","1층","","","","충방전기"],["2017091305952","CNS-200-006","","","","","","","","충방전기"],["2017091305953","PNE-250-559","","","","","","","","충방전기"],["2015110205405","PNE-200-521","","","충방전동","2층","","","","충방전기"],["2017120705993","PNE-200-J565","","","","","","","","충방전기"],["2018081606172","PNE-500-583","","","충방전동","1층","","","","충방전기"],["2015010805186","PNE-500-506","","","충방전동","1층","","","","충방전기"],["2017020605712","CNS-200-004","","","충방전동","4층","","","","충방전기"],["2017080705892","PNE-400-556","","","충방전동","4층","","","","충방전기"],["2017081105912","PNE-250-557","","","충방전동","1층","","","","충방전기"],["2017120705992","PNE-350-J564","","","","","","","","충방전기"],["2018042306072","PNE-200-574","","","충방전동","2층","","","","충방전기"],["2016111005628","PNE-200-539","","","충방전동","2층","","","","충방전기"],["2016111005631","PNE-200-542","","","충방전동","2층","","","","충방전기"],["2018020806032","PNE-200-568","","","충방전동","1층","","","","충방전기"],["2018020806033","PNE-200-569","","","충방전동","1층","","","","충방전기"],["2018020806035","PNE-200-571","","","충방전동","1층","","","","충방전기"],["2018042306074","PNE-200-576","","","충방전동","2층","","","","충방전기"],["2014081105145","PNE-200-504","","","충방전동","2층","","","","충방전기"],["2017111705973","PNE-200-J561","","","","","","","","충방전기"],["2017111705974","PNE-200-J562","","","","","","","","충방전기"],["2017111705975","PNE-200-J563","","","","","","","","충방전기"],["2018011706012","PNE-300-J566","","","3P동","1층","","","","충방전기"],["2014060305067","PNE-200-491","","","충방전동","3층","","","","충방전기"],["2014060305068","PNE-200-492","","","충방전동","3층","","","","충방전기"],["2014060305069","PNE-200-493","","","충방전동","3층","","","","충방전기"],["2014060305070","PNE-200-494","","","충방전동","4층","","","","충방전기"],["2014060305071","PNE-200-495","","","충방전동","4층","","","","충방전기"],["2014060305072","PNE-200-496","","","충방전동","4층","","","","충방전기"],["2014060305073","PNE-200-497","","","충방전동","4층","","","","충방전기"],["2014060305074","PNE-200-498","","","충방전동","4층","","","","충방전기"],["2016111005627","PNE-300-538","","","충방전동","2층","","","","충방전기"],["2016111005629","PNE-200-540","","","충방전동","2층","","","","충방전기"],["2018020806034","PNE-200-570","","","충방전동","1층","","","","충방전기"],["2018072606152","PNE-1000-582","","","충방전동","지하","","","","충방전기"],["2013101604703","PNE-400-450","","","충방전동","지하","","","","충방전기"],["2010101200031","PNE-200-124","","","충방전동","3층","","","","충방전기"],["2010101200034","PNE-200-111","","","충방전동","3층","","","","충방전기"],["2010101200037","PNE-200-121","","","충방전동","3층","","","","충방전기"],["2010111200002","PNE-200-213","","","충방전동","1층","","","","충방전기"],["2010111200005","PNE-400-216","","","충방전동","1층","","","","충방전기"],["2010090600021","PNE-500-073(수리불가)","","","충방전동","4층","","","","충방전기"],["2010090600117","PNE-400-169","","","충방전동","4층","","","","충방전기"],["2010090600178","PNE-200-230","","","충방전동","4층","","","","충방전기"],["2010090600061","PNE-200-239","","","충방전동","3층","","","","충방전기"],["2010090600069","PNE-200-247","","","충방전동","3층","","","","충방전기"],["2010090600070","PNE-075-116(미래기술)","","","충방전동","3층","","","","충방전기"],["2011012000319","PNE-100-193","","","충방전동","1층","","","","충방전기"],["2011012000320","PNE-100-194","","","충방전동","1층","","","","충방전기"],["2011012000322","PNE-100-196","","","충방전동","1층","","","","충방전기"],["2011012000329","PNE-100-203","","","충방전동","1층","","","","충방전기"],["2011012000330","PNE-100-204","","","충방전동","1층","","","","충방전기"],["2011012000331","PNE-100-205","","","충방전동","1층","","","","충방전기"],["2011012000332","PNE-200-273","","","충방전동","1층","","","","충방전기"],["2011012000333","PNE-200-274","","","충방전동","1층","","","","충방전기"],["2011012000334","PNE-200-275","","","충방전동","1층","","","","충방전기"],["2011012000336","PNE-200-277","","","충방전동","1층","","","","충방전기"],["2011012000337","PNE-200-278","","","충방전동","1층","","","","충방전기"],["2011021700001","PNE-200-282","","","충방전동","4층","","","","충방전기"],["2011032400002","PNE-250-339","","","충방전동","1층","","","","충방전기"],["2011032400003","PNE-250-340","","","충방전동","1층","","","","충방전기"],["2011032400004","PNE-250-341","","","충방전동","2층","","","","충방전기"],["2011032400005","PNE-250-342","","","충방전동","1층","","","","충방전기"],["2011032400006","PNE-250-343","","","충방전동","1층","","","","충방전기"],["2011032400007","PNE-250-344","","","충방전동","1층","","","","충방전기"],["2011033000004","PNE-200-348","","","충방전동","2층","","","","충방전기"],["2011033000006","PNE-200-350","","","충방전동","3층","","","","충방전기"],["2011033000015","PNE-100-359","","","충방전동","4층","","","","충방전기"],["2011051300003","PNE-200-365","","","충방전동","4층","","","","충방전기"],["2011051300004","PNE-200-366","","","충방전동","4층","","","","충방전기"],["2011051300006","PNE-300-368","","","충방전동","4층","","","","충방전기"],["2011051300009","PNE-500-371","","","충방전동","4층","","","","충방전기"],["2011051300010","PNE-500-372","","","충방전동","4층","","","","충방전기"],["2011051300011","PNE-500-373","","","충방전동","4층","","","","충방전기"],["2011051300012","PNE-500-374","","","충방전동","4층","","","","충방전기"],["2011051300013","PNE-500-375","","","충방전동","4층","","","","충방전기"],["2011051300015","PNE-500-377","","","충방전동","4층","","","","충방전기"],["2011033000018","PNE-200-362","","","충방전동","4층","","","","충방전기"],["2011033000017","PNE-400-361","","","충방전동","4층","","","","충방전기"],["2011033000007","PNE-200-351","","","충방전동","3층","","","","충방전기"],["2011033000013","PNE-075-357","","","충방전동","4층","","","","충방전기"],["2011051300019","PNE-400-381","","","충방전동","1층","","","","충방전기"],["2011033000016","PNE-400-360","","","충방전동","4층","","","","충방전기"],["2011051300016","PNE-250-378","","","충방전동","1층","","","","충방전기"],["2011051300018","PNE-250-380","","","충방전동","1층","","","","충방전기"],["2011033000014","PNE-150-358","","","충방전동","3층","","","","충방전기"],["2017111705972","PNE-200-J560","","","","","","","","충방전기"],["2017021305753","PNE-250-548","","","충방전동","2층","","","","충방전기"],["2018011706013","PNE-300-J567","","","3P동","1층","","","","충방전기"],["2014081105144","PNE-200-503","","","충방전동","2층","","","","충방전기"],["2018123106200","TOSHIBA-100-009","","","3P동","1층","","","","충방전기"],["2010112300001","PNE-400-191","","","충방전동","1층","","","","충방전기"],["2010112300002","PNE-400-192","","","충방전동","1층","","","","충방전기"],["2010120100001","PNE-200-217","","","충방전동","1층","","","","충방전기"],["2010090600029","PNE-400-081","","","충방전동","3층","","","","충방전기"],["2010090600030","PNE-400-082(미래기술)","","","충방전동","2층","","","","충방전기"],["2010090600101","PNE-200-153","","","충방전동","4층","","","","충방전기"],["2010121600001","PNE-250-218","","","충방전동","1층","","","","충방전기"],["2010121600002","PNE-250-219","","","충방전동","1층","","","","충방전기"],["2010121600003","PNE-250-220","","","충방전동","1층","","","","충방전기"],["2010121600006","PNE-250-223","","","충방전동","1층","","","","충방전기"],["2010121600007","PNE-250-224","","","충방전동","1층","","","","충방전기"],["2010121600008","PNE-250-225","","","충방전동","1층","","","","충방전기"],["2010121600009","PNE-200-083","","","충방전동","4층","","","","충방전기"],["2010121600010","PNE-200-084","","","충방전동","4층","","","","충방전기"],["2010121600026","PNE-200-100","","","충방전동","2층","","","","충방전기"],["2010121600027","PNE-200-101","","","충방전동","2층","","","","충방전기"],["2011011000001","PNE-200-206","","","충방전동","1층","","","","충방전기"],["2011011000002","PNE-200-207","","","충방전동","1층","","","","충방전기"],["2011011000003","PNE-200-208","","","충방전동","1층","","","","충방전기"],["2011011000004","PNE-200-209","","","충방전동","1층","","","","충방전기"],["2011011000005","PNE-200-210","","","충방전동","1층","","","","충방전기"],["2010090600017","PNE-200-069","","","충방전동","3층","","","","충방전기"],["2011012000016","PNE-100-317","","","3P동","1층","","","","충방전기"],["2011012000017","PNE-200-315","","","3P동","1층","","","","충방전기"],["2011012000018","PNE-200-316","","","3P동","1층","","","","충방전기"],["2011012600001","PNE-120-277","","","충방전동","4층","41206","","","충방전기"],["2011012600002","PNE-120-278","","","충방전동","4층","","","","충방전기"],["2011012600003","PNE-120-279","","","충방전동","4층","","","","충방전기"],["2011012600004","PNE-120-280","","","충방전동","4층","","","","충방전기"],["2011012600005","PNE-060-281","","","충방전동","4층","","","","충방전기"],["2011012600006","PNE-060-282","","","충방전동","4층","","","","충방전기"],["2011012600007","PNE-060-283","","","충방전동","4층","","","","충방전기"],["2011012600008","PNE-060-284","","","충방전동","4층","","","","충방전기"],["2011012600011","PNE-200-287","","","충방전동","4층","","","","충방전기"],["2019101406452","MST#2[60V/600A/4ch]","","","충방전동","1층","","","","충방전기"],["2019032106325","TEST-000-002","모델명 테스트","","충방전동","지하","","","","충방전기"],["P_CHDCH_202000001","PNE-200-161","","","충방전동","1층","","","","충방전기"],["P_CHDCH_202000004","PNE-200-164","","","충방전동","1층","","","","충방전기"],["P_CHDCH_202000003","PNE-200-163","","","충방전동","1층","","","","충방전기"],["P_CHDCH_202000002","PNE-200-162","","","충방전동","1층","","","","충방전기"],["P_CHDCH_202000179","PNE-400-70-SOX-001","","","충방전동","1층","","","","충방전기"],["P_CHDCH_002000026","PNE-20-4P326-005-E","P18120296CKS003","","4P동","3층","4P326","","","충방전기"],["P_CHDCH_002000027","PNE-20-4P326-004-D","P18120296CKS012","","4P동","3층","4P326","","","충방전기"],["P_CHDCH_002000028","PNE-20-4P326-003-C","P18120296CKS002","","4P동","3층","4P326","","","충방전기"],["P_CHDCH_002000029","PNE-20-3P241-005-E","P18120296CKS008","","3P동","2층","3P241","","","충방전기"],["P_CHDCH_002000032","PNE-20-3P241-001-A","P18120296CKS011","","3P동","2층","3P241","","","충방전기"],["P_CHDCH_002000033","PNE-30-3P242-003-C","P19020356BJIH002","","3P동","2층","3P241","","","충방전기"],["P_CHDCH_002000034","PNE-30-3P242-004-D","P19020356BJIH001","","3P동","2층","3P242","","","충방전기"],["P_CHDCH_002000036","PNE-40-3P242-005-E","P19010346BJIH001","","3P동","2층","3P242","","","충방전기"],["P_CHDCH_202000196","PNE-400-5-SOX-001","","","충방전동","1층","","","","충방전기"],["P_CHDCH_202000199","PNE-400-5-DP-001","","","충방전동","2층","","","","충방전기"],["P_CHDCH_202000208","PNE-200A-001","","","충방전동","1층","","","","충방전기"],["P_CHDCH_002000037","PNE-20-3P242-002-B","P19010346CJIH001","","3P동","2층","3P242","","","충방전기"],["P_CHDCH_002000038","PNE-50-3P242-009-I","P18120326BPYS004","","3P동","2층","3P242","","","충방전기"],["P_CHDCH_002000039","PNE-20-3P242-011-K","P18120306CKS001","","3P동","2층","3P242","","","충방전기"],["P_CHDCH_002000041","PNE-50-3P242-006-F","P18120326BPYS003","","3P동","2층","3P242","","","충방전기"],["P_CHDCH_002000043","PNE-20-3P242-008-H","P18120306CKS002","","3P동","2층","3P242","","","충방전기"],["P_CHDCH_002000044","PNE-30-3P223-001-A","0155BHHM001","","3P동","2층","223","","","충방전기"],["P_CHDCH_002000047","PNE-10-3P223-004-D","024VCJIH001","","3P동","2층","223","","","충방전기"],["P_CHDCH_002000048","PNE-60-3P121-001-A","P15120206BPYS001","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_002000049","PNE-10-4P146-선행개발2팀","P16070044CLES001 / P17090074DJIH001","","4P동","1층","4P146","","","충방전기"],["P_CHDCH_002000052","PNE-20-4P146-006-F","P15100154CAJN002","","4P동","1층","4P146","","","충방전기"],["P_CHDCH_002000053","PNE-6-5P139-A-선행개발2팀","P14030263CJIH002","","5P동","1층","5P139","","","충방전기"],["P_CHDCH_002000054","PNE-6-5P139-B-선행개발2팀","P14030263CJIH001","","5P동","1층","5P139","","","충방전기"],["P_CHDCH_002000056","PNE-40-4P122-004-D","P15070056BHHM002","","4P동","1층","4P122","","","충방전기"],["P_CHDCH_002000060","PNE-6-43210-008-H","P14110163CLES001","","4연구동","3층","43210","","","충방전기"],["P_CHDCH_002000061","PNE-40-5P138-009-I","P14100084BCYH001","","5P동","1층","5P138","","","충방전기"],["P_CHDCH_202000174","PNE-200-864","","","충방전동","2층","","","","충방전기"],["P_CHDCH_202000188","PNE-400-500-SOX-001","","","충방전동","지하","","","","충방전기"],["P_CHDCH_002000063","PNE-40-5P138-011-K","P14040303BPYS001","","5P동","1층","5P138","","","충방전기"],["P_CHDCH_002000064","PNE-6-5P138-012-L","P14070043CSAS002","","5P동","1층","5P138","","","충방전기"],["P_CHDCH_002000065","PNE-6-5P138-013-M","P14070043CSAS001","","5P동","1층","5P138","","","충방전기"],["P_CHDCH_002000066","PNE-6-5P139-014-N","P14040313CLJK001","","5P동","1층","5P139","","","충방전기"],["P_CHDCH_002000068","PNE-6-5P139-016-P","P14040323CLJK001","","5P동","1층","5P139","","","충방전기"],["P_CHDCH_002000073","PNE-20-5P138-021-V","P14010213BJIH002","","5P동","1층","5P138","","","충방전기"],["P_CHDCH_002000074","PNE-20-5P139-022-W","P14010213BJIH004","","5P동","1층","5P139","","","충방전기"],["P_CHDCH_002000075","PNE-20-5P139-023-X","P14010213BJIH005","","5P동","1층","5P139","","","충방전기"],["P_CHDCH_002000079","PNE-40-4B-003-C","P13010503CLJK001","","4연구동","지하","4연구동 지하(CT실)","","","충방전기"],["P_CHDCH_002000081","PNE-40-4B-005-E","P12110343CLSM003","","4연구동","지하","4연구동 지하(CT실)","","","충방전기"],["P_CHDCH_202000197","PNE-400-5-SOX-002","","","충방전동","1층","","","","충방전기"],["P_CHDCH_202000203","PNE-400-5-DP-004","","","충방전동","2층","","","","충방전기"],["P_CHDCH_202000223","PNE-600-5-DP-002","","","충방전동","2층","2F-R01-04","","","충방전기"],["P_CHDCH_002000083","PNE-7-4P121-007-G","P12110333CKSH001","","4P동","1층","4P121","","","충방전기"],["P_CHDCH_002000084","PNE-0.1-4P120-선행개발2팀","P17080085SJIH001","","4P동","1층","4P120","","","충방전기"],["P_CHDCH_002000089","PNE-6-4P324-007-G","P18080114CLES001","","4P동","3층","4P324","","","충방전기"],["P_CHDCH_002000090","PNE-6-4P326-001-A","P18080114CLES002","","4P동","3층","4P326","","","충방전기"],["P_CHDCH_002000091","PNE-6-4P326-002-B","P1808012VCKS001","","4P동","3층","4P326","","","충방전기"],["P_CHDCH_002000096","PNE-40-4P322-007-G","P18100256BPYS002","","4P동","3층","4P322","","","충방전기"],["P_CHDCH_002000097","PNE-40-4P324-002-B","P18100256BPYS001","","4P동","3층","4P324","","","충방전기"],["P_CHDCH_002000100","PNE-10-4P322-004-D","P1901037VCJIH001","","4P동","3층","4P322","","","충방전기"],["P_CHDCH_002000101","PNE-50-4P322-005-E","P18100246BPYS001","","4P동","3층","4P322","","","충방전기"],["P_CHDCH_002000103","PNE-8-4P322-002-B","P1902036VCJIH001","","4P동","3층","4P322","","","충방전기"],["P_CHDCH_002000104","PNE-8-4P322-001-A","P1902036VCJIH002","","4P동","3층","4P322","","","충방전기"],["P_CHDCH_202000201","PNE-400-5-DP-002","","","충방전동","2층","","","","충방전기"],["P_CHDCH_202000222","PNE-600-5-DP-001","","","충방전동","2층","2F-R2-02","","","충방전기"],["P_CHDCH_002000002","PNE-20-32221-002-B","P16080054CKS001","","3연구동","2층","32221","","","충방전기"],["P_CHDCH_002000003","PNE-40-32221-003-C","P16080096BLES001","","3연구동","2층","32221","","","충방전기"],["P_CHDCH_002000004","PNE-20-32220-004-D","P16080054CKS002","","3연구동","2층","32220","","","충방전기"],["P_CHDCH_002000006","PNE-20-32220-006-F","P15090114CLSM002","","3연구동","2층","32220","","","충방전기"],["P_CHDCH_002000007","PNE-20-32220-007-G","P17030224CKS001","","3연구동","2층","32220","","","충방전기"],["P_CHDCH_002000009","PNE-10-32220-009-I","P1708018VCJIH001","","3연구동","2층","32220","","","충방전기"],["P_CHDCH_002000011","PNE-10-32220-011-K","P1708017VCJIH001","","3연구동","2층","32220","","","충방전기"],["P_CHDCH_002000012","PNE-60-32218-012-L","P17080226BLES001","","3연구동","2층","32218","","","충방전기"],["P_CHDCH_002000015","PNE-20-32216-015-O","P16120134CKS001","","3연구동","2층","32216","","","충방전기"],["P_CHDCH_002000019","PNE-60-4P326-012-L","P18120306BPYS001","","4P동","3층","4P326","","","충방전기"],["P_CHDCH_002000022","PNE-20-4P326-009-I","P18120296CKS004","","4P동","3층","4P326","","","충방전기"],["P_CHDCH_002000023","PNE-20-4P326-008-H","P18120296CKS006","","4P동","3층","4P326","","","충방전기"],["P_CHDCH_002000024","PNE-20-4P326-007-G","P18120296CKS005","","4P동","3층","4P326","","","충방전기"],["P_CHDCH_002000025","PNE-20-4P326-006-F","P18120296CKS010","","4P동","3층","4P326","","","충방전기"],["P_CHDCH_002000105","PNE-20-4PW-001-A","P2001025CCA001","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000108","PNE-60-4PW-004-D","P2001037CBA001","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000110","PNE-50-4PW-006-F","P17080236BLES002","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000111","PNE-50-4PW-007-G","P17080236BLES001","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000113","PNE-10-4PW-009-I","P1912014CSA001","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000114","PNE-50-4PW-010-J","P1904003BCA003","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000116","PNE-50-4PW-012-L","P1904003BCA001","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000118","PNE-50-4PW-014-N","P2001034CBA001","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000122","PNE-40-4PW-018-R","P13110182BLJK001","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000124","PNE-50-4PW-020-U","P1911023CBA004","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000125","PNE-50-4PW-021-V","P1911023CBA001","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000126","PNE-50-4PW-022-W","P1911023CBA002","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000127","PNE-50-4PW-023-X","P2001036CBA001","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000130","PNE-10-4P120-002-B","P1908010CCA004","","4P동","1층","4P120","","","충방전기"],["P_CHDCH_002000131","PNE-8-4P120-003-C","P1904001CCA001","","4P동","1층","4P120","","","충방전기"],["P_CHDCH_002000133","PNE-20-4P120-005-E","P2003033CCA001","","4P동","1층","4P120","","","충방전기"],["P_CHDCH_002000137","PNE-0.5-4P120-009-I","P17110165SJIH001","","4P동","1층","4P120","","","충방전기"],["P_CHDCH_002000139","PNE-100-4P120-011-K","P1908018CBA002","","4P동","1층","4P120","","","충방전기"],["P_CHDCH_002000174","PNE-0.1-43210-007-G2","P14010213CLES001 / P14101023DJIH001","","4연구동","3층","43210","","","충방전기"],["P_CHDCH_202000248","APRO-200-5-DP-002","","","충방전동","2층","","","","충방전기"],["P_CHDCH_002000142","PNE-0.5-4P120-014-N","P2003015CSA001","","4P동","1층","4P120","","","충방전기"],["P_CHDCH_002000143","PNE-0.5-4P120-015-O","P2003015CSA002","","4P동","1층","4P120","","","충방전기"],["P_CHDCH_002000144","PNE-10-4P121-016-P","P1907011CCA001","","4P동","1층","4P121","","","충방전기"],["P_CHDCH_002000145","PNE-40-4P121-017-Q","P2003008CMA002","","4P동","1층","4P121","","","충방전기"],["P_CHDCH_002000147","PNE-10-4P121-019-T","P2001024CCA001","","4P동","1층","4P121","","","충방전기"],["P_CHDCH_002000149","PNE-10-4P121-021-V","P1908010CCA001","","4P동","1층","4P121","","","충방전기"],["P_CHDCH_002000150","PNE-10-4P121-022-W","P1908010CCA002","","4P동","1층","4P121","","","충방전기"],["P_CHDCH_002000154","PNE-6-4P122-선행개발2팀","P11022301CKSM001","","4P동","1층","4P122","","","충방전기"],["P_CHDCH_002000155","PNE-10-4P122-002-B","P11022311CKSM001","","4P동","1층","4P122","","","충방전기"],["P_CHDCH_002000164","PNE-20-4P122-011-K","P11080191CLSM002","","4P동","1층","4P122","","","충방전기"],["P_CHDCH_002000165","PNE-40-4P122-012-L","P11080181CLSM003","","4P동","1층","4P122","","","충방전기"],["P_CHDCH_002000167","PNE-6-4P122-014-N","P13060063CLJK001","","4P동","1층","4P122","","","충방전기"],["P_CHDCH_002000169","PNE-40-4P122-016-P","P11080181CLSM001","","4P동","1층","4P122","","","충방전기"],["P_CHDCH_002000170","PNE-40-4P122-017-Q","P11080181CLSM002","","4P동","1층","4P122","","","충방전기"],["P_CHDCH_002000171","PNE-40-4P122-018-R","P19010396BJIH001","","4P동","1층","4P122","","","충방전기"],["P_CHDCH_202100332","PNE-10-43208-001-A","P1912018CCA001","","4연구동","3층","43208","","","충방전기"],["P_CHDCH_202100370","PNE-50-43210-007-G","P2010015CBA001","","4연구동","3층","43210","","","충방전기"],["P_CHDCH_202000270","APRO-Swelling-001","","","가공동","1층","GH-17호","","","충방전기"],["P_CHDCH_202100369","PNE-50-43208-006-F","P2010016CBA001","","4연구동","3층","43208","","","충방전기"],["P_CHDCH_202000263","MST#6[90V600A/4ch]","","","충방전동","지하","","","","충방전기"],["P_CHDCH_202000271","APRO-Swelling-002","","","가공동","1층","","","","충방전기"],["P_CHDCH_202000307","PNE-Swelling-002","","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_202100346","PNE-10-43208-003-C","P1912018CCA002","","4연구동","3층","43208","","","충방전기"],["P_CHDCH_202000304","Pilot-300A","","","전지동","3층","","","","충방전기"],["P_CHDCH_202000316","PNE-Swelling-001","","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_202100360","PNE-10-43208-005-E","P2010011CCA001","","4연구동","3층","43208","","","충방전기"],["P_CHDCH_202101297","Z0931_충방전기(모노셀)","","","5P동","","","","","충방전기"],["P_CHDCH_202201595","코인셀충방전기(제어및지그포함)-MT01","","","5P동","","","","","충방전기"],["2012012603983","PNE-250-412","","","충방전동","지하","","","","충방전기"],["2010090600104","PNE-200-156","","","충방전동","4층","","","","충방전기"],["2016102705589","CNS-250-002","","","충방전동","1층","","","","충방전기"],["2011012000321","PNE-100-195","","","충방전동","1층","","","","충방전기"],["2011051300017","PNE-250-379","","","충방전동","1층","","","","충방전기"],["P_CHDCH_202201552","5V 5A 충방전기 64ch","","","","","","","","충방전기"],["P_CHDCH_202201669","BRC2-05-800","BRC2-05-800","","가공동","1층","GH-17호","","","충방전기"],["P_CHDCH_002000085","PNE-40-4B-009-I","P12110343CLSM002","","4연구동","지하","4연구동 지하(CT실)","","","충방전기"],["2011012000335","PNE-200-276","","","충방전동","1층","","","","충방전기"],["2010121600004","PNE-250-221","","","충방전동","1층","","","","충방전기"],["P_CHDCH_002000005","PNE-20-32220-005-E","P15090114CLSM001","","3연구동","2층","32220","","","충방전기"],["P_CHDCH_002000069","PNE-10-43210-017-Q","P14040283CSAS001","","4연구동","3층","43210","","","충방전기"],["P_CHDCH_002000092","PNE-8-4P324-005-E","P1807007VCKS001","","4P동","3층","4P324","","","충방전기"],["P_CHDCH_002000117","PNE-50-4PW-013-M","P2001034CBA002","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000157","PNE-40-4P122-019-S","P11011981CLSM001","","4P동","1층","4P122","","","충방전기"],["2012091404283","PNE-600-430","","","충방전동","2층","","","","충방전기"],["P_CHDCH_002000072","PNE-20-5P138-020-U","P14010213BJIH001","","5P동","1층","5P138","","","충방전기"],["P_CHDCH_202202008","PNE-20-3P232-001-A","P2204054CCA001","","3P동","2층","3P232","","","충방전기"],["P_CHDCH_202100973","충방전기 5V 10A 84CH","","","충방전동","3층","","","","충방전기"],["P_CHDCH_202000245","MST#4[60V/600A/4ch]","","","충방전동","1층","","","","충방전기"],["2010121600005","MST#1[70V/250A/2ch]","","","충방전동","1층","","","","충방전기"],["P_CHDCH_202202318","PNE-Swelling-008","","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_202202319","PNE-Swelling-009","","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_202100800","PNE-20-4P146-001-A","P2009005CCA001","","4P동","1층","4P146","","","충방전기"],["P_CHDCH_202101148","PNE-200A-002","","","충방전동","지하","","","","충방전기"],["P_CHDCH_202201628","충방전 시험기","충방전 시험기 toyo","","","","","","","충방전기"],["P_CHDCH_202201701","BIOLOGIC-VMP3-004","VMP3","","","","","","","충방전기"],["P_CHDCH_202201702","모노셀001","PEBC050.5","","","","","","","충방전기"],["P_CHDCH_202201705","PNE-200-165","","","전지동","1층","","","","충방전기"],["P_CHDCH_002000017","PNE-10-4P326-011-K","P1812028VCKS001","","4P동","3층","4P326","","","충방전기"],["P_CHDCH_202202320","PNE-Swelling-010","","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_202101296","BR19057_5V 10A_충방전기_민지원 (SP08)","","","충방전동","지하","","","","충방전기"],["P_CHDCH_202101298","Z0931_충방전기(폴리머셀)","","","5P동","","","","","충방전기"],["P_CHDCH_202201713","PNE-100V100A-B2F-01","","","","","","","","충방전기"],["P_CHDCH_202201755","PNE-400A-001","","","충방전동","4층","4B(충방전실)","","","충방전기"],["2010090600102","PNE-200-154","","","충방전동","4층","","","","충방전기"],["2016121205673","PNE-500-546","","","충방전동","1층","","","","충방전기"],["2010101200029","PNE-200-126","","","충방전동","3층","","","","충방전기"],["2011032400001","PNE-250-338","","","충방전동","1층","","","","충방전기"],["P_CHDCH_002000008","PNE-20-32220-008-H","P17030224CKS002","","3연구동","2층","32220","","","충방전기"],["P_CHDCH_002000141","PNE-10-4P120-013-M","P1907008CCA001","","4P동","1층","4P120","","","충방전기"],["P_CHDCH_002000106","PNE-10-4PW-002-B","P2001024CCA002","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000135","PNE-30-4P120-007-G","P1908019CBA001","","4P동","1층","4P120","","","충방전기"],["P_CHDCH_202201617","원통형 충방전기 system_60ch","원통형 충방전기 system_60ch","","","","","","","충방전기"],["P_CHDCH_202201643","J14EM5_multi Impedance Analyzer _박솔지","","","","","","","","충방전기"],["P_CHDCH_002000095","PNE-10-4P324-004-D","D1806006VCKS002","","4P동","3층","4P324","","","충방전기"],["P_CHDCH_002000158","PNE-0.1-4P122-005-E","P11100331CKSM001","","4P동","1층","4P122","","","충방전기"],["P_CHDCH_202302763","PNE-20-3PL22-002-B","P2204051CCA001","","3P동","로비","3PL22","","","충방전기"],["P_CHDCH_202302896","PNE-0.5-3PL22-001-A","P2204036CSA001","","3P동","로비","3PL22","","","충방전기"],["P_CHDCH_002000087","PNE-6-4B-011-K","P12110373CSAS001","","4연구동","지하","4연구동 지하(CT실)","","","충방전기"],["P_CHDCH_202302904","전력망 ESS - 1500V","","","전지동","2층","B2208","","","충방전기"],["P_CHDCH_202101294","N08D1_충방전기 Set","","","5P동","","","","","충방전기"],["P_CHDCH_202201651","J063_coin 충방전기_윤수진","","","","","","","","충방전기"],["P_CHDCH_002000030","PNE-20-3P241-006-F","P18120296CKS009","","3P동","2층","3P241","","","충방전기"],["P_CHDCH_202000198","PNE-400-5-SOX-003","","","충방전동","1층","","","","충방전기"],["P_CHDCH_002000051","PNE-20-4P140-005-E","P15100154CAJN001","","4P동","1층","4P140[(소)충방전실]","","","충방전기"],["P_CHDCH_002000058","PNE-7-43210-006-F","P14100123CCYH001","","4연구동","3층","43210","","","충방전기"],["P_CHDCH_002000071","PNE-20-5P138-019-T","P14010213BJIH003","","5P동","1층","5P138","","","충방전기"],["P_CHDCH_002000077","PNE-40-4B-001-A","P13010503CLJK002","","4연구동","지하","4연구동 지하(CT실)","","","충방전기"],["P_CHDCH_002000086","PNE-40-4B-010-J","P12110343CLSM001","","4연구동","지하","4연구동 지하(CT실)","","","충방전기"],["P_CHDCH_002000093","PNE-6-4P324-006-F","P18080114CLES003","","4P동","3층","4P324","","","충방전기"],["P_CHDCH_002000018","PNE-10-4P326-013-M","P1812028VCKS003","","4P동","3층","4P326","","","충방전기"],["P_CHDCH_202000247","APRO-200-5-DP-001","","","충방전동","지하","","","","충방전기"],["P_CHDCH_202201642","J0633_모노셀 충방전기 5V/500mA","","","","","","","","충방전기"],["P_CHDCH_202100932","PNE-200-CDR2-3","P2102017CRAP01","","충방전동","2층","소형장비위치실","","","충방전기"],["P_CHDCH_202201600","충방전기(5V/4A 48CH*3) block2","","","","","","","","충방전기"],["P_CHDCH_202201656","구토요 (Block4)","","","5P동","","","","","충방전기"],["P_CHDCH_202201657","Potentiostat (Biologics)","","","","","","","","충방전기"],["P_CHDCH_202201731","PNE-WORK-100V-100A-4CH-J","","","가공동","1층","","","","충방전기"],["P_CHDCH_202201733","PNE-WORK-100V-100A-4CH-L","","","가공동","1층","","","","충방전기"],["P_CHDCH_202405501","CP02","","","5P동","2층","","","","충방전기"],["P_CHDCH_002000115","PNE-50-4PW-011-K","P1904003BCA002","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000121","PNE-20-4PW-017-Q","P2002027CCA001","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000128","PNE-50-4PW-024-Y","P2001036CBA002","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000134","PNE-10-4P120-006-F","P2003032CCA001","","4P동","1층","4P120","","","충방전기"],["P_CHDCH_202100337","PNE-10-43208-002-B","P2009006CCA001","","4연구동","3층","43208","","","충방전기"],["P_CHDCH_202303466","모노셀003","SC 05-0.5","","4연구동","3층","","","","충방전기"],["P_CHDCH_202100903","PNE-20-43210-008-H","P2102021CCA001","","4연구동","3층","43210","","","충방전기"],["P_CHDCH_202201554","N08B1_셀 충방전설비","","","4P동","1층","","","","충방전기"],["P_CHDCH_202201754","PNE-300-169","","","","","","","","충방전기"],["P_CHDCH_202201737","D14MB1_충방전기-SP04","PECC05-10","","5P동","","","","","충방전기"],["P_CHDCH_202201836","고전압 충방전기_350V","","","전지동","","","","","충방전기"],["P_CHDCH_002000102","PNE-60-4P322-003-C","P18100226BPYS001","","4P동","3층","4P322","","","충방전기"],["P_CHDCH_002000070","PNE-7-43210-018-R","P14010233CSAS001","","4연구동","3층","43210","","","충방전기"],["P_CHDCH_002000062","PNE-40-5P138-010-J","P14100084BCYH002","","5P동","1층","5P138","","","충방전기"],["P_CHDCH_002000055","PNE-40-5P139-003-C","P15070056BHHM001","","5P동","1층","5P139","","","충방전기"],["P_CHDCH_002000050","PNE-6-4P140-002-B","P17010214CJIH001","","4P동","1층","4P140[(소)충방전실]","","","충방전기"],["P_CHDCH_002000146","PNE-40-4P121-018-R","P2003008CMA001","","4P동","1층","4P121","","","충방전기"],["P_CHDCH_202303253","Cell Cycler (5V 6A 93ch)","","","전지동","2층","B2208","","","충방전기"],["P_CHDCH_202303261","BSS_100V150A#3(소형)","100V 150A","","전지동","3층","","","","충방전기"],["P_CHDCH_202303264","PNE-0.1-3P325-002-B","P2207004PCSA001","","3P동","3층","3P325","","","충방전기"],["P_CHDCH_202303266","PNE-50-3P325-004-D","P2211017PCRA001","","3P동","3층","3P325","","","충방전기"],["P_CHDCH_202101292","Z0931_모노셀 충방전기 (MP02)","","","5P동","","","","","충방전기"],["P_CHDCH_002000013","PNE-10-32218-013-M","P1708018VCJIH002","","3연구동","2층","32218","","","충방전기"],["P_CHDCH_002000001","PNE-20-32221-001-A","P16080054CKS003","","3연구동","2층","32221","","","충방전기"],["P_CHDCH_202101127","PNE-200-499","","","충방전동","3층","","","","충방전기"],["P_CHDCH_202201556","PNE-MP07","","","5P동","","","","","충방전기"],["P_CHDCH_202202284","PNE-020-319","","","","","","","","충방전기"],["P_CHDCH_202202286","PNE-020-322","","","","","","","","충방전기"],["P_CHDCH_202303246","QS연구팀-10A-64Ch","","","3연구동","2층","","","","충방전기"],["P_CHDCH_202101024","PNE-50-B2214-Overcharge-B","","","전지동","","","","","충방전기"],["P_CHDCH_202201641","CMD 코인셀 PNE","PNE","","5P동","","","","","충방전기"],["P_CHDCH_202201649","N08D1_충방전기 Set 잔여 구매건","","","","","","","","충방전기"],["P_CHDCH_202201650","J0633_multi impedance analyzer","","","","","","","","충방전기"],["P_CHDCH_202201724","PNX_5V30A","","","5P동","","","","","충방전기"],["P_CHDCH_202303230","PNE-Recycle-Coin-001","","","5P동","2층","","","","충방전기"],["P_CHDCH_202303482","전지동_활성화_PNE_2호기","","","전지동","3층","","","","충방전기"],["P_CHDCH_202303512","PNE 5V, 20A 64ch_1","","","5P동","1층","","","","충방전기"],["P_CHDCH_202100909","PNE-50-3P323-002-B","P2103023CBA001","","3P동","3층","3P323","","","충방전기"],["P_CHDCH_202202285","PNE-020-320","","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_202303265","PNE-10-3P325-003-C","P2208013PCCA001","","3P동","3층","3P325","","","충방전기"],["P_CHDCH_202303267","PNE-20-3P325-005-E","P2210023PCCA002","","3P동","3층","3P325","","","충방전기"],["P_CHDCH_202303268","PNE-20-3P325-006-F","P2210023PCCA001","","3P동","3층","3P325","","","충방전기"],["P_CHDCH_002000076","PNE-7-5P139-024-Y","P14010233CSAS002","","5P동","1층","5P139","","","충방전기"],["P_CHDCH_202201593","충방전기(피앤이솔루션社)-SP07","","","5P동","","","","","충방전기"],["P_CHDCH_202201614","토요충방전기 45도(이관)","","","","","","","","충방전기"],["P_CHDCH_202201635","D1251_충방전기(WPG10e)","WPG10e","","","","","","","충방전기"],["P_CHDCH_202201636","AMD_PNE Cycler1","","","","","","","","충방전기"],["P_CHDCH_202201706","PNE-200-166","","","전지동","1층","","","","충방전기"],["P_CHDCH_202201844","PNE-Swelling-007","","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_202100971","코인셀 충방전기(100채널,PNE)","","","충방전동","지하","5P235","","","충방전기"],["2011033000011","PNE-200-355","","","충방전동","3층","","","","충방전기"],["P_CHDCH_202201652","충방전기(5V100mA)","","","5P동","","","","","충방전기"],["P_CHDCH_202201689","Potentiostat Biologic VSP-300","","","5P동","","","","","충방전기"],["P_CHDCH_202201653","PNE 신규 1 180ch (5V500mA)","","","5P동","","","","","충방전기"],["P_CHDCH_202303513","PNE 5V 20A 64CH_2","","","5P동","1층","","","","충방전기"],["P_CHDCH_202100379","MST#7[110V/600A/4ch]","","","충방전동","지하","","","","충방전기"],["P_CHDCH_202201496","PNE-JJ-100V-100A-4CH-F","P2112058PSA001","","가공동","1층","","","","충방전기"],["P_CHDCH_202201618","200A 1ch+5A 31ch 충방전기","SP01","","5P동","","","","","충방전기"],["P_CHDCH_202201709","PNE-100V200A-B2F-01","P2103055PSA002","","5P동","","","","","충방전기"],["P_CHDCH_202201710","PNE-100V200A-B2F-02","P2103055PSA001","","","","","","","충방전기"],["P_CHDCH_202201730","PNE-WORK-100V-100A-4CH-I","","","가공동","1층","","","","충방전기"],["P_CHDCH_202201732","PNE-WORK-100V-100A-4CH-K","","","가공동","1층","","","","충방전기"],["P_CHDCH_202201784","코인셀 충방전기3_전극기반기술팀","","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_002000010","PNE-20-32218-010-J","P17030224CKS003","","3연구동","2층","32218","","","충방전기"],["P_CHDCH_202201598","J0633","","","","","","","","충방전기"],["P_CHDCH_202303255","Cell Cycler (5V 20A 64ch)","","","전지동","2층","B2208","","","충방전기"],["P_CHDCH_202100929","PNE-300-CDR2-5","P2101022CBA001","","충방전동","2층","소형장비위치실","","","충방전기"],["P_CHDCH_202100931","PNE-200-CDR2-4","P2102017CRAP02","","충방전동","2층","소형장비위치실","","","충방전기"],["P_CHDCH_202100933","PNE-200-CDR2-2","P2102018CRAP01","","충방전동","2층","소형장비위치실","","","충방전기"],["P_CHDCH_202100990","PNE_PERC05-200","PERC05-200","","충방전동","1층","","","","충방전기"],["P_CHDCH_202302731","BR21001_5V 10A_충방전기_민지원","","","5P동","","","","","충방전기"],["P_CHDCH_002000040","PNE-50-3P242-010-J","P18120326BPYS002","","3P동","2층","3P242","","","충방전기"],["P_CHDCH_202302827","PNE-20A-5P211-원통형64채널-A","","","5P동","2층","","","","충방전기"],["P_CHDCH_202201584","5V 5A 충방전기 64ch","","","5P동","","","","","충방전기"],["P_CHDCH_202201734","Potensiostat_1","VMP3","","가공동","1층","","","","충방전기"],["2011011000006","PNE-200-211","","","충방전동","1층","","","","충방전기"],["P_CHDCH_002000045","PNE-3-3P223-002-B","0583CHHM001","","3P동","2층","223","","","충방전기"],["P_CHDCH_002000151","PNE-10-4P121-023-X","P1908010CCA003","","4P동","1층","4P121","","","충방전기"],["P_CHDCH_202302981","MST#14[110V/600A/4ch]","PSC110-600P","","충방전동","1층","","","","충방전기"],["P_CHDCH_202202013","PNE-20-3P232-002-B","P2204054CCA002","","3P동","2층","3P232","","","충방전기"],["P_CHDCH_202202014","PNE-20-3P232-003-C","P2204054CCA003","","3P동","2층","3P232","","","충방전기"],["P_CHDCH_202201495","PNE-JJ-100V-200A-4CH-E","P2108037PSA001","","충방전동","1층","4B(충방전실)","","","충방전기"],["P_CHDCH_002000035","PNE-40-3P242-001-A","P19020366BJIH001","","3P동","2층","3P242","","","충방전기"],["2019101406453","MST#3[90V/600A/4ch]","","","충방전동","1층","","","","충방전기"],["P_CHDCH_202201610","BR19087_Potentios EIS&3E_김형석","VMP3","","가공동","1층","GH-17호","","","충방전기"],["P_CHDCH_202201637","AMD_Toyo_Coincell blk5","","","","","","","","충방전기"],["P_CHDCH_202201640","AMD_Toyo_Coincell blk6","","","","","","","","충방전기"],["P_CHDCH_002000021","PNE-20-4P326-010-J","P18120296CKS001","","4P동","3층","4P326","","","충방전기"],["P_CHDCH_202100928","PNE-300-152","","","전지동","1층","","","","충방전기"],["P_CHDCH_202100930","PNE-300-CDR2-1","P2010010CRA001","","충방전동","2층","소형장비위치실","","","충방전기"],["P_CHDCH_202101023","PNE-50-B2214-Overcharge-A","","","전지동","","","","","충방전기"],["P_CHDCH_202101064","PST#5[450-200]","PSC450-200","","전지동","1층","환경실험실","","","충방전기"],["P_CHDCH_202201550","PNX_5V20A","","","5P동","","","","","충방전기"],["P_CHDCH_002000109","PNE-10-4PW-005-E","P2001024CCA004","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_202201699","PNE-Swelling-004/005","PEBC5200","","","","","","","충방전기"],["P_CHDCH_202100908","PNE-50-3P323-001-A","P2103023CBA003","","3P동","3층","3P323","","","충방전기"],["P_CHDCH_002000046","PNE-6-3P223-003-C","0593CPHW001","","3P동","2층","223","","","충방전기"],["P_CHDCH_202101078","삼전극 모노셀충방전기","ㅁㅁㅁㅁ","","충방전동","지하","","","","충방전기"],["P_CHDCH_202303235","PNE-Recycle-Mono-001","","","5P동","2층","","","","충방전기"],["P_CHDCH_202303241","PNE-Recycle-Mono-002","","","5P동","2층","","","","충방전기"],["P_CHDCH_202303254","Cell Cycler (5V 6A 96ch)","","","전지동","2층","B2208","","","충방전기"],["P_CHDCH_202303260","BSS_100V150A#2(소형)","100V 150A","","전지동","3층","","","","충방전기"],["P_CHDCH_002000059","PNE-0.2-43210-007-G1","P14010213CLES001 / P14101023DJIH001","","4연구동","3층","43210","","","충방전기"],["P_CHDCH_202202304","5V 400A 충방전기","","","제2셀안전동","","","","","충방전기"],["P_CHDCH_202201616","Potentiostat","","","","","","","","충방전기"],["P_CHDCH_202201696","BIOLOGIC-VMP3-002","VMP3","","","","","","","충방전기"],["P_CHDCH_202201712","PNE-100V200A-B2F-04","P2107025PSA002","","","","","","","충방전기"],["P_CHDCH_202201756","PNE-400-171","","","충방전동","4층","4B(충방전실)","","","충방전기"],["P_CHDCH_202201834","고전압 충방전기_600V","","","전지동","","","","","충방전기"],["P_CHDCH_002000042","PNE-50-3P242-007-G","P18120326BPYS001","","3P동","2층","3P242","","","충방전기"],["P_CHDCH_002000136","PNE-30-4P120-008-H","P1908019CBA002","","4P동","1층","4P120","","","충방전기"],["P_CHDCH_202201583","MP03_D0941_모노셀 충방전기(5V,1A,128ch)","","","5P동","2층","","","","충방전기"],["P_CHDCH_202201639","AMD_Toyo_Coincell blk2","","","","","","","","충방전기"],["P_CHDCH_202201688","Potentiostat Biologic VMP3","","","5P동","","","","","충방전기"],["P_CHDCH_202201703","모노셀002","PESC05-0.5","","","","","","","충방전기"],["P_CHDCH_202202288","HNT-10-3P325-008-H","HC1005P","","3P동","3층","3P325","","","충방전기"],["P_CHDCH_202303259","BSS_100V150A#1(소형)","100V 150A","","전지동","3층","","","","충방전기"],["P_CHDCH_202101251","PNE-200-500","","","충방전동","4층","","","","충방전기"],["P_CHDCH_202101295","200A 1ch+5A 31ch 충방전기 (SP01)","","","충방전동","지하","","","","충방전기"],["P_CHDCH_202201735","Potentiostat_2","VMP3","","가공동","1층","","","","충방전기"],["2010060800039","PNE-200-024","","","충방전동","4층","","","","충방전기"],["P_ETC_202000004","자동차 성능(Cell) 기타-Dummy DJ","","","","","","","","충방전기"],["P_CHDCH_202201596","J0621_Battery testing system","","","5P동","","","","","충방전기"],["P_CHDCH_002000082","PNE-40-4P120-006-F","P12110353CPHW001","","4P동","1층","4P120","","","충방전기"],["P_CHDCH_202201655","신토요","","","5P동","","","","","충방전기"],["P_CHDCH_002000156","PNE-40-4P122-003-C","P11011981CLSM002","","4P동","1층","4P122","","","충방전기"],["P_CHDCH_202201597","충방전 시험장치 set","","","5P동","","","","","충방전기"],["P_CHDCH_202201612","충방전기 (5V5A)","","","5P동","","","","","충방전기"],["P_CHDCH_202201613","모노셀 상온 100ch","","","5P동","","","","","충방전기"],["P_CHDCH_202201770","코인셀 충방전기1_전극기반기술팀","","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_202101191","PNE-500-JJ3-001-B","","","가공동","1층","GH-25호","","","충방전기"],["P_CHDCH_202303022","PNE-500-250-4CH","PSC500-250P","","가공동","1층","","","","충방전기"],["P_CHDCH_202201690","Arbin cycler_충방전기","","","충방전동","1층","","","","충방전기"],["P_CHDCH_202201714","PNE-100V100A-B2F-02","","","","","","","","충방전기"],["P_CHDCH_202201780","모노셀 충방전기_전극기반기술팀","","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_202202057","BM_셀충방전기","","","","","","","","충방전기"],["P_CHDCH_202202287","PNE-020-321","","","","","","","","충방전기"],["P_CHDCH_202202290","HNT-10-4P146-003-C","HC1005P","","4P동","1층","4P146","","","충방전기"],["P_CHDCH_202202311","MST#12[150V/600A/4ch]","","","가공동","1층","","","","충방전기"],["P_CHDCH_202202312","MST#13[150V/600A/4ch]","","","가공동","1층","","","","충방전기"],["2014052704983","MACCOR-420-001","","","충방전동","2층","","","","충방전기"],["P_CHDCH_202201750","원통형2 충방전기","CC 05-20","","5P동","2층","","","","충방전기"],["P_CHDCH_202201605","J0633_충방전기(폴리머형)","","","","","","","","충방전기"],["P_CHDCH_202201783","코인셀 충방전기2_전극기반기술팀","","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_002000140","PNE-20-4P120-012-L","P1907009CCA001","","4P동","1층","4P120","","","충방전기"],["P_CHDCH_202202297","BR21033_PNE 충방전기_윤여주","SC05-0.5","","5P동","","","","","충방전기"],["P_CHDCH_202303781","PNE-Swelling-012","F2311LP5022","","충방전동","3층","","","","충방전기"],["P_CHDCH_202303782","PNE-Swelling-011","F2311LP5023","","충방전동","3층","","","","충방전기"],["P_CHDCH_202100831","PNE-0.5-4P146-006-F","P2009006CSA002","","4P동","1층","4P146","","","충방전기"],["P_CHDCH_202201654","구토요 (Block3)","","","5P동","","","","","충방전기"],["P_CHDCH_202302828","PNE-20A-5P211-원통형64채널-B","","","5P동","2층","","","","충방전기"],["P_CHDCH_202303021","PNE-500-250-2CH","PSC500-250P","","가공동","1층","","","","충방전기"],["P_CHDCH_202100801","PNE-20-4P146-002-B","P2009005CCA002","","4P동","1층","4P146","","","충방전기"],["P_CHDCH_202100802","PNE-10-4P146-003-C","P2009010CCA001","","4P동","1층","4P146","","","충방전기"],["P_CHDCH_202201599","충방전기(5V/4A 48CH*3) block3","","","","","","","","충방전기"],["P_CHDCH_202201601","충방전기(5V/4A 48CH*3) block1","","","","","","","","충방전기"],["P_CHDCH_202303484","전지동_활성화_APRO_2호기","","","전지동","3층","","","","충방전기"],["P_CHDCH_202101018","PNE-500-JJ3-001-A","","","가공동","1층","GH-25호","","","충방전기"],["P_CHDCH_202201611","D14BS6_CellCycler_이범진","LBT21014","","가공동","","","","","충방전기"],["P_CHDCH_202201704","PNE-monocell-06-001","PECC05-06","","","","","","","충방전기"],["P_CHDCH_202201707","PNE-200-167","","","전지동","1층","","","","충방전기"],["P_CHDCH_202201825","배터리 모듈 충방전기","","","전지동","","","","","충방전기"],["P_CHDCH_002000123","PNE-50-4PW-019-T","P1911023CBA003","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_202100927","PNE-300-151","","","전지동","1층","","","","충방전기"],["P_CHDCH_202201638","충방전 시험기","충방전 시험기 toyo","","","","","","","충방전기"],["P_CHDCH_202201687","Bio-Logic potentiostat_VMP-3e","VMP-3e","","","","","","","충방전기"],["P_CHDCH_202201736","BR19059_5V 500mA급 CYCLER-MP08","","","5P동","","","","","충방전기"],["P_CHDCH_002000078","PNE-40-4B-002-B","P13010503CLJK003","","4연구동","지하","4연구동 지하(CT실)","","","충방전기"],["P_CHDCH_202202687","PNE-5-3PL22-001-A","P2202028CBA001","","3P동","로비","3PL22","","","충방전기"],["P_CHDCH_202303481","전지동_활성화_PNE_1호기","","","전지동","3층","","","","충방전기"],["P_CHDCH_202101014","PNE 모노셀 충방전기","","","5P동","","","","","충방전기"],["P_CHDCH_202202289","HNT-10-3P325-007-G","HC1005P","","3P동","3층","3P325","","","충방전기"],["P_CHDCH_202302903","전력망 ESS - 1000V","","","전지동","2층","B2208","","","충방전기"],["P_CHDCH_202101065","MST#9[110V/600A/4ch]","PSC110-600","","가공동","1층","","","","충방전기"],["P_CHDCH_202101293","J1212_PNE 충방전기 (5 V / 500 mA) (MP06)","","","5P동","","","","","충방전기"],["P_CHDCH_202101334","PNE-1500","BRC2 05-1500","","가공동","1층","","","","충방전기"],["P_CHDCH_202303783","PNE-Swelling-013","","","충방전동","3층","","","","충방전기"],["P_CHDCH_202303045","BR21033_모노셀용 충방전기_윤여주","SC05-0.5","","5P동","2층","","","","충방전기"],["P_CHDCH_002000168","PNE-20-4P122-015-O","P11080191CLSM001","","4P동","1층","4P122","","","충방전기"],["P_CHDCH_202303262","BSS_100V200A#4(소형)","150V200A","","전지동","3층","","","","충방전기"],["P_CHDCH_202303263","PNE-10-3P325-001-A","P2208013PCCA002","","3P동","3층","3P325","","","충방전기"],["2011012600010","PNE-200-286","","","충방전동","4층","","","","충방전기"],["P_CHDCH_202201711","PNE-100V200A-B2F-03","P2107025PSA001","","","","","","","충방전기"],["P_CHDCH_202201725","Potentiostat BCS-815","","","","","","","","충방전기"],["P_CHDCH_202201757","PNE-600-300","","","충방전동","4층","4B(충방전실)","","","충방전기"],["P_CHDCH_002000094","PNE-10-4P324-003-C","D1806006VCKS001","","4P동","3층","4P324","","","충방전기"],["P_CHDCH_202303483","전지동_활성화_APRO_1호기","","","","","","","","충방전기"],["P_CHDCH_202100830","PNE-0.5-4P146-005-E","P2009006CSA001","","4P동","1층","4P146","","","충방전기"],["P_CHDCH_202100991","PNE_PERC05-500","PERC05-500","","충방전동","1층","","","","충방전기"],["P_CHDCH_202201670","PNX-100-001","모듈충방전기","","가공동","1층","GH-17호","","","충방전기"],["P_CHDCH_202201676","ASSB_EIS_1","","","전지동","","","","","충방전기"],["P_CHDCH_202302753","PNE-10-32206-001-A","P2108013CCA001","","3연구동","2층","32206","","","충방전기"],["P_CHDCH_202302754","PNE-10-3P241-004-D","P2111033CCA001","","3P동","2층","3P241","","","충방전기"],["P_CHDCH_202302755","PNE-10-3P241-선행개발2팀","P2112037CCA001","","3P동","2층","3P241","","","충방전기"],["P_CHDCH_202302756","PNE-10-3P241-007-G","P2201043CCA001","","3P동","2층","3P241","","","충방전기"],["P_CHDCH_202302759","PNE-10-4P120-016-P","P2109020CCA002","","4P동","1층","4P120","","","충방전기"],["P_CHDCH_202302760","PNE-10-4P120-017-Q","P2109020CCA001","","4P동","1층","4P120","","","충방전기"],["P_CHDCH_202302761","PNE-0.1-4P122-020-T","P2109010CSA001","","4P동","1층","4P122","","","충방전기"],["P_CHDCH_202302764","PNE-10-3PL22-003-C","P2204052CCA001","","3P동","로비","3PL22","","","충방전기"],["P_CHDCH_202302765","PNE-20-3PL22-004-D","P2202046CCA001","","3P동","로비","3PL22","","","충방전기"],["P_CHDCH_202302766","PNE-20-3PL22-005-E","P2202048CCA001","","3P동","로비","3PL22","","","충방전기"],["P_CHDCH_202302767","PNE-20-3PL22-006-F","P2201045CCA001","","3P동","로비","3PL22","","","충방전기"],["P_CHDCH_002000016","PNE-40-32216-016-P","P18120316BPYS001","","3연구동","2층","32216","","","충방전기"],["P_CHDCH_202201843","PNE-Swelling-006","","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_202100910","PNE-50-3P323-003-C","P2103023CBA002","","3P동","3층","3P323","","","충방전기"],["P_CHDCH_002000031","PNE-20-3P241-002-B","P18120296CKS007","","3P동","2층","3P241","","","충방전기"],["2011072500002","PNE-400-386","","","충방전동","4층","","","","충방전기"],["P_CHDCH_202303682","PNE-AUTO-COIN-001","","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_202201697","BIOLOGIC-VMP3-003","VMP3","","","","","","","충방전기"],["P_CHDCH_202201753","ASSB_EIS_2","","","","","","","","충방전기"],["P_CHDCH_202100995","삼전극 모노셀충방전기","","","충방전동","지하","","","","충방전기"],["P_CHDCH_202201708","PNE-200-168","","","전지동","1층","","","","충방전기"],["P_CHDCH_202201726","Basytec CTSlab_potentiostat","","","5P동","","","","","충방전기"],["P_CHDCH_202201769","코인셀 충방전기기","","","","","","","","충방전기"],["P_CHDCH_002000119","PNE-50-4PW-015-O","P2001034CBA003","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_002000107","PNE-10-4PW-003-C","P2001024CCA003","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_202506606","NEW PNE 5(저온)","5P211)전해질1팀 충방전기 5V20A 64CH","","5P동","2층","","","","충방전기"],["P_CHDCH_202606954","원통형7 충방전기","","","5연구동","","","","","충방전기"],["S_CHDCH_202606970","SOC Setting_7CH","PEBC5200","","제2셀안전동","","","","","충방전기"],["P_CHDCH_202404074","모노셀005","SC 05-0.5","","4연구동","3층","","","","충방전기"],["P_CHDCH_202505593","Apro-Swelling-015","","","충방전동","3층","","","","충방전기"],["P_CHDCH_202405288","PNE-400-218","","","충방전동","4층","4B(충방전실)","","","충방전기"],["P_CHDCH_202505592","Apro-Swelling-014","","","충방전동","3층","","","","충방전기"],["P_CHDCH_202506260","VMP-3e Multi Potentios","","","5연구동","","","","","충방전기"],["P_CHDCH_202506646","N1241_충방전기_150A40V_Arbin","Arbin","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_202506652","2170 PNE 5V 30A 충방전기","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405427","AMD_2022PNE-1","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405484","Toyo-CMD-02","","","5P동","2층","","","","충방전기"],["P_CHDCH_202505658","ARBIN-10-4PW-64CH","","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_202505636","S100_ SOC Setting 충방전기","P10090821CBTS003","","제2셀안전동","","","","","충방전기"],["P_CHDCH_202405305","PNE-150-158(미래기술)","","","충방전동","2층","","","","충방전기"],["2010090600125","PNE-200-177","","","충방전동","4층","","","","충방전기"],["P_CHDCH_202506620","5P221)건식전극2팀_5V1A 충방전기","","","5P동","2층","","","","충방전기"],["P_CHDCH_202506724","53220)5V 500mAh 모노셀 충방전기","","","","","","","","충방전기"],["P_CHDCH_202506725","충방전기(Toyota社)","","","5P동","","","","","충방전기"],["P_CHDCH_202506726","BR20006_VMP-300 (6채널)","","","5P동","2층","","","","충방전기"],["P_CHDCH_202506727","NEW PNE4_전해질1팀","원익피앤이 충방전기_128ch","","5P동","2층","","","","충방전기"],["P_CHDCH_202506734","53220)양극재선행팀_모노셀 충방전기","","","5P동","3층","","","","충방전기"],["P_CHDCH_202405505","SP09","PNE","","5P동","2층","","","","충방전기"],["P_CHDCH_202506711","PNE-TOS번호 미등록","","","4연구동","3층","43210","","","충방전기"],["P_CHDCH_202405146","PNE-10-3P121-001-B","","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_202405431","MP04","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405523","TOYO-4P326-001-A","","","4P동","3층","4P326","","","충방전기"],["P_CHDCH_202506378","원통형1 충방전기","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405551","ARBIN-2-3P325-UHPC-001-A","","","3P동","3층","3P323","","","충방전기"],["P_CHDCH_202405440","PNE-CMD-08","","","5P동","2층","","","","충방전기"],["P_CHDCH_202404381","PNE-10-3PL22-007-G","","","3P동","로비","3PL22","","","충방전기"],["P_CHDCH_202505711","[EMD1]New PNE 충방전기","","","","","","","","충방전기"],["P_CHDCH_202405098","PNE-20-3P232-003-B","","","3P동","2층","3P232","","","충방전기"],["P_CHDCH_202405204","BR21029_충방전기_5V 20A_염철은","고율1 충방전기","","5P동","2층","","","","충방전기"],["P_CHDCH_202405125","PNE-0.5-3P323-004-D-1","","","3P동","3층","3P323","","","충방전기"],["P_CHDCH_202405508","PECC05-06","","","전지동","2층","B2208","","","충방전기"],["P_CHDCH_202505674","MST#10[110V/600A/4ch]","PSC110-600","","가공동","1층","","","","충방전기"],["P_CHDCH_202506047","PNE-CMD-20","","","5P동","2층","","","","충방전기"],["P_CHDCH_202100351","PNE-10-43208-004-D","P2009006CCA002","","4연구동","3층","43208","","","충방전기"],["P_CHDCH_002000148","PNE-200-4P121-020-U","P17110276BPYS001","","4P동","1층","4P121","","","충방전기"],["P_CHDCH_202405454","PNE-CMD-05","","","5P동","2층","","","","충방전기"],["P_CHDCH_202606801","전지동_활성화_APRO_3호기","","","","","","","","충방전기"],["P_CHDCH_202405430","MP01","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405462","PNE-CMD-11-1","","","","","","","","충방전기"],["P_CHDCH_202405463","PNE-CMD-11-2","","","","","","","","충방전기"],["P_CHDCH_202405477","Toyo-CMD-03","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405483","셀 QC 코인셀 충방전기","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405534","5P233_Cycler(5V,0.5A)","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405577","ASSB_PNE36","","","","","","","","충방전기"],["P_CHDCH_202405590","PNE-150-MFI","","","전지동","1층","환경실험실","","","충방전기"],["P_CHDCH_202405469","PNE-CMD-13","","","","","","","","충방전기"],["P_CHDCH_202405552","ARBIN-2-3P325-UHPC-002-B","","","3P동","3층","3P325","","","충방전기"],["P_CHDCH_202505739","피닉슨 고전압 충방전기2","","","5P동","1층","","","","충방전기"],["P_CHDCH_202505955","PNE-CMD-15","","","5연구동","","","","","충방전기"],["P_CHDCH_202506255","PNE-20-4P122-021-U","","","4P동","1층","4P122","","","충방전기"],["P_CHDCH_202505948","PNE-CMD-19-4","","","","","","","","충방전기"],["P_CHDCH_202505651","PNE-CMD-17","","","","","","","","충방전기"],["2010090600180","PNE-400-232","","","충방전동","4층","","","","충방전기"],["2011033000003","PNE-200-347","","","충방전동","2층","","","","충방전기"],["2011051300014","PNE-500-376","","","","","","","","충방전기"],["2015063005304","PNE-1000-513","","","충방전동","4층","","","","충방전기"],["P_CHDCH_202404076","모노셀007","SC 05-0.5","","4연구동","3층","","","","충방전기"],["P_CHDCH_202405126","PNE-0.5-3P323-004-D-2","","","3P동","3층","3P323","","","충방전기"],["P_CHDCH_202505940","요소소재팀_0.5A_PNE-02","","","5P동","2층","","","","충방전기"],["P_CHDCH_002000020","PNE-10-32218-002-B","P1812028CVKS002","","3연구동","2층","32218","","","충방전기"],["P_CHDCH_002000080","PNE-7-4B-004-D","P16120124CLES001","","4연구동","지하","4연구동 지하(CT실)","","","충방전기"],["P_CHDCH_002000132","PNE-8-4P120-004-D","P1904042CCA001","","4P동","1층","4P120","","","충방전기"],["P_CHDCH_202405316","PNE-SIB-2","","","","","","","","충방전기"],["P_CHDCH_202405475","SP02 충방전기","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405564","ARBIN-2-3PL21-UHPC-001-A","","","3P동","로비","3PL22","","","충방전기"],["P_CHDCH_202405300","PNE-200-115(미래기술)","","","충방전동","2층","","","","충방전기"],["P_CHDCH_202505710","5V6A충방전기_건식전극1팀_2","","","5P동","2층","","","","충방전기"],["P_CHDCH_202506252","PNE-30-4P122-005-E","P2511007PCIA001","","4P동","1층","4P122","","","충방전기"],["P_CHDCH_202405457","PNE-CMD-04","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405537","PNE-10-3P323-011-K","","","3P동","3층","3P323","","","충방전기"],["P_CHDCH_202505957","KOOROO 팩충방전기_대전_G24호","","","","","","","","충방전기"],["P_CHDCH_202404630","마곡E5) 코인셀(100mA) 충방전기-1","","","","","","","","충방전기"],["P_CHDCH_202404631","마곡E5) 코인셀(100mA) 충방전기-2","","","","","","","","충방전기"],["P_CHDCH_202405562","ARBIN-30-3P323-AC-008-H","","","3P동","3층","3P323","","","충방전기"],["P_CHDCH_202505649","PNE-100-122","","","충방전동","4층","","","","충방전기"],["P_CHDCH_202505709","5V6A충방전기_건식전극1팀_1","","","5P동","2층","","","","충방전기"],["P_CHDCH_202505740","PNE_100V_20A","","","5P동","1층","","","","충방전기"],["2011012000015","PNE-100-318","","","3P동","1층","","","","충방전기"],["P_CHDCH_202505950","PNE_50V_20A_2","","","5P동","1층","","","","충방전기"],["P_CHDCH_202404083","BR21001_5V10A128ch_#3_김유중","","","4P동","3층","","","","충방전기"],["P_CHDCH_202506329","소형 충방전기 4-1","","","","","","","","충방전기"],["P_CHDCH_202404082","BR21001_5V10A128ch_#2_김유중","","","4P동","3층","","","","충방전기"],["P_CHDCH_202405522","PNE-50-3P325-002-A","","","","","","","","충방전기"],["P_CHDCH_202405398","AMD_2023PNE-2","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405504","MP02","PNE 모노셀 충방전기","","5P동","2층","","","","충방전기"],["P_CHDCH_202405542","10A 충방전기","","","5P동","2층","","","","충방전기"],["2010090600126","PNE-200-178","","","충방전동","4층","","","","충방전기"],["P_CHDCH_202405127","PNE-0.1-3P323-006-F","","","3P동","3층","3P323","","","충방전기"],["P_CHDCH_202405293","AMD_2023PNE-1","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405555","PNE-20-3P323-009-I","P2403024PCCA001","","3P동","3층","3P323","","","충방전기"],["P_CHDCH_202505699","PNE-CMD-16","","","5연구동","","","","","충방전기"],["P_CHDCH_202506056","52212)20A 원통형 충방전기","","","5연구동","","","","","충방전기"],["P_CHDCH_202404073","모노셀004","SC 05-0.5","","4연구동","3층","","","","충방전기"],["P_CHDCH_202505951","PNE_50V_20A_1","","","5P동","1층","","","","충방전기"],["P_CHDCH_202506042","PNE-10-4P120-011-A","","","","","","","","충방전기"],["P_CHDCH_202405495","PNE-50A-4P121-B","","","","","","","","충방전기"],["P_CHDCH_202505754","AMD_PNE-1","","","5P동","2층","","","","충방전기"],["P_CHDCH_202606953","AMD_2025PNE-2","","","4P동","2층","","","","충방전기"],["S_CHDCH_202606964","SOC Setting_1CH","PEBC5200","","제2셀안전동","","","","","충방전기"],["S_CHDCH_202606966","SOC Setting_3CH","PEBC5200","","제2셀안전동","","","","","충방전기"],["S_CHDCH_202606968","SOC Setting_5CH","PEBC5200","","제2셀안전동","","","","","충방전기"],["P_CHDCH_202404075","모노셀006","SC 05-0.5","","4연구동","3층","","","","충방전기"],["P_CHDCH_002000099","PNE-20-4P322-006-F","P18100226CKS001","","4P동","3층","4P322","","","충방전기"],["P_CHDCH_002000112","PNE-10-4PW-008-H","P1708019VCJIH001","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_202405536","TestTest00123","","","","","","","","충방전기"],["P_CHDCH_202506116","Long 셀 용 충방전기 (5V, 200A, 32ch)","","","3P동","1층","","","","충방전기"],["P_CHDCH_202606952","AMD_2025PNE-1","","","5P동","2층","","","","충방전기"],["S_CHDCH_202606965","SOC Setting_2CH","PEBC5200","","제2셀안전동","","","","","충방전기"],["S_CHDCH_202606967","SOC Setting_4CH","PEBC5200","","제2셀안전동","","","","","충방전기"],["S_CHDCH_202606969","SOC Setting_6CH","PEBC5200","","제2셀안전동","","","","","충방전기"],["S_CHDCH_202606971","SOC Setting_8CH","PEBC5200","","제2셀안전동","","","","","충방전기"],["P_CHDCH_202405428","AMD_2022PNE-2","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405433","TEST_충방전기 3P121","","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_202405437","PNE-CMD-06","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405438","PNE-CMD-07","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405474","SP01 충방전기","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405482","셀QC 모노셀 충방전기","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405494","PNE-50A-4P121-A","","","4P동","1층","4P121","","","충방전기"],["P_CHDCH_202405497","SP09","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405498","SP10","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405500","CP01","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405506","PNE 충방전기","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405517","PNE-SIB-3","","","","","","","","충방전기"],["P_CHDCH_202405518","Arbin-30-3PL21-002-B","","","3P동","로비","3PL22","","","충방전기"],["P_CHDCH_202505684","환경안전팀 충방전기","","","","","","","","충방전기"],["P_CHDCH_202505756","AMD_Toyo_Coincell blk1","","","5P동","2층","","","","충방전기"],["P_CHDCH_202607055","PNE-Swelling-018","","","충방전동","3층","","","","충방전기"],["P_CHDCH_202607058","원통형5 충방전기","","","5P동","2층","","","","충방전기"],["P_CHDCH_202607060","건식전극1팀 5P241 충방전기","","","5P동","2층","","","","충방전기"],["2011051300007","PNE-300-369","","","충방전동","4층","","","","충방전기"],["P_CHDCH_202405556","PNE-20-3P323-010-J","P2312025PCCA001","","3P동","3층","3P323","","","충방전기"],["P_CHDCH_202405565","ARBIN-1-3PL22-003-C","","","3P동","로비","3PL22","","","충방전기"],["P_CHDCH_202405566","ARBIN-100-3PL22-AC-003-C","","","3P동","로비","3PL22","","","충방전기"],["P_CHDCH_202405587","PNE-10-4B-SWELLING","","","4연구동","지하","4연구동 지하(CT실)","","","충방전기"],["P_CHDCH_202505628","[EMD1]신형저온충방전기","","","5P동","2층","","","","충방전기"],["P_CHDCH_202505629","원통형6 충방전기","","","5P동","2층","","","","충방전기"],["P_CHDCH_202505638","AMD_2024PNE-1","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405250","PNE-100-WORK-GH17-R","","","가공동","1층","GH-17호","","","충방전기"],["P_CHDCH_202506367","소형 충방전기 4-4","","","4P동","1층","4P121","","","충방전기"],["P_CHDCH_202506733","53220) 5V 500mAh 모노셀 충방전기","","","5P동","3층","","","","충방전기"],["P_CHDCH_202607097","53220)원통형 충방전기","","","","","","","","충방전기"],["P_CHDCH_202505650","PNE-100-123","","","충방전동","4층","","","","충방전기"],["P_CHDCH_202505687","소형진단개발-PNE-20A_64CH","","","가공동","1층","","","","충방전기"],["P_CHDCH_202505690","PNE-CMD-14","","","","","","","","충방전기"],["P_CHDCH_202505719","[EMD1]신형모노셀","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405133","PNE-200-866","","","가공동","1층","","","","충방전기"],["P_CHDCH_202607212","전지동_활성화_이노벡스_5호기","","","전지동","3층","","","","충방전기"],["P_CHDCH_202405496","MP03","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405519","Arbin-30-3PL21-001-A","","","3P동","로비","3PL22","","","충방전기"],["P_CHDCH_202405521","PNE-20-3PL21-005-F","","","3P동","로비","3PL22","","","충방전기"],["P_CHDCH_202505594","Apro-Swelling-016","","","충방전동","3층","","","","충방전기"],["P_CHDCH_202505738","피닉슨 고전압 충방전기1","","","5P동","1층","","","","충방전기"],["P_CHDCH_202505745","전지동 피닉슨 고전압 충방전기","","","전지동","2층","","","","충방전기"],["P_CHDCH_202505755","AMD_Toyo_Coincell blk3","","","5P동","2층","","","","충방전기"],["P_CHDCH_202607206","전지동_활성화_이노벡스_4호기","","","전지동","3층","","","","충방전기"],["S_CHDCH_202404085","PSR 108 과충방전기","","","Pack 안전동","1층","PSR 108","","","충방전기"],["P_CHDCH_202404628","PNE SP06","","","5P동","2층","","","","충방전기"],["P_CHDCH_202404633","BR21033_모노셀충방전기_방지현","CC 05-10","","5P동","2층","","","","충방전기"],["P_CHDCH_202405499","SP11","","","5P동","1층","","","","충방전기"],["2010090600095","PNE-400-147","","","충방전동","4층","","","","충방전기"],["2011081900005","PNE-400-389","","","충방전동","4층","","","","충방전기"],["2013081404643","PNE-400-446","","","충방전동","4층","","","","충방전기"],["P_CHDCH_202505945","PNE-CMD-19-1","","","","","","","","충방전기"],["P_CHDCH_202505946","PNE-CMD-19-2","","","","","","","","충방전기"],["2013011004463","PNE-300-438","","","충방전동","4층","","","","충방전기"],["2016121305674","CNS-250-003","","","충방전동","1층","","","","충방전기"],["2015110205404","PNE-200-520","","","충방전동","2층","","","","충방전기"],["2018042306073","PNE-200-575","","","충방전동","2층","","","","충방전기"],["2016111005630","PNE-200-541","","","충방전동","2층","","","","충방전기"],["P_CHDCH_202000202","PNE-400-5-DP-003","","","충방전동","2층","","","","충방전기"],["P_CHDCH_002000057","PNE-10-4P122-선행개발2팀","P14100153CKS001","","4P동","1층","4P122","","","충방전기"],["P_CHDCH_002000067","PNE-6-5P139-015-O","P14040303CLJK001","","5P동","1층","5P139","","","충방전기"],["P_CHDCH_002000098","PNE-100-4P324-001-A","P1904SA004KJH001","","4P동","3층","4P324","","","충방전기"],["P_CHDCH_002000014","PNE-20-32216-014-N","P16120134CKS002","","3연구동","2층","32216","","","충방전기"],["P_CHDCH_002000120","PNE-50-4PW-016-P","P2001034CBA004","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_202505724","PNE-20-4P122-007-G","","","4P동","1층","4P122","","","충방전기"],["2017081705932","PNE-300-558","","","","","","","","충방전기"],["P_CHDCH_202201715","PNE-100V100A-B2F-03","","","","","","","","충방전기"],["P_CHDCH_202201797","AMD_PNE_Swelling","","","5P동","","","","","충방전기"],["P_CHDCH_202505958","선행소재공정팀 0.5A_128CH_2nd","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405086","PNE_10_32208","","","3연구동","2층","32208","","","충방전기"],["P_CHDCH_202505947","PNE-CMD-19-3","","","","","","","","충방전기"],["P_CHDCH_202607456","Shared Power[1000V-600A 7Ch]","Green Power 1000-600","","전지동","1층","환경실험실","","","충방전기"],["P_CHDCH_202405485","Toyo-CMD-01","","","5P동","2층","","","","충방전기"],["P_CHDCH_202607293","PNE-200-601","BRC2.3 05-200","","충방전동","2층","","","","충방전기"],["P_CHDCH_202607296","PNE-200-604","BRC2.3 05-200","","충방전동","2층","","","","충방전기"],["P_CHDCH_202607297","PNE-200-605","BRC2.3 05-200","","충방전동","2층","","","","충방전기"],["P_CHDCH_202404081","BR21001_5V10A128ch_#1_김유중","","","4P동","3층","","","","충방전기"],["P_CHDCH_002000138","PNE-100-4P120-010-J","P1908018CBA001","","4P동","1층","4P120","","","충방전기"],["P_CHDCH_202506097","APRO-Swelling-017","","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_202405172","PNE-20-3P323-005-E","","","3P동","3층","3P323","","","충방전기"],["P_CHDCH_202607295","PNE-200-603","BRC2.3 05-200","","충방전동","2층","","","","충방전기"],["P_CHDCH_202506230","PNE-CMD 19-3","PNE","","5연구동","","","","","충방전기"],["P_CHDCH_202506261","PNE-0.5-3P241-008-H","","","3P동","2층","3P241","","","충방전기"],["P_CHDCH_202506270","PNE-30-32216-018-R(AC)","","","3연구동","2층","32216","","","충방전기"],["2010121600021","PNE-200-095","","","충방전동","2층","","","","충방전기"],["P_CHDCH_202505856","요소소재팀_1.0A_PNE-01","","","5P동","2층","","","","충방전기"],["P_CHDCH_202505952","128PNE","","","5P동","2층","","","","충방전기"],["S_CHDCH_202506331","소형 과충전 B2214 1번~5번","","","전지동","2층","B2212","","","충방전기"],["P_CHDCH_202607389","원통형 5","","","5P동","2층","","","","충방전기"],["P_CHDCH_202506365","소형 충방전기 4-2","","","4P동","","4P121","","","충방전기"],["P_CHDCH_202506366","소형 충방전기 4-3","","","4P동","1층","4P121","","","충방전기"],["P_CHDCH_202506649","롱 셀 용 충방전기 (5V, 200A, 32ch)","","","충방전동","지하","","","","충방전기"],["P_CHDCH_202607209","전지동_활성화_이노벡스_1호기","","","전지동","3층","","","","충방전기"],["P_CHDCH_202404084","BR21001_5V10A128ch_#4_김유중","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405473","MP06  충방전기","","","5P동","2층","","","","충방전기"],["P_CHDCH_202505722","선행소재공정팀 0.5A_64CH","","","5P동","2층","","","","충방전기"],["P_CHDCH_202505723","선행소재공정팀 0.5A_128CH","","","5P동","2층","","","","충방전기"],["P_CHDCH_202607059","건식전극1팀 5L202 충방전기","","","5연구동","","","","","충방전기"],["P_CHDCH_202607211","전지동_활성화_이노벡스_3호기","","","전지동","3층","","","","충방전기"],["P_CHDCH_202607294","PNE-200-602","BRC2.3 05-200","","충방전동","2층","","","","충방전기"],["P_CHDCH_202405091","PNE_10_3P121","","","3P동","1층","3P121","","","충방전기"],["P_CHDCH_202405096","PNE-20-4P120-003-A","","","4P동","1층","4P120-122[창가방향]","","","충방전기"],["P_CHDCH_202506605","MST#5[110V/600A/4ch]","","","충방전동","1층","","","","충방전기"],["P_CHDCH_202506715","PNE-10-3P323-012-K","","","3P동","3층","3P323","","","충방전기"],["P_CHDCH_202506723","5V/10A 충방전기 선행소재공정팀","","","5P동","2층","","","","충방전기"],["P_CHDCH_202506729","모노셀 충방전기(5V 500mA 128ch)","","","4P동","2층","","","","충방전기"],["P_CHDCH_202506738","52212) 5V 20A 64Ch 원통형","","","5연구동","","","","","충방전기"],["P_CHDCH_202405251","PNE-100-WORK-GH17-L","","","가공동","1층","GH-17호","","","충방전기"],["P_CHDCH_202405467","PNE-CMD-12","","","","","","","","충방전기"],["P_CHDCH_202607096","5P241)리사이클팀 모노셀 충방전기","canatech 4 chamber incubator","","5P동","2층","","","","충방전기"],["P_CHDCH_202606956","52314)Wire battery_충방전기","52314 Wire battery 충방전기","","5연구동","","","","","충방전기"],["P_CHDCH_202405287","toschecktest","","","5P동","3층","","","","충방전기"],["P_CHDCH_202405317","PNE-SIB-1","","","","","","","","충방전기"],["P_CHDCH_202405502","PNE 5V 50A 32CH","","","5P동","1층","","","","충방전기"],["P_CHDCH_202505639","[EMD1]중대형상온","","","5P동","2층","","","","충방전기"],["P_CHDCH_202506266","PNE-30-32216-017-Q(AC)","","","3연구동","2층","32216","","","충방전기"],["P_CHDCH_202405097","PNE-20-3P232-003-A","","","3P동","2층","3P232","","","충방전기"],["P_CHDCH_202405128","PNE-200-865","","","가공동","1층","","","","충방전기"],["P_CHDCH_202405311","MG-PNE-020-002","","","","","","","","충방전기"],["P_CHDCH_202506332","52212)모노셀충방전기","52212 모노셀 충방전기","","5연구동","","","","","충방전기"],["P_CHDCH_202607210","전지동_활성화_이노벡스_2호기","","","전지동","3층","","","","충방전기"],["P_CHDCH_202607300","PNE-200-606","BRC2.3 05-200","","충방전동","2층","","","","충방전기"],["2010061600124","PNE-150-048","","","충방전동","3층","","","","충방전기"],["P_CHDCH_202405173","PNE-20-3P323-007-G","","","3P동","3층","3P323","","","충방전기"],["P_CHDCH_202405176","원통형3 충방전기","","","5P동","2층","","","","충방전기"],["P_CHDCH_202405286","고장신고테스트","","","","","","","","충방전기"],["P_CHDCH_202405295","PNE-200-006(미래기술)","","","충방전동","2층","","","","충방전기"],["P_CHDCH_202405297","PNE-200-391(미래)","","","충방전동","2층","","","","충방전기"],["P_CHDCH_202607054","BM_셀충방전기#2","","","가공동","1층","","","","충방전기"],["P_CHDCH_202405476","셀QC 소형셀 충방전기","","","5P동","2층","","","","충방전기"],["P_CHDCH_202607709","PNE-500-380","","","충방전동","4층","","","","충방전기"],["P_CHDCH_202607768","PNE-600V300A/2ch","PSC600-300P","","충방전동","지하","","","","충방전기"],["P_CHDCH_202607740","PNE-10-4P146-004-D","P2009008CCA001","","","","","","","충방전기"],["P_CHDCH_202607703","바이폴라 150V 충방전기 2","","","서부단지","","","","","충방전기"],["P_CHDCH_202607707","바이폴라 150V 충방전기 6","","","","","","","","충방전기"],["P_CHDCH_202607705","바이폴라 150V 충방전기 4","","","서부단지","","","","","충방전기"],["P_CHDCH_202607704","바이폴라 150V 충방전기 3","","","서부단지","","","","","충방전기"],["S_CHDCH_202607667","Autoclave용 과충방전기","","","Pack 안전동","1층","PSR 101","","","충방전기"],["2010060800002","PNE-006-001","","","충방전동","3층","","","","충방전기"],["2015110205406","PNE-200-522","","","충방전동","2층","","","","충방전기"],["P_CHDCH_202607706","바이폴라 150V 충방전기 5","","","서부단지","","","","","충방전기"]];
+function mergeEq(base, extra) {
+  const out = base.map(function (a) { return a.slice(); }), idx = {};
+  out.forEach(function (a, i) { idx[a[0] || ("n:" + a[1])] = i; });
+  (extra || []).forEach(function (a) {
+    if (!a) return;
+    const k = a[0] || ("n:" + a[1]);
+    if (k in idx) { const o = out[idx[k]]; out[idx[k]] = a.map(function (v, j) { return (v === "" || v == null) ? (o[j] || "") : v; }); }
+    else { idx[k] = out.length; out.push(a); }
+  });
+  return out;
+}
+let EQ_RAW = BUILTIN_EQ.slice();
 const SEED = [];
 function eqFromRaw(a) {
   return {id: a[0], name: a[1], model: a[2], asset: a[3], bld: a[4], floor: a[5], room: a[6], line: a[7], mgr: a[8], cls: a[9], custom: false};
 }
 let EQ = EQ_RAW.map(eqFromRaw);
-function setEqRaw(rows) { EQ_RAW = rows || []; EQ = EQ_RAW.map(eqFromRaw); if (typeof resetEq === "function") resetEq(); }
+function setEqRaw(rows) { EQ_RAW = mergeEq(BUILTIN_EQ, rows || []); EQ = EQ_RAW.map(eqFromRaw); if (typeof resetEq === "function") resetEq(); }
 const SYMPTOMS = [
   ["A.전압이상", "전압 알람, 단자 전압 이상"], ["B.전류이상", "전류 미출력, 편차"], ["C.통신이상", "PC와 장비 통신 끊김"],
   ["D.전원/차단기 이상", "전원 꺼짐, 차단기 트립"], ["E.온도/FAN 이상", "FAN 정지, 과열"], ["F.PC/소프트웨어 이상", "프로그램 오류, 멈춤"],
@@ -689,12 +859,13 @@ const IC = {
 };
 
 let S = {
-  tickets: [], customEq: [], cfg: {pin: "pne1234", gas: "", admin: ""}, admin: false, view: "home",
+  tickets: [], customEq: [], cfg: {pin: "", gas: "", admin: ""}, admin: false, view: "home",
   home: {scope: "all", grp: "", q: ""}, af: {q: "", st: "", bld: "", sort: "new", kpi: ""},
   step: 1, sel: null, manual: false, sym: "", urg: "일반", cur: null, dtab: "edit"
 };
 const MX = {b: null, f: null, q: "", g: "model", items: []};
 const DD = {items: [], idx: -1, open: false};
+const FD = {b: "", f: "", only: "", lim: 120, mode: (function () { try { return localStorage.getItem("djlges_fmode") || "list"; } catch (e) { return "list"; } })()};
 
 /* ---------- utils ---------- */
 function $(id) { return document.getElementById(id); }
@@ -894,8 +1065,8 @@ async function fbAnon() {
   try { await FB.auth.signInAnonymously(); }
   catch (err) { showGate(authMsg(err), true); }
 }
-/* 관리자: 비밀번호·Google 로그인 없이 "기기 등록" 방식.
-   이 브라우저의 익명 기기 ID(uid)가 Firestore roles/{기기ID} 에 role:"admin" 으로 등록돼 있으면 관리자 */
+/* 관리자: PIN 입력 시 roles/{익명uid} 에 {role:"admin", pin} 저장을 시도하고, Firestore 규칙이 PIN을 확인해 허용한 경우에만 관리자.
+   관리자 모드 종료 시 이 문서를 지웁니다. */
 async function fbCheckRole(user) {
   try {
     const r = await FB.db.collection("roles").doc(user.uid).get();
@@ -923,7 +1094,7 @@ function fbBoot() {
     S.admin = FB.role === "admin" && sessionStorage.getItem("djlges_admin") === "1";
     try { await fbLoadEquip(); } catch (err) { toast("장비 목록을 불러오지 못했습니다: " + err.message, "err"); }
     if (!FB.started) { FB.started = true; await appStart(); }
-    else { await loadAll(); initReport(); renderMe(); renderBadges(); setView("home"); }
+    else { await loadAll(); initReport(); renderMe(); renderBadges(); setView("home"); needLogin(); }
     fbListen();
     if (FB.pendingAdmin) {
       const nx = FB.pendingAdmin; FB.pendingAdmin = "";
@@ -951,7 +1122,7 @@ async function fbLoadEquip() {
   let rows = [];
   docs.forEach(function (d) { try { rows = rows.concat(JSON.parse(d.data().data || "[]")); } catch (e) {} });
   setEqRaw(rows);
-  if (!rows.length && isFbAdmin()) toast("장비 목록이 비어 있습니다. 설정 > 초기 데이터 올리기에서 seed_data.json을 올려 주세요.");
+  if (!EQ_RAW.length && isFbAdmin()) toast("장비 목록이 비어 있습니다. 설정 > 초기 데이터 올리기에서 seed_data.json을 올려 주세요.");
 }
 async function fbLoadAll() {
   try {
@@ -1096,7 +1267,7 @@ async function fbImport(j, btn) {
   setBusy(btn, false);
 }
 function enterAdmin(nx) {
-  S.admin = true; sessionStorage.setItem("djlges_admin", "1");
+  S.admin = true; sessionStorage.setItem("djlges_admin", "1"); hideLogin();
   closeModal(); renderMe(); renderBadges(); setView(nx || "admin");
   toast("관리자 모드로 전환했습니다.", "ok");
 }
@@ -1107,11 +1278,31 @@ function resetEq() { _eq = null; }
 function eqList() {
   if (!_eq) {
     _eq = EQ.concat((S.customEq || []).map(function (e) { return Object.assign({}, e, {custom: true}); }));
-    _eq.forEach(function (e) { e._k = [e.name, e.id, e.asset, e.model, e.mgr, e.bld, e.floor, e.room].join(" ").toLowerCase(); });
+    _eq.forEach(function (e) { e._k = [e.name, e.id, e.asset, e.model, e.mgr, e.bld, e.floor, e.room].join(" ").toLowerCase(); e._n = normK(e._k); });
   }
   return _eq;
 }
-function match(e, tm) { return tm.every(function (t) { return e._k.indexOf(t) >= 0; }); }
+function normK(x) { return String(x == null ? "" : x).toLowerCase().replace(/[\s\-_()\[\]·.\/]/g, ""); }
+function match(e, tm) { return tm.every(function (t) { const n = normK(t); return e._k.indexOf(t) >= 0 || (n && e._n.indexOf(n) >= 0); }); }
+function numTail(name) { const m = String(name || "").match(/(\d+)\D*$/); return m ? parseInt(m[1], 10) : null; }
+function eqRank(e, tm) {
+  if (!tm.length) return 0;
+  const q = tm[0], nq = normK(q), nm = String(e.name).toLowerCase(), nn = normK(e.name);
+  if (nm === q || String(e.id).toLowerCase() === q) return 0;
+  if (/^\d+$/.test(q) && numTail(e.name) === parseInt(q, 10)) return 1;
+  if (nq && nn.slice(-nq.length) === nq) return 2;
+  if (nm.indexOf(q) === 0 || (nq && nn.indexOf(nq) === 0)) return 3;
+  if (nm.indexOf(q) >= 0 || (nq && nn.indexOf(nq) >= 0)) return 4;
+  return 5;
+}
+function eqKey(e) { return e.id ? "i:" + e.id : "n:" + e.name; }
+function favs() { try { return JSON.parse(localStorage.getItem("djlges_fav") || "[]"); } catch (e) { return []; } }
+function toggleFav(k) {
+  const f = favs(), i = f.indexOf(k);
+  if (i >= 0) f.splice(i, 1); else f.unshift(k);
+  try { localStorage.setItem("djlges_fav", JSON.stringify(f.slice(0, 60))); } catch (e) {}
+  return i < 0;
+}
 function bOf(e) { return e.bld || "미지정"; }
 function fOf(e) { return e.floor || "미지정"; }
 function fSort(a, b) {
@@ -1152,18 +1343,18 @@ function renderBadges() {
 }
 function renderMe() {
   const m = me();
-  $("meChip").innerHTML = '<span class="av">' + esc(m.name ? m.name.slice(0, 1) : "?") + '</span>' + esc(m.name ? m.name + (S.admin ? " · 관리자" : "") : "신고자 정보 입력");
+  $("meChip").innerHTML = '<span class="av">' + esc((m.name || m.uid) ? (m.name || m.uid).slice(0, 1).toUpperCase() : (S.admin ? "P" : "?")) + '</span>' + esc((m.name || m.uid) ? (m.name || m.uid) + (S.admin ? " · 관리자" : "") : (S.admin ? "PNE 관리자" : "로그인"));
 }
 function meModal() {
   const m = me();
   openModal('<h3>신고자 정보</h3><p>이 PC에 저장되며, 내 신고만 모아 보거나 신고할 때 자동으로 채워집니다.</p>' +
     '<div class="grid g2" style="margin-top:18px">' +
     '<label class="f"><span>이름</span><input id="me_name" value="' + esc(m.name || "") + '"></label>' +
-    '<label class="f"><span>사내 ID</span><input id="me_uid" value="' + esc(m.uid || "") + '"></label>' +
+    '<label class="f"><span>메일 아이디</span><input id="me_uid" value="' + esc(m.uid || "") + '"></label>' +
     '<label class="f"><span>연락처</span><input id="me_tel" value="' + esc(m.tel || "") + '"></label>' +
     '<label class="f"><span>부서</span><input id="me_dept" value="' + esc(m.dept || "") + '"></label></div>' +
-    (FB.on && FB.user ? '<p class="mut small" style="margin-top:14px">이 PC의 기기 ID: <code>' + esc(FB.user.uid) + '</code>' + (FB.role === "admin" ? ' (관리자 등록 기기)' : '') + '</p>' : "") +
-    '<div class="acts">' + (FB.on && S.admin ? '<button class="btn" data-act="fbOut">관리자 모드 종료</button><span class="sp" style="flex:1"></span>' : "") + '<button class="btn" data-act="closeModal">취소</button><button class="btn pri" data-act="meSave">저장</button></div>');
+    (FB.on && FB.user ? '<p class="mut small" style="margin-top:14px">이 PC의 기기 ID: <code>' + esc(FB.user.uid) + '</code>' + (S.admin ? ' (관리자 PIN 인증됨)' : '') + '</p>' : "") +
+    '<div class="acts">' + (S.admin ? '<button class="btn" data-act="fbOut">관리자 모드 종료</button>' : "") + (m.uid ? '<button class="btn" data-act="switchId">다른 아이디로 로그인</button>' : "") + '<span class="sp" style="flex:1"></span>' + '<button class="btn" data-act="closeModal">취소</button><button class="btn pri" data-act="meSave">저장</button></div>');
 }
 
 /* ---------- home (customer) ---------- */
@@ -1180,7 +1371,7 @@ function renderHome() {
   const c = {wait: 0, prog: 0, conf: 0, done: 0, wd: 0};
   base.forEach(function (t) { c[grpOf(t)]++; });
   const scopeTxt = S.home.scope === "mine" ? "내 신고" : "전체 신고";
-  $("heroHi").textContent = (m.name ? m.name + "님, 안녕하세요" : "안녕하세요") + " · " + scopeTxt + " 기준";
+  $("heroHi").textContent = ((m.name || m.uid) ? (m.name || m.uid) + "님, 안녕하세요" : "안녕하세요") + " · " + scopeTxt + " 기준";
   if (noMe) { $("heroMsg").textContent = "신고자 정보를 입력하면 내 신고만 모아 볼 수 있습니다"; $("heroSub").textContent = "오른쪽 위 [신고자 정보 입력]을 누르거나 아래에서 바로 입력하세요."; }
   else if (c.conf) { $("heroMsg").textContent = "확인이 필요한 신고가 " + c.conf + "건 있습니다"; $("heroSub").textContent = "수리가 끝났습니다. 장비 상태를 확인하고 [확인 완료] 또는 [재점검 요청]을 눌러 주세요."; }
   else if (c.wait + c.prog) { $("heroMsg").textContent = "진행 중인 신고 " + (c.wait + c.prog) + "건"; $("heroSub").textContent = "접수 대기 " + c.wait + "건 · 처리 중 " + c.prog + "건입니다. 진행 상황은 아래 카드에서 바로 확인할 수 있습니다."; }
@@ -1489,30 +1680,120 @@ function refreshViews(detail) {
   renderBadges();
   if (S.view === "home") renderHome();
   if (S.view === "admin") renderAdmin();
-  if (S.view === "report" && S.step === 1) renderMatrix();
+  if (S.view === "report" && S.step === 1) { if (FD.mode === "map") renderMatrix(); else ddRender(); }
   if (detail && !$("drawer").hidden) renderDetail();
 }
 
 /* ---------- admin ---------- */
 function askPin(next) {
+  const fb = FB.on;
+  openModal('<h3>관리자 로그인</h3><p>PNE 담당자용 화면입니다. 관리자 PIN을 입력하세요.</p>' +
+    '<div class="f" style="margin-top:16px"><input id="pinIn" type="password" inputmode="text" autocomplete="current-password" placeholder="PIN" data-next="' + esc(next || "admin") + '"></div>' +
+    (fb ? '<p class="mut small" style="margin-top:10px">PIN은 서버(Firestore 보안 규칙)에서 확인합니다. 관리자 모드를 종료하거나 브라우저를 닫으면 다시 입력해야 합니다.</p>' : "") +
+    '<div class="acts"><button class="btn" data-act="closeModal">취소</button><button class="btn pri" data-act="pinGo" id="pin_go">로그인</button></div>');
+  setTimeout(function () { const p = $("pinIn"); if (p) p.focus(); }, 30);
+}
+/* 로컬 모드용 기본 PIN 확인 (공개 저장소에 PIN 원문을 남기지 않도록 SHA-256 값으로 비교) */
+const DEF_PIN_HASH = "b1e40258be91a411b676396186b946c947621732cd25a938a288885e2fb64827";
+function sha256(str) {
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const bytes = Array.from(new TextEncoder().encode(str));
+  const bl = bytes.length * 8;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  for (let i = 7; i >= 0; i--) bytes.push(i > 3 ? 0 : (bl >>> (i * 8)) & 255);
+  const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const W = new Array(64);
+  const r = function (x, k) { return (x >>> k) | (x << (32 - k)); };
+  for (let o = 0; o < bytes.length; o += 64) {
+    for (let t = 0; t < 16; t++) {
+      W[t] = (bytes[o + t * 4] << 24) | (bytes[o + t * 4 + 1] << 16) | (bytes[o + t * 4 + 2] << 8) | bytes[o + t * 4 + 3];
+    }
+    for (let t = 16; t < 64; t++) {
+      const s0 = r(W[t - 15], 7) ^ r(W[t - 15], 18) ^ (W[t - 15] >>> 3);
+      const s1 = r(W[t - 2], 17) ^ r(W[t - 2], 19) ^ (W[t - 2] >>> 10);
+      W[t] = (W[t - 16] + s0 + W[t - 7] + s1) | 0;
+    }
+    let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (let t = 0; t < 64; t++) {
+      const S1 = r(e, 6) ^ r(e, 11) ^ r(e, 25);
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (h + S1 + ch + K[t] + W[t]) | 0;
+      const S0 = r(a, 2) ^ r(a, 13) ^ r(a, 22);
+      const mj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + mj) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+  }
+  return H.map(function (x) { return ("00000000" + (x >>> 0).toString(16)).slice(-8); }).join("");
+}
+function localPinOk(pin) { return S.cfg.pin ? pin === String(S.cfg.pin) : sha256(pin) === DEF_PIN_HASH; }
+let _pinBusy = false;
+async function pinGo() {
+  const el = $("pinIn");
+  if (!el || _pinBusy) return;
+  const pin = el.value.trim(), nx = el.dataset.next || "admin", btn = $("pin_go");
+  if (!pin) { toast("PIN을 입력해 주세요.", "err"); el.focus(); return; }
   if (FB.on) {
-    if (FB.role === "admin") { enterAdmin(next); return; }
-    openModal('<h3>관리자 기기 등록</h3><p>이 PC(브라우저)는 아직 관리자 기기로 등록되어 있지 않습니다. 비밀번호 없이, 아래 <b>기기 ID</b>를 Firebase 콘솔에 한 번만 등록하면 이 PC에서 계속 관리자 화면을 쓸 수 있습니다.</p>' +
-      '<div class="f" style="margin-top:14px"><span>이 PC의 기기 ID</span><input id="uidIn" readonly value="' + esc(fbUid()) + '" style="font-family:monospace"></div>' +
-      '<ol class="mut small" style="margin:12px 0 0 18px;line-height:1.7"><li>[기기 ID 복사]를 누릅니다.</li><li>Firebase 콘솔 &gt; Firestore Database &gt; 데이터 &gt; <b>roles</b> 컬렉션에 문서를 추가합니다.</li><li>문서 ID에 복사한 기기 ID를 붙여 넣고, 필드 <b>role</b>(string) = <b>admin</b> 으로 저장합니다.</li><li>이 화면에서 [등록 확인]을 누릅니다.</li></ol>' +
-      '<div class="acts"><button class="btn" data-act="closeModal">취소</button><button class="btn" data-act="copyUid">기기 ID 복사</button><button class="btn pri" data-act="fbAdmGo" id="adm_go" data-next="' + esc(next || "admin") + '">등록 확인</button></div>');
+    if (!FB.user) { toast("서버에 아직 연결되지 않았습니다. 잠시 뒤 다시 눌러 주세요.", "err"); return; }
+    _pinBusy = true; if (btn) setBusy(btn, true, "확인 중...");
+    try {
+      /* 규칙이 pin 값을 확인해서 맞을 때만 저장을 허용합니다. 저장되면 이 브라우저가 관리자가 됩니다. */
+      await FB.db.collection("roles").doc(FB.user.uid).set({role: "admin", pin: pin, at: nowStr()});
+      FB.role = "admin";
+    } catch (err) {
+      _pinBusy = false; if (btn) setBusy(btn, false);
+      const c = String((err && (err.code || err.message)) || "");
+      if (/permission/i.test(c)) toast("PIN이 맞지 않습니다. (PIN이 맞다면 Firestore 규칙이 v6.6으로 게시되었는지 확인해 주세요)", "err");
+      else toast("확인 실패: " + ((err && err.message) || c), "err");
+      el.select(); return;
+    }
+    _pinBusy = false;
+    enterAdmin(nx);
+    await loadAll(); fbListen(); refreshViews(true);
     return;
   }
-  openModal('<h3>관리자 로그인</h3><p>PNE 담당자용 화면입니다. PIN을 입력하세요.</p><div class="f" style="margin-top:16px"><input id="pinIn" type="password" placeholder="PIN" data-next="' + esc(next || "admin") + '"></div><div class="acts"><button class="btn" data-act="closeModal">취소</button><button class="btn pri" data-act="pinGo">로그인</button></div>');
+  if (!localPinOk(pin)) { toast("PIN이 맞지 않습니다.", "err"); el.select(); return; }
+  enterAdmin(nx);
 }
-function pinGo() {
-  const el = $("pinIn");
-  if (el.value !== String(S.cfg.pin || "pne1234")) { toast("PIN이 맞지 않습니다.", "err"); el.select(); return; }
-  const nx = el.dataset.next || "admin";
-  S.admin = true; sessionStorage.setItem("djlges_admin", "1");
-  closeModal(); renderMe(); renderBadges(); setView(nx);
-  toast("관리자 모드로 전환했습니다.", "ok");
+async function adminOut(msg) {
+  S.admin = false; sessionStorage.removeItem("djlges_admin");
+  if (FB.on && FB.user) {
+    try { await FB.db.collection("roles").doc(FB.user.uid).delete(); } catch (e) {}
+    FB.role = "customer"; FB.priv = {}; S.tickets = mergeT();
+    fbListen();
+  }
+  closeModal(); closeDw(); renderMe(); renderBadges(); setView("home");
+  toast(msg || "관리자 모드를 종료했습니다.");
+  if (!me().uid) showLogin();
 }
+
+/* ---------- 고객 로그인 (메일 아이디만 입력, 별도 등록 없음) ---------- */
+const LG_DOMAIN = "@lgensol.com";   // 화면 표시용. 저장되는 값은 @ 앞의 아이디입니다.
+function normId(x) { return String(x || "").trim().toLowerCase().split("@")[0].replace(/\s+/g, ""); }
+function showLogin() {
+  if (S.admin) return;
+  $("lg_dom").textContent = LG_DOMAIN;
+  $("lg_err").textContent = "";
+  $("lg_id").value = "";
+  $("loginGate").hidden = false;
+  setTimeout(function () { $("lg_id").focus(); }, 30);
+}
+function hideLogin() { $("loginGate").hidden = true; }
+function loginGo() {
+  const id = normId($("lg_id").value);
+  if (!id) { $("lg_err").textContent = "메일 아이디를 입력해 주세요."; $("lg_id").focus(); return; }
+  if (!/^[a-z0-9][a-z0-9._-]{1,39}$/.test(id)) { $("lg_err").textContent = "영문 소문자, 숫자, 점(.), 밑줄(_), 하이픈(-)만 쓸 수 있습니다."; $("lg_id").focus(); return; }
+  const old = me();
+  setMe(normId(old.uid) === id ? Object.assign(old, {uid: id}) : {uid: id});
+  hideLogin();
+  S.home.scope = "mine";
+  resetMeFields(); renderMe(); renderBadges(); setView("home");
+  toast(id + LG_DOMAIN + " 로 로그인했습니다.", "ok");
+}
+function needLogin() { if (!me().uid && !S.admin) showLogin(); else hideLogin(); }
 const AK = [
   ["new", "신규 접수", "new", function (t) { return t.상태 === "고장접수"; }],
   ["prog", "처리 중", "work", function (t) { return ["접수완료", "점검중", "재점검요청"].indexOf(t.상태) >= 0; }],
@@ -1555,11 +1836,17 @@ function renderAdmin() {
     if (S.af.sort === "age") return (isClosed(a) - isClosed(b)) || (elapsed(b) - elapsed(a));
     return b.seq - a.seq;
   });
+  if (!S.ck) S.ck = new Set();
+  S.ck.forEach(function (sq) { if (!find(sq)) S.ck.delete(sq); });
+  S.admVis = L.map(function (t) { return String(t.seq); });
+  renderBulk();
   if (!L.length) { $("admTbl").innerHTML = '<tbody><tr><td><div class="empty">조건에 맞는 신고가 없습니다.</div></td></tr></tbody>'; return; }
-  $("admTbl").innerHTML = '<thead><tr><th>번호</th><th>상태</th><th>장비</th><th>위치</th><th>현상</th><th>신고자</th><th>발생일</th><th class="r">경과</th><th>최근 처리</th></tr></thead><tbody>' +
+  const allCk = S.admVis.length && S.admVis.every(function (sq) { return S.ck.has(sq); });
+  $("admTbl").innerHTML = '<thead><tr><th class="ck"><input type="checkbox" id="ckAll" title="보이는 신고 모두 선택"' + (allCk ? " checked" : "") + '></th><th>번호</th><th>상태</th><th>장비</th><th>위치</th><th>현상</th><th>신고자</th><th>발생일</th><th class="r">경과</th><th>최근 처리</th></tr></thead><tbody>' +
     L.map(function (t) {
       const el = elapsed(t), lp = lastPne(t);
-      return '<tr data-open="' + t.seq + '" class="' + (t.상태 === "고장접수" ? "nw" : "") + '"' + (t.상태 === "회수" ? ' style="opacity:.6"' : "") + '><td><b>#' + t.seq + '</b></td><td>' + badge(t.상태, true) + (t.긴급도 === "긴급" ? ' <span class="urg">긴급</span>' : "") + (t.고객문의 && !isFinal(t) ? ' <span class="tag pink">고객 메시지</span>' : "") + '</td>' +
+      const ck = S.ck.has(String(t.seq));
+      return '<tr data-open="' + t.seq + '" class="' + (t.상태 === "고장접수" ? "nw" : "") + (ck ? " ckd" : "") + '"' + (t.상태 === "회수" ? ' style="opacity:.6"' : "") + '><td class="ck"><input type="checkbox" class="tck" data-ck="' + t.seq + '"' + (ck ? " checked" : "") + '></td><td><b>#' + t.seq + '</b></td><td>' + badge(t.상태, true) + (t.긴급도 === "긴급" ? ' <span class="urg">긴급</span>' : "") + (t.고객문의 && !isFinal(t) ? ' <span class="tag pink">고객 메시지</span>' : "") + '</td>' +
         '<td><div class="nm">' + esc(t.장비명) + (t.신규장비 ? ' <span class="tag blue">직접등록</span>' : "") + '</div><div class="sub">' + esc([t.모델명, t.장비ID].filter(Boolean).join(" · ")) + '</div></td>' +
         '<td>' + esc([t.동, t.층].filter(Boolean).join(" ")) + '<div class="sub">' + esc([t.호, t.라인, t.상세위치].filter(Boolean).join(" · ")).slice(0, 40) + '</div></td>' +
         '<td>' + esc(t.현상 || "") + '<div class="sub">' + esc(t.채널목록 || "") + '</div></td><td>' + esc(t.신고자 || "") + '<div class="sub">' + esc(t.부서 || t.신고자ID || "") + '</div></td>' +
@@ -1616,7 +1903,7 @@ function adminEdit(t) {
   h += '<div class="card internal"><div class="ch"><h3>내부 정보 <span class="tag">고객 비공개</span></h3><p>견적, 정산, 내부 메모는 고객 화면에 나오지 않습니다.</p></div><div class="grid g4">' +
     inp("a_est", "견적금액", t.견적금액 || "", "number") + inp("a_tot", "총금액", t.총금액 || "", "number") + sel("a_cost", "점검비용 발생", t.점검비용, ["", "발생", "미발생"]) + sel("a_settle", "정산 상태", t.정산상태, ["", "정산중", "정산완료", "해당없음"]) + '</div>' +
     ta("a_memo", "내부 메모", t.내부메모, 2) + '</div>';
-  h += '<div class="dwf"><span class="mut small">수리기간은 발생일과 수리 종료일로 자동 계산됩니다.</span><span class="sp"></span><button class="btn lg pri" data-act="saveAdm">저장</button></div>';
+  h += '<div class="dwf"><button class="btn dangerl" data-act="delT">신고 삭제</button><span class="mut small">수리기간은 발생일과 수리 종료일로 자동 계산됩니다.</span><span class="sp"></span><button class="btn lg pri" data-act="saveAdm">저장</button></div>';
   return h;
 }
 function readForm() {
@@ -1720,6 +2007,7 @@ function resetReport() {
   $("r_name").value = m.name || ""; $("r_uid").value = m.uid || ""; $("r_tel").value = m.tel || ""; $("r_dept").value = m.dept || "";
   S.sel = null; S.manual = false; S.sym = ""; S.urg = "일반"; S.step = 1;
   MX.q = ""; $("mxQ").value = "";
+  FD.b = ""; FD.f = ""; FD.only = ""; FD.lim = 120;
   $("manualBox").hidden = true;
   document.querySelectorAll(".invalid").forEach(function (x) { x.classList.remove("invalid"); });
   syncChips(); renderSel(); checkDup(); $("chCnt").hidden = true; $("locDiff").hidden = true;
@@ -1751,7 +2039,7 @@ function goStep(n, force) {
   $("wPrev").disabled = n === 1;
   $("wNext").innerHTML = n === 4 ? IC.check + "고장 신고 접수하기" : "다음 단계";
   $("wInfo").textContent = n + " / 4 단계";
-  if (n === 1) renderMatrix();
+  if (n === 1) { renderRecent(); if (FD.mode === "map") renderMatrix(); else ddRender(); }
   if (n === 2) checkLocDiff();
   if (n === 4) renderSummary();
   if (!force) window.scrollTo({top: 0, behavior: "smooth"});
@@ -1853,11 +2141,15 @@ function renderSel() {
   const e = S.sel;
   $("selCard").hidden = !e;
   $("pickArea").hidden = !!e || S.manual;
-  $("mxCard").hidden = !!e || S.manual;
+  $("mxCard").hidden = !!e || S.manual || FD.mode !== "map";
+  if ($("finder")) $("finder").hidden = FD.mode === "map";
+  document.querySelectorAll("#fMode button").forEach(function (b) { b.classList.toggle("on", b.dataset.fm === FD.mode); });
+  if ($("fMode")) $("fMode").hidden = !!e || S.manual;
   if (!e) { $("selCard").innerHTML = ""; return; }
   $("selCard").innerHTML = '<div class="selcard"><div class="ic">' + IC.dev + '</div><div class="sb"><div class="sl">선택한 장비</div><h4>' + esc(e.name) + (e.model ? ' <span class="tag blue">' + esc(e.model) + '</span>' : "") + (e.custom ? ' <span class="tag">직접등록</span>' : "") + '</h4>' +
     '<div class="kv"><span><b>장비ID</b>' + esc(e.id || "-") + '</span><span><b>자산번호</b>' + esc(e.asset || "-") + '</span><span><b>관리자</b>' + esc(e.mgr || "-") + '</span><span><b>등록 위치</b>' + esc([e.bld, e.floor, e.room].filter(Boolean).join(" ") || "미등록") + '</span></div></div>' +
-    '<button type="button" class="btn" data-act="eqChange">다른 장비 선택</button></div>';
+    '<button type="button" class="btn" data-act="eqChange">다른 장비 선택</button></div>' +
+    '<div class="selnext"><button type="button" class="btn pri lg" data-act="next1">이 장비로 다음 단계</button></div>';
 }
 function setManual(on, name) {
   S.manual = on;
@@ -1900,45 +2192,89 @@ function renderRecent() {
     const e = eqList().find(function (x) { return (t.장비ID && x.id === t.장비ID) || x.name === t.장비명; });
     if (e) list.push(e);
   });
-  $("recentEq")._list = list;
-  $("recentEq").innerHTML = list.length ? '<span class="lb">최근 신고한 장비</span>' + list.map(function (e, i) { return '<button type="button" class="pill" data-re="' + i + '">' + esc(e.name) + '</button>'; }).join("") : "";
+  const fk = favs(), fl = [];
+  fk.forEach(function (k) { const e = eqList().find(function (x) { return eqKey(x) === k; }); if (e && fl.length < 8) fl.push(e); });
+  const all = fl.concat(list);
+  $("recentEq")._list = all;
+  let h = "";
+  if (fl.length) h += '<span class="lb">즐겨찾기</span>' + fl.map(function (e, i) { return '<button type="button" class="pill fav" data-re="' + i + '">' + esc(e.name) + '</button>'; }).join("");
+  if (list.length) h += '<span class="lb"' + (fl.length ? ' style="margin-left:10px"' : "") + '>최근 신고한 장비</span>' + list.map(function (e, i) { return '<button type="button" class="pill" data-re="' + (fl.length + i) + '">' + esc(e.name) + '</button>'; }).join("");
+  $("recentEq").innerHTML = h;
+  $("recentEq").hidden = !h;
 }
 
-/* ---------- combobox ---------- */
+/* ---------- equipment finder (v6.5) ---------- */
+function fChip(kind, val, label, n, on) {
+  return '<button type="button" class="fchip' + (on ? " on" : "") + (!n && !on ? " zero" : "") + '" data-' + kind + '="' + esc(val) + '">' + esc(label) + '<em>' + n + '</em></button>';
+}
 function ddRender() {
-  const raw = $("eqQ").value.trim(), tm = terms(raw), om = openMap();
-  let L = eqList();
+  if (!$("fRes")) return;
+  const raw = $("eqQ").value.trim(), tm = terms(raw), om = openMap(), fv = favs();
+  $("qClr").hidden = !raw;
+  const hitAll = tm.length ? eqList().filter(function (e) { return match(e, tm); }) : eqList();
+  let base = hitAll;
+  if (FD.only === "fav") base = base.filter(function (e) { return fv.indexOf(eqKey(e)) >= 0; });
+  if (FD.only === "open") base = base.filter(function (e) { return openCnt(e, om) > 0; });
+  const bc = {};
+  base.forEach(function (e) { const b = bOf(e); bc[b] = (bc[b] || 0) + 1; });
+  const B = Object.keys(bc).sort(function (a, b) { return ((a === "미지정") - (b === "미지정")) || (bc[b] - bc[a]) || a.localeCompare(b, "ko"); });
+  if (FD.b && B.indexOf(FD.b) < 0) B.push(FD.b);
+  $("fBld").innerHTML = fChip("fb", "", "전체", base.length, !FD.b) + B.map(function (b) { return fChip("fb", b, b, bc[b] || 0, FD.b === b); }).join("");
+  const L2 = FD.b ? base.filter(function (e) { return bOf(e) === FD.b; }) : base;
+  const fc = {};
+  L2.forEach(function (e) { const f = fOf(e); fc[f] = (fc[f] || 0) + 1; });
+  const F = Object.keys(fc).sort(fSort);
+  if (FD.f && F.indexOf(FD.f) < 0) F.push(FD.f);
+  $("fFl").innerHTML = fChip("ff", "", "전체", L2.length, !FD.f) + F.map(function (f) { return fChip("ff", f, f, fc[f] || 0, FD.f === f); }).join("");
+  const nFav = hitAll.filter(function (e) { return fv.indexOf(eqKey(e)) >= 0; }).length;
+  const nOpen = hitAll.filter(function (e) { return openCnt(e, om) > 0; }).length;
+  $("fEtc").innerHTML = fChip("fo", "", "모든 장비", hitAll.length, !FD.only) + fChip("fo", "fav", "★ 즐겨찾기", nFav, FD.only === "fav") + fChip("fo", "open", "처리 중인 장비", nOpen, FD.only === "open");
+  let L = FD.f ? L2.filter(function (e) { return fOf(e) === FD.f; }) : L2;
   if (tm.length) {
-    L = L.filter(function (e) { return match(e, tm); }).sort(function (a, b) {
-      const q = tm[0], sa = a.name.toLowerCase().indexOf(q) === 0 ? 0 : 1, sb = b.name.toLowerCase().indexOf(q) === 0 ? 0 : 1;
-      return (sa - sb) || nameSort(a, b);
-    });
+    L = L.map(function (e) { return [eqRank(e, tm), e]; }).sort(function (a, b) { return (a[0] - b[0]) || nameSort(a[1], b[1]); }).map(function (x) { return x[1]; });
   } else {
     L = L.slice().sort(function (a, b) { return ((bOf(a) === "미지정") - (bOf(b) === "미지정")) || bOf(a).localeCompare(bOf(b), "ko") || fSort(fOf(a), fOf(b)) || nameSort(a, b); });
   }
-  DD.items = tm.length ? L.slice(0, 300) : L;
-  DD.idx = tm.length && DD.items.length ? 0 : -1;
-  $("ddHead").innerHTML = '<span>' + (tm.length ? "<b>" + L.length + "대</b> 검색됨" + (L.length > 300 ? " (상위 300대 표시)" : "") : "전체 <b>" + L.length + "대</b> · 동 → 층 순서") + '</span><span>↑↓ 이동 · Enter 선택 · Esc 닫기</span>';
+  DD.items = L;
+  DD.idx = tm.length && L.length ? 0 : -1;
+  DD.open = true;
+  const cond = [FD.b, FD.f, FD.only === "fav" ? "즐겨찾기" : FD.only === "open" ? "처리 중" : ""].filter(Boolean).join(" · ");
+  $("fHead").innerHTML = '<span>' + (tm.length ? "'<b>" + esc(raw) + "</b>' 검색 결과 " : "") + '<b>' + L.length + '대</b>' + (cond ? " · " + esc(cond) : "") + (tm.length && L.length === 1 ? " · Enter를 누르면 바로 선택됩니다" : "") + '</span>' +
+    ((FD.b || FD.f || FD.only || raw) ? '<button type="button" class="link" data-act="fReset">조건 모두 지우기</button>' : '<span>동 → 층 순서</span>');
+  const show = L.slice(0, FD.lim);
   let h = "", g = null;
-  DD.items.forEach(function (e, i) {
-    const gk = bOf(e) + " " + (tm.length ? "" : fOf(e));
-    if (!tm.length && gk !== g) { g = gk; h += '<div class="ddg">' + esc(gk) + '</div>'; }
-    const op = openCnt(e, om);
-    h += '<button type="button" class="opt' + (i === DD.idx ? " act" : "") + '" data-di="' + i + '"><span class="oi">' + IC.dev + '</span><span class="ob"><div class="on">' + hl(e.name, tm) + (e.custom ? ' <span class="tag">직접등록</span>' : "") + '</div><div class="om">' + hl([e.model, tail(e.id), e.asset, [e.bld, e.floor, e.room].filter(Boolean).join(" "), e.mgr].filter(Boolean).join(" · "), tm) + '</div></span>' + (op ? '<span class="tag red">처리중</span>' : "") + '</button>';
+  show.forEach(function (e, i) {
+    if (!tm.length) {
+      const gk = bOf(e) + " · " + fOf(e);
+      if (gk !== g) { g = gk; h += '<div class="fgrp">' + esc(gk) + '</div>'; }
+    }
+    const op = openCnt(e, om), k = eqKey(e), fav = fv.indexOf(k) >= 0;
+    const loc = [e.bld, e.floor, e.room, e.line].filter(Boolean).join(" ") || "위치 미등록";
+    h += '<div class="ftile' + (i === DD.idx ? " act" : "") + (op ? " bad" : "") + '" role="button" tabindex="0" data-di="' + i + '">' +
+      '<div class="ft1"><span class="fn" title="' + esc(e.name) + '">' + hl(e.name, tm) + '</span><span class="fstar' + (fav ? " on" : "") + '" data-fav="' + esc(k) + '" title="' + (fav ? "즐겨찾기 해제" : "즐겨찾기에 추가") + '">' + (fav ? "\u2605" : "\u2606") + '</span></div>' +
+      '<div class="floc">' + IC.pin + esc(loc) + '</div>' +
+      '<div class="fmeta">' + hl([e.model, tail(e.id)].filter(Boolean).join(" · ") || "-", tm) + '</div>' +
+      (e.custom ? '<span class="tag">직접등록</span>' : "") + (op ? '<span class="tag red">처리 중 ' + op + '건</span>' : "") + '</div>';
   });
-  if (!DD.items.length) h = '<div class="ddempty">검색 결과가 없습니다. 아래 버튼으로 직접 입력해 주세요.</div>';
-  $("ddList").innerHTML = h;
-  $("ddAdd").innerHTML = '+ ' + (raw ? "'" + esc(raw) + "' 직접 입력해서 신고" : "목록에 없는 장비 직접 입력");
+  if (!L.length) h = '<div class="fempty">조건에 맞는 장비가 없습니다.<br><button type="button" class="btn sm" style="margin-top:10px" data-act="manualFromDD">' + (raw ? "'" + esc(raw) + "' 직접 입력해서 신고" : "목록에 없는 장비 직접 입력") + '</button></div>';
+  $("fRes").innerHTML = h;
+  $("fMore").innerHTML = L.length > FD.lim ? '<button type="button" class="btn" data-act="fMore">' + (L.length - FD.lim) + '대 더 보기</button>' : "";
 }
-function ddOpen() { DD.open = true; $("eqDD").hidden = false; ddRender(); $("ddList").scrollTop = 0; }
-function ddClose() { DD.open = false; $("eqDD").hidden = true; }
+function ddOpen() { DD.open = true; ddRender(); if ($("fRes")) $("fRes").scrollTop = 0; }
+function ddClose() { DD.open = false; }
 function ddMove(d) {
   if (!DD.items.length) return;
-  DD.idx = Math.max(0, Math.min(DD.items.length - 1, DD.idx + d));
-  const opts = $("ddList").querySelectorAll(".opt");
-  opts.forEach(function (o) { o.classList.toggle("act", +o.dataset.di === DD.idx); });
-  const a = $("ddList").querySelector('.opt[data-di="' + DD.idx + '"]');
+  const max = Math.min(DD.items.length, FD.lim) - 1;
+  DD.idx = Math.max(0, Math.min(max, DD.idx + d));
+  $("fRes").querySelectorAll(".ftile").forEach(function (o) { o.classList.toggle("act", +o.dataset.di === DD.idx); });
+  const a = $("fRes").querySelector('.ftile[data-di="' + DD.idx + '"]');
   if (a) a.scrollIntoView({block: "nearest"});
+}
+function setFMode(m) {
+  FD.mode = m === "map" ? "map" : "list";
+  try { localStorage.setItem("djlges_fmode", FD.mode); } catch (e) {}
+  renderSel();
+  if (FD.mode === "map") renderMatrix(); else ddRender();
 }
 
 /* ---------- location matrix ---------- */
@@ -2023,6 +2359,7 @@ function renderTiles(R) {
 /* ---------- settings ---------- */
 function renderSettings() {
   $("fbCard").hidden = !FB.on; $("gasCard").hidden = FB.on; $("pinWrap").hidden = FB.on;
+  $("pinNote").textContent = FB.on ? "관리자 PIN은 Firestore 보안 규칙에서 확인합니다. PIN을 바꾸려면 Firestore 규칙의 PIN 값을 새 PIN으로 고쳐 다시 게시하세요." : "PIN은 고객 화면과 관리자 화면을 나누는 용도입니다. 보안 기능은 아닙니다.";
   if (FB.on) {
     const c = fbCfg() || {};
     $("fbCard").innerHTML = '<div class="ch"><h3>공유 저장소 (Firebase)</h3><p>모든 PC가 같은 Firestore 데이터를 실시간으로 봅니다.</p></div>' +
@@ -2039,6 +2376,82 @@ function renderSettings() {
   $("ceList").innerHTML = ce.length ? '<table class="sttbl"><tr><th>장비명</th><th>위치</th><th>등록</th><th></th></tr>' + ce.map(function (e, i) {
     return '<tr><td><b>' + esc(e.name) + '</b><div class="mut small">' + esc([e.model, e.id].filter(Boolean).join(" · ")) + '</div></td><td>' + esc([e.bld, e.floor, e.room].filter(Boolean).join(" ")) + '</td><td class="small">' + esc(e.regBy || "") + '<br>' + esc(e.regAt || "") + '</td><td>' + (gasUrl() ? "" : '<button class="btn sm" data-act="delCe" data-i="' + i + '">삭제</button>') + '</td></tr>';
   }).join("") + '</table>' + (gasUrl() ? '<p class="mut small" style="margin-top:8px">공유 모드에서는 Google 시트의 직접등록 장비 탭에서 정리해 주세요.</p>' : "") : '<div class="mut">직접 등록된 장비가 없습니다.</div>';
+}
+
+
+/* ---------- 신고 삭제 (관리자 전용, v6.5) ---------- */
+function renderBulk() {
+  const n = S.ck ? S.ck.size : 0;
+  $("admBulk").hidden = !n;
+  $("bulkN").textContent = n;
+}
+function ckChange(inp) {
+  if (!S.ck) S.ck = new Set();
+  if (inp.id === "ckAll") {
+    (S.admVis || []).forEach(function (sq) { if (inp.checked) S.ck.add(sq); else S.ck.delete(sq); });
+    document.querySelectorAll("#admTbl .tck").forEach(function (c) { c.checked = inp.checked; c.closest("tr").classList.toggle("ckd", inp.checked); });
+  } else {
+    const sq = String(inp.dataset.ck);
+    if (inp.checked) S.ck.add(sq); else S.ck.delete(sq);
+    inp.closest("tr").classList.toggle("ckd", inp.checked);
+    const all = $("ckAll");
+    if (all) all.checked = (S.admVis || []).length > 0 && S.admVis.every(function (x) { return S.ck.has(x); });
+  }
+  renderBulk();
+}
+function delModal(seqs) {
+  if (!S.admin) { toast("관리자만 삭제할 수 있습니다.", "err"); return; }
+  seqs = (seqs || []).map(String).filter(function (sq) { return find(sq); });
+  if (!seqs.length) { toast("삭제할 신고를 선택해 주세요.", "err"); return; }
+  S.delQ = seqs;
+  const list = seqs.slice(0, 6).map(function (sq) { const t = find(sq); return '<li><b>#' + esc(t.seq) + '</b> ' + esc(t.장비명 || "") + ' · ' + esc(t.현상 || "") + ' · ' + esc(t.신고자 || "") + ' (' + esc(t.상태 || "") + ')</li>'; }).join("") + (seqs.length > 6 ? '<li>외 ' + (seqs.length - 6) + '건</li>' : "");
+  openModal('<div class="delbox"><h3>신고 ' + seqs.length + '건을 삭제할까요?</h3>' +
+    '<p>삭제하면 고객 화면과 관리자 화면에서 모두 사라지고, 견적·내부 메모까지 함께 지워집니다. <b style="color:var(--red)">되돌릴 수 없습니다.</b></p><ul>' + list + '</ul>' +
+    '<p class="small mut">잘못 접수된 신고는 삭제 대신 상태를 [회수]로 바꾸면 기록을 남길 수 있습니다.</p>' +
+    '<label class="chk" style="margin-top:10px"><input type="checkbox" id="delBak" checked>삭제 전에 이 신고들의 백업 파일(JSON) 받기</label>' +
+    '<label class="f"><span>확인을 위해 <b>삭제</b>라고 입력해 주세요</span><input id="delCf" autocomplete="off" placeholder="삭제"></label>' +
+    '<div class="acts"><button class="btn" data-act="closeModal">취소</button><button class="btn danger" data-act="delGo">' + seqs.length + '건 삭제</button></div></div>');
+  setTimeout(function () { if ($("delCf")) $("delCf").focus(); }, 30);
+}
+async function deleteTickets(seqs) {
+  seqs = seqs.map(String);
+  if (FB.on) {
+    if (!isFbAdmin()) throw new Error("등록된 관리자 기기에서만 삭제할 수 있습니다.");
+    for (let i = 0; i < seqs.length; i += 200) {
+      const b = FB.db.batch();
+      seqs.slice(i, i + 200).forEach(function (sq) { b.delete(tRef(sq)); b.delete(pRef(sq)); });
+      await b.commit();
+    }
+    FB.pub = FB.pub.filter(function (p) { return seqs.indexOf(String(p.seq)) < 0; });
+    seqs.forEach(function (sq) { delete FB.priv[sq]; });
+    S.tickets = mergeT();
+    return;
+  }
+  if (gasUrl()) throw new Error("Google Sheets 공유 모드에서는 시트에서 해당 행을 직접 지워 주세요.");
+  S.tickets = S.tickets.filter(function (t) { return seqs.indexOf(String(t.seq)) < 0; });
+  persistLocal();
+}
+async function delGo(btn) {
+  const seqs = S.delQ || [];
+  if (!seqs.length) { closeModal(); return; }
+  if (v("delCf") !== "삭제") { toast("확인 칸에 '삭제'라고 입력해 주세요.", "err"); $("delCf").focus(); return; }
+  if ($("delBak") && $("delBak").checked) {
+    const bk = seqs.map(function (sq) { return find(sq); }).filter(Boolean);
+    download("삭제신고_백업_" + today().replace(/-/g, "") + "_" + nowTime().replace(/:/g, "") + ".json", JSON.stringify({at: nowStr(), deleted: true, tickets: bk, customEq: []}, null, 1), "application/json");
+  }
+  setBusy(btn, true, "삭제 중...");
+  try {
+    await deleteTickets(seqs);
+    seqs.forEach(function (sq) { if (S.ck) S.ck.delete(sq); });
+    S.delQ = [];
+    closeModal();
+    if (S.cur != null && seqs.indexOf(String(S.cur)) >= 0) closeDw();
+    renderBadges(); refreshViews();
+    toast("신고 " + seqs.length + "건을 삭제했습니다.", "ok");
+  } catch (err) {
+    const m = /permission|insufficient/i.test(err.message) ? "권한이 없습니다. Firestore 규칙의 tickets에 'allow delete: if isAdmin();'이 있는지 확인해 주세요." : err.message;
+    toast("삭제 실패: " + m, "err"); setBusy(btn, false);
+  }
 }
 
 /* ---------- events ---------- */
@@ -2060,7 +2473,15 @@ async function act(a, el) {
     case "wdRej": await wdDecide(false, el); break;
     case "reopen": await reopen(el); break;
     case "wdFromDone": { const sq = el.dataset.seq; closeModal(); setView("home"); openDetail(sq); wdModal(sq, "now"); break; }
-    case "eqChange": S.sel = null; renderSel(); checkDup(); renderMatrix(); $("eqQ").value = ""; $("eqQ").focus(); $("wz1").textContent = stepSummary(1); break;
+    case "eqChange": S.sel = null; $("eqQ").value = ""; renderSel(); checkDup(); if (FD.mode === "map") renderMatrix(); else ddRender(); if (FD.mode !== "map") $("eqQ").focus(); $("wz1").textContent = stepSummary(1); break;
+    case "next1": goStep(2); break;
+    case "qClear": $("eqQ").value = ""; FD.lim = 120; ddRender(); $("eqQ").focus(); break;
+    case "fReset": $("eqQ").value = ""; FD.b = ""; FD.f = ""; FD.only = ""; FD.lim = 120; ddRender(); break;
+    case "fMore": FD.lim += 240; ddRender(); break;
+    case "delT": delModal([S.cur]); break;
+    case "delSel": delModal(Array.from(S.ck || [])); break;
+    case "ckClear": S.ck = new Set(); renderAdmin(); break;
+    case "delGo": await delGo(el); break;
     case "manualOn": setManual(true, MX.q || ""); break;
     case "manualFromDD": setManual(true, $("eqQ").value.trim()); break;
     case "manualOff": setManual(false); $("eqQ").focus(); break;
@@ -2093,9 +2514,12 @@ async function act(a, el) {
       setBusy(el, false);
       break;
     }
-    case "fbOut": S.admin = false; sessionStorage.removeItem("djlges_admin"); closeModal(); closeDw(); renderMe(); renderBadges(); setView("home"); toast("관리자 모드를 종료했습니다. (기기 등록은 유지됩니다)"); break;
+    case "fbOut": await adminOut(); break;
+    case "loginGo": loginGo(); break;
+    case "loginAdm": askPin("admin"); break;
+    case "switchId": closeModal(); localStorage.removeItem(LS.me); S.home.scope = "all"; if (S.admin) { await adminOut("로그아웃했습니다."); } else { renderMe(); resetMeFields(); setView("home"); showLogin(); } break;
     case "seedUp": $("seedFile").click(); break;
-    case "logout": S.admin = false; sessionStorage.removeItem("djlges_admin"); closeDw(); renderMe(); renderBadges(); setView("home"); toast("관리자 모드를 종료했습니다."); break;
+    case "logout": await adminOut(); break;
     case "refresh": setBusy(el, true, "불러오는 중..."); await loadAll(); setBusy(el, false); refreshViews(); toast("최신 데이터를 불러왔습니다."); break;
     case "csv": exportCsv(); break;
     case "backup": download("고장접수_백업_" + today().replace(/-/g, "") + ".json", JSON.stringify({at: nowStr(), tickets: S.tickets, customEq: S.customEq}, null, 1), "application/json"); break;
@@ -2144,13 +2568,27 @@ async function uploadLocal(btn) {
 
 document.addEventListener("click", async function (e) {
   const T = e.target;
-  if (DD.open && !T.closest("#combo")) ddClose();
   if (T === $("modal")) { closeModal(); return; }
   let x;
   if ((x = T.closest("[data-act]"))) { if (x.disabled) return; await act(x.dataset.act, x); return; }
   if ((x = T.closest("[data-go]"))) { setView(x.dataset.go); return; }
   if ((x = T.closest("[data-q]"))) { await saveAdmin(x.dataset.q, x); return; }
   if ((x = T.closest("[data-dt]"))) { S.dtab = x.dataset.dt; renderDetail(); return; }
+  if ((x = T.closest("td.ck,th.ck"))) {
+    const inp = x.querySelector("input");
+    if (inp) { if (T !== inp) inp.checked = !inp.checked; ckChange(inp); }
+    return;
+  }
+  if ((x = T.closest("[data-fav]"))) {
+    const on = toggleFav(x.dataset.fav);
+    toast(on ? "즐겨찾기에 추가했습니다. 다음부터 검색창 아래에 바로 나옵니다." : "즐겨찾기에서 뺐습니다.", on ? "ok" : "");
+    renderRecent(); ddRender(); return;
+  }
+  if ((x = T.closest("[data-fm]"))) { setFMode(x.dataset.fm); return; }
+  if ((x = T.closest("[data-fb]"))) { const b = x.dataset.fb; FD.b = FD.b === b ? "" : b; FD.f = ""; FD.lim = 120; ddRender(); $("fRes").scrollTop = 0; return; }
+  if ((x = T.closest("[data-ff]"))) { const f = x.dataset.ff; FD.f = FD.f === f ? "" : f; FD.lim = 120; ddRender(); $("fRes").scrollTop = 0; return; }
+  if ((x = T.closest("[data-fo]"))) { const o = x.dataset.fo; FD.only = FD.only === o ? "" : o; FD.lim = 120; ddRender(); return; }
+  if ((x = T.closest("[data-ex]"))) { $("eqQ").value = x.dataset.ex; FD.lim = 120; ddRender(); $("eqQ").focus(); return; }
   if ((x = T.closest("[data-di]"))) { pickEq(DD.items[+x.dataset.di]); return; }
   if ((x = T.closest("[data-ti]"))) { pickEq(MX.items[+x.dataset.ti]); return; }
   if ((x = T.closest("[data-re]"))) { pickEq($("recentEq")._list[+x.dataset.re]); return; }
@@ -2184,6 +2622,9 @@ document.addEventListener("input", function (e) {
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") { if (!$("modal").hidden) closeModal(); else if (!$("drawer").hidden) closeDw(); else if (DD.open) ddClose(); }
   if (e.key === "Enter" && e.target.id === "pinIn") pinGo();
+  if (e.key === "Enter" && e.target.id === "lg_id") loginGo();
+  if (e.key === "Enter" && e.target.id === "delCf") { const b = document.querySelector('[data-act="delGo"]'); if (b) act("delGo", b); }
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("ftile")) { e.preventDefault(); pickEq(DD.items[+e.target.dataset.di]); }
 });
 
 function bindStatic() {
@@ -2197,14 +2638,12 @@ function bindStatic() {
   $("a_sort").onchange = function () { S.af.sort = this.value; renderAdmin(); };
   const q = $("eqQ");
   let td = null;
-  q.addEventListener("input", function () { clearTimeout(td); td = setTimeout(ddOpen, 90); });
-  q.addEventListener("focus", function () { if (q.value.trim()) ddOpen(); });
+  q.addEventListener("input", function () { clearTimeout(td); td = setTimeout(function () { FD.lim = 120; ddOpen(); }, 90); });
   q.addEventListener("keydown", function (e) {
     if (e.key === "ArrowDown") { e.preventDefault(); if (!DD.open) ddOpen(); else ddMove(1); }
     else if (e.key === "ArrowUp") { e.preventDefault(); ddMove(-1); }
-    else if (e.key === "Enter") { e.preventDefault(); if (DD.open && DD.idx >= 0 && DD.items[DD.idx]) pickEq(DD.items[DD.idx]); else goStep(2); }
+    else if (e.key === "Enter") { e.preventDefault(); if (DD.idx >= 0 && DD.items[DD.idx]) pickEq(DD.items[DD.idx]); else if (DD.items.length === 1) pickEq(DD.items[0]); else goStep(2); }
   });
-  $("ddBtn").onclick = function (e) { e.stopPropagation(); if (DD.open) ddClose(); else { ddOpen(); q.focus(); } };
   let tm = null;
   $("mxQ").addEventListener("input", function () { clearTimeout(tm); const val = this.value; tm = setTimeout(function () { MX.q = val; renderMatrix(); }, 120); });
   $("r_floor").addEventListener("input", function () { syncChips(); checkLocDiff(); });
@@ -2264,6 +2703,7 @@ async function appStart() {
   renderMe();
   renderBadges();
   setView("home");
+  needLogin();
   startPoll();
 }
 (async function init() {
