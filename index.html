@@ -864,6 +864,39 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
  .pgrid{grid-template-columns:1fr}
  .vb{height:140px}
 }
+
+/* ===== 정산센터 ===== */
+#admSettle>.card{margin-bottom:14px}
+.stban{padding:12px 16px;border-radius:12px;background:var(--pril);color:var(--pri2);font-size:13px;margin:0 0 12px;line-height:1.6}
+.stban.ok{background:#ecfdf3;color:#067647}
+.stban.warn{background:#fffaeb;color:#b54708}
+.stban .btn{margin-left:8px}
+.stlab{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.stlabin{display:flex;align-items:center;gap:8px}
+.stlabin input{width:220px;text-align:right;font-weight:700;font-size:16px}
+.stbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.stbar .search{flex:1;min-width:220px;max-width:360px}
+.sttbl tbody tr{cursor:pointer}
+.sttbl td{vertical-align:top}
+.sttbl tfoot td{font-weight:700;border-top:1px solid var(--line)}
+.sttags{max-width:220px}
+.sg{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;font-size:11px;font-weight:700;margin:0 4px 4px 0;white-space:nowrap}
+.sg.w{background:#fffaeb;color:#b54708}
+.sg.s{background:var(--line2);color:var(--mut)}
+.sg.b{background:var(--pril);color:var(--pri2)}
+.sg.o{background:#f4f3ff;color:#5925dc}
+.mdbox.stwide{width:min(1020px,100%)}
+.sthd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.sth{font-size:14px;font-weight:700;margin:18px 0 10px;padding-top:14px;border-top:1px solid var(--line2)}
+.stpt input,.stpt select{height:38px}
+.stpt input.r{text-align:right}
+.stamt{height:44px;display:flex;align-items:center;font-size:17px;font-weight:700;color:var(--tx)}
+.stft{margin-top:18px;display:flex;gap:8px;align-items:center}
+.stft .sp{flex:1}
+.stex{display:flex;flex-wrap:wrap;gap:6px}
+.stul{margin:10px 0 10px 18px;line-height:1.9;font-size:14px}
+.tbl.sm td,.tbl.sm th{padding:8px 10px;font-size:13px}
+@media (max-width:760px){.stlabin input{width:150px}.mdbox.stwide .g4,.mdbox.stwide .g3{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -1018,7 +1051,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 <section id="v-admin" class="view" hidden>
   <div class="ph"><div><h2>접수 관리</h2><p id="admSub"></p></div>
     <div class="acts"><button class="btn" data-act="refresh">새로고침</button><button class="btn" data-act="csv">엑셀(CSV) 내보내기</button><button class="btn" data-act="logout">관리자 로그아웃</button></div></div>
-  <div class="seg admtab" id="admTab"><button data-act="admTab" data-t="list" class="on">접수 목록</button><button data-act="admTab" data-t="month">월간 요약 리포트</button></div>
+  <div class="seg admtab" id="admTab"><button data-act="admTab" data-t="list" class="on">접수 목록</button><button data-act="admTab" data-t="month">월간 요약 리포트</button><button data-act="admTab" data-t="settle">정산센터</button></div>
   <div id="admList">
   <div class="akpis" id="admKpi"></div>
   <div class="card">
@@ -1032,6 +1065,8 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
   </div>
   </div>
   <div id="admMonth" hidden></div>
+  <div id="admSettle" hidden></div>
+  <input type="file" id="stFile" accept=".xlsx" hidden>
 </section>
 
 <!-- SETTINGS -->
@@ -1123,7 +1158,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 <script>
 
-/* ===== 대전 LGES 고장접수 시스템 v6.9 (선택 입력 접수 · 점검/수리 예정일 · 월간 요약 리포트 · 전체 접수내역 행 보기 · UI 리뉴얼 · 고객: 메일 아이디 입력 로그인 · 관리자: PIN 인증(Firestore 규칙에서 확인) · 장비 찾기 개선 · 관리자 신고 삭제 · UI 개선 · 충방전기 장비 기본 내장 · Firebase 저장소 · 비밀번호·Google 로그인 없는 접속(기기 등록 방식) · GitHub Pages 단일 파일 배포) ===== */
+/* ===== 대전 LGES 고장접수 시스템 v7.0 (정산센터 · LGES 작업완료보고서 엑셀 · 선택 입력 접수 · 점검/수리 예정일 · 월간 요약 리포트 · 전체 접수내역 행 보기 · UI 리뉴얼 · 고객: 메일 아이디 입력 로그인 · 관리자: PIN 인증(Firestore 규칙에서 확인) · 장비 찾기 개선 · 관리자 신고 삭제 · UI 개선 · 충방전기 장비 기본 내장 · Firebase 저장소 · 비밀번호·Google 로그인 없는 접속(기기 등록 방식) · GitHub Pages 단일 파일 배포) ===== */
 const DEFAULT_GAS = "";   // 공유 저장소 URL을 넣어 두면 이 파일을 여는 모든 PC가 자동으로 공유 모드로 연결됩니다.
 /* v6.4: 충방전기 시트 장비 840대 기본 내장 (장비ID·장비명·모델명·위치만. 자산번호·장비관리자 이름은 공개 저장소에 넣지 않음)
    Firestore(equipMaster)에 장비 마스터가 있으면 같은 장비ID는 그 값으로 덮어쓰고, 없는 장비는 추가됩니다. */
@@ -1363,7 +1398,7 @@ async function mutate(seq, fn) {
 
 /* ---------- Firebase 저장소 ---------- */
 const SEQ_BASE = 14643;                       // 신고번호 시작값 (기존 엑셀 마지막 번호)
-const PRIV = ["견적금액", "총금액", "점검비용", "정산상태", "내부메모"];   // 고객에게 보이지 않는 칸 → tickets_private 컬렉션
+const PRIV = ["견적금액", "총금액", "점검비용", "정산상태", "내부메모", "정산"];   // 고객에게 보이지 않는 칸 → tickets_private 컬렉션
 const FB = {on: false, db: null, auth: null, user: null, role: "", pub: [], priv: {}, unsub: [], started: false, msg: "", pendingAdmin: ""};
 function fbCfg() { const c = window.FIREBASE_CONFIG; return c && c.apiKey && c.projectId ? c : null; }
 function isFbAdmin() { return FB.on && FB.role === "admin"; }
@@ -1448,7 +1483,7 @@ function mergeT() {
 function splitT(t) {
   const all = JSON.parse(JSON.stringify(t)), pub = {}, priv = {};
   Object.keys(all).forEach(function (k) { if (PRIV.indexOf(k) >= 0) priv[k] = all[k]; else pub[k] = all[k]; });
-  PRIV.forEach(function (k) { if (!(k in priv)) priv[k] = k === "견적금액" || k === "총금액" ? 0 : ""; });
+  PRIV.forEach(function (k) { if (!(k in priv)) priv[k] = k === "견적금액" || k === "총금액" ? 0 : k === "정산" ? {} : ""; });
   return {pub: pub, priv: priv};
 }
 function tRef(seq) { return FB.db.collection("tickets").doc(String(seq)); }
@@ -2193,9 +2228,11 @@ const AK = [
 function renderAdmin() {
   const T = S.tickets;
   const mon = S.amode === "month";
-  document.querySelectorAll("#admTab button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === (mon ? "month" : "list")); });
-  $("admList").hidden = mon; $("admMonth").hidden = !mon;
-  if (mon) renderMonth();
+  const amd = S.amode === "month" || S.amode === "settle" ? S.amode : "list";
+  document.querySelectorAll("#admTab button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === amd); });
+  $("admList").hidden = amd !== "list"; $("admMonth").hidden = amd !== "month"; $("admSettle").hidden = amd !== "settle";
+  if (amd === "month") renderMonth();
+  if (amd === "settle") renderSettle();
   const open = T.filter(function (t) { return !isClosed(t); }).length, wdn = T.filter(function (t) { return t.상태 === "회수"; }).length;
   const done = T.filter(function (t) { return isClosed(t) && t.상태 !== "회수" && t.수리기간; });
   const avg = done.length ? (done.reduce(function (s, t) { return s + Number(t.수리기간 || 0); }, 0) / done.length).toFixed(1) : "-";
@@ -2967,6 +3004,788 @@ async function delGo(btn) {
 }
 
 /* ---------- events ---------- */
+
+/* ===================== 정산센터 (v7.0) ===================== */
+/* 작업 완료된 고장 신고가 정산 기간에 맞춰 자동으로 들어오고, LGES 제출 양식(작업완료보고서) 엑셀로 내려받습니다.
+   정산 데이터는 고객에게 보이지 않는 tickets_private 컬렉션에만 저장합니다. */
+const ST_DONE = ["수리완료", "수리불가", "확인완료"];
+const ST_LS = "djlges_settle_v1";
+const ST_KEYS = ["gb", "cost", "no", "l1", "l2", "l3", "rdate", "edate", "dept", "name", "tel", "mfr", "model", "sn", "year", "req", "cause", "work"];
+const ST_L2 = ["제어부", "전원부", "전장", "냉동", "지그", "기타"];
+const ST_L3 = ["PCB", "BLOCK", "기타"];
+/* 11월 작업완료보고서에서 확인한 부품 단가 (정산 설정에서 고칠 수 있습니다) */
+const ST_PARTS0 = [
+  ["ENO", 57000, "제어부", "PCB"], ["CF CARD", 150000, "제어부", "PCB"], ["SBC", 650000, "제어부", "PCB"],
+  ["PNE-SBCIU BD REV09", 1269000, "제어부", "PCB"], ["MAIN BD 4CH", 1320000, "제어부", "PCB"], ["200A_OV_POWER_MAIN BD", 2200000, "제어부", "PCB"],
+  ["FUSE", 20000, "전원부", "BLOCK"], ["UPS (BNT-1000AP)", 320000, "전원부", "BLOCK"], ["UPS (KIN-1500RM)", 708000, "전원부", "BLOCK"],
+  ["CONTROL SMPS (CS50-15)", 71000, "전원부", "BLOCK"], ["CONTROL SMPS (CS75-15)", 83000, "전원부", "BLOCK"], ["CONTROL SMPS (CS75-24)", 82000, "전원부", "BLOCK"],
+  ["JWE-R15", 519000, "전원부", "BLOCK"], ["POWER MODULE", 0, "전원부", "BLOCK"], ["PANDA INVERTER", 0, "전원부", "BLOCK"]
+];
+const STC = {ed: null, cfgParts: null, q: "", f: "all"};
+
+function stJ(s, d) { try { return s ? JSON.parse(s) : d; } catch (e) { return d; } }
+function stN(s) { return String(s == null ? "" : s).toUpperCase().replace(/[\s_\-().,]/g, ""); }
+function stWon(n) { return (Number(n) || 0).toLocaleString("ko-KR"); }
+function stLocal() { return stJ(localStorage.getItem(ST_LS), {}) || {}; }
+function stDoc(id) { if (FB.on) return FB.priv[id] || null; return stLocal()[id] || null; }
+async function stPut(id, obj) {
+  if (FB.on) {
+    if (!isFbAdmin()) throw new Error("관리자 PIN으로 들어온 뒤 저장할 수 있습니다.");
+    await pRef(id).set(obj);
+    FB.priv[id] = obj;
+    return;
+  }
+  const s = stLocal(); s[id] = obj; localStorage.setItem(ST_LS, JSON.stringify(s));
+}
+function stCfg() {
+  const d = stDoc("settle-cfg") || {};
+  return {
+    cutoff: d.cutoff == null ? 20 : Number(d.cutoff) || 0, cost: d.cost || "유상", gb: d.gb || "충방전기", l1: d.l1 || "충방전기", mfr: d.mfr || "PNE", tel: !!d.tel,
+    parts: stJ(d.partsJson, null) || ST_PARTS0.map(function (a) { return {n: a[0], p: a[1], l2: a[2], l3: a[3]}; }),
+    eq: stJ(d.eqJson, {}) || {}, ppl: stJ(d.pplJson, {}) || {}, labor: Number(d.labor) || 0
+  };
+}
+async function stSaveCfg(c) {
+  await stPut("settle-cfg", {cutoff: Number(c.cutoff) || 0, cost: c.cost, gb: c.gb, l1: c.l1, mfr: c.mfr, tel: !!c.tel,
+    partsJson: JSON.stringify(c.parts), eqJson: JSON.stringify(c.eq), pplJson: JSON.stringify(c.ppl), labor: Number(c.labor) || 0, at: nowStr()});
+}
+function stMonth(ym) {
+  const d = stDoc("settle-" + ym) || {};
+  return {labor: d.labor == null || d.labor === "" ? null : Number(d.labor), status: d.status || "", closedAt: d.closedAt || "", closedBy: d.closedBy || "", rows: stJ(d.rowsJson, null), memo: d.memo || ""};
+}
+async function stSaveMonth(ym, m) {
+  await stPut("settle-" + ym, {labor: m.labor == null ? null : Number(m.labor) || 0, status: m.status || "", closedAt: m.closedAt || "", closedBy: m.closedBy || "",
+    rowsJson: m.rows ? JSON.stringify(m.rows) : "", memo: m.memo || "", at: nowStr()});
+}
+function stPeriod(ym, c) {
+  const cut = Number(c.cutoff) || 0;
+  if (!cut || cut >= 28) { const last = new Date(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)), 0).getDate(); return [ym + "-01", ym + "-" + pad(last)]; }
+  return [shiftYm(ym, -1) + "-" + pad(cut + 1), ym + "-" + pad(cut)];
+}
+function stYmOf(d, c) {
+  d = String(d || "").slice(0, 10);
+  if (!/^\d{4}-\d\d-\d\d$/.test(d)) return "";
+  const cut = Number(c.cutoff) || 0, ym = d.slice(0, 7);
+  if (!cut || cut >= 28) return ym;
+  return Number(d.slice(8, 10)) > cut ? shiftYm(ym, 1) : ym;
+}
+function stCurYm(c) { return stYmOf(today(), c) || today().slice(0, 7); }
+
+/* ---------- 부품 ---------- */
+function stFindPart(name, c) {
+  const k = stN(name);
+  if (!k) return null;
+  let best = null;
+  c.parts.forEach(function (p) { if (stN(p.n) === k) best = p; });
+  if (best) return best;
+  c.parts.forEach(function (p) { const pk = stN(p.n); if (pk && k.indexOf(pk) >= 0 && (!best || pk.length > stN(best.n).length)) best = p; });
+  return best;
+}
+function stParseParts(txt, c) {
+  const out = [];
+  String(txt || "").split(/[\n,，;+]+/).map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (tok) {
+    let q = 1, name = tok;
+    const m = tok.match(/[\sx×*]*(\d+)\s*(EA|개|PCS|SET)?\s*$/i);
+    if (m && (m[2] || /[x×*]/i.test(m[0]))) { q = Number(m[1]) || 1; name = tok.slice(0, m.index).trim() || tok; }
+    const pr = stFindPart(name, c);
+    out.push({n: pr ? pr.n : name, q: q, p: pr ? Number(pr.p) || 0 : 0, known: !!pr});
+  });
+  return out;
+}
+function stPartsTxt(parts) {
+  return parts.map(function (p) { return p.n + (parts.length > 1 || p.q > 1 ? " " + p.q + "EA" : ""); }).join("\n");
+}
+function stAmtOf(parts) {
+  if (!parts.length) return {v: null, f: "", s: ""};
+  const priced = parts.filter(function (p) { return Number(p.p) > 0; });
+  if (!priced.length) return parts.every(function (p) { return p.known !== false; }) ? {v: null, f: "", s: "무상"} : {v: null, f: "", s: ""};
+  const vals = priced.map(function (p) { return (Number(p.p) || 0) * (Number(p.q) || 1); });
+  const sum = vals.reduce(function (a, b) { return a + b; }, 0);
+  return {v: sum, f: vals.length > 1 ? vals.join("+") : "", s: ""};
+}
+function stAmtParse(x) {
+  x = String(x == null ? "" : x).trim();
+  if (!x) return null;
+  if (/무상/.test(x)) return {v: null, f: "", s: "무상"};
+  const y = x.replace(/^=/, "").replace(/[,\s원]/g, "");
+  if (/^\d+(\+\d+)*$/.test(y)) { const a = y.split("+").map(Number); return {v: a.reduce(function (p, q) { return p + q; }, 0), f: a.length > 1 ? a.join("+") : "", s: ""}; }
+  return {v: null, f: "", s: x};
+}
+function stAmtTxt(r) { return r.amtS || (r.amtV != null ? stWon(r.amtV) : ""); }
+
+/* ---------- 자동 문구 ---------- */
+function stSent(x) {
+  x = String(x || "").replace(/\s*\n+\s*/g, " ").replace(/^[·\-•\s]+/, "").trim();
+  if (!x) return "";
+  return /[.!?]$/.test(x) ? x : x + ".";
+}
+function stShort(x) {
+  x = String(x || "").replace(/\s*\n+\s*/g, " ").trim();
+  if (!x) return "";
+  const ss = x.split(/(?<=[.!?])\s+/);
+  let out = "";
+  for (let i = 0; i < ss.length && i < 3; i++) { out += (out ? " " : "") + ss[i]; if (out.length >= 40) break; }
+  out = out.replace(/[.!?\s]+$/, "");
+  return out.length > 90 ? out.slice(0, 90) + "…" : out;
+}
+function stLines(label, txt) {
+  const L = String(txt || "").split(/\n+/).map(function (s) { return s.replace(/^[\s·\-•]+/, "").trim(); }).filter(Boolean);
+  if (!L.length) return "";
+  return label + ": " + L[0] + L.slice(1).map(function (x) { return "\n  · " + x; }).join("");
+}
+function stCauseAuto(t, model) {
+  const body = [stSent(t.고장원인 || t.점검내용), stSent(t.수리내용)].filter(Boolean).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(" ");
+  if (!body) return "";
+  const loc = [t.동, t.층, t.호].filter(Boolean).join(" "), sh = stShort(t.고장내용);
+  const head = (model || "해당 장비") + (loc ? "(" + loc + ")" : "") + (sh ? "에서 '" + sh + "' 내용으로 접수된 건입니다." : " 접수 건입니다.");
+  return head + " " + body;
+}
+function stWorkAuto(t) { return [stLines("점검내용", t.점검내용), stLines("조치내용", t.수리내용)].filter(Boolean).join("\n"); }
+
+/* ---------- 행 만들기 ---------- */
+function stAuto(t, c) {
+  const model = t.장비명 && t.장비명 !== "(장비 미지정)" ? t.장비명 : "";
+  const ei = c.eq[stN(model)] || {};
+  const eo = t.장비ID ? (EQ || []).find(function (e) { return e.id === t.장비ID; }) : null;
+  const parts = stParseParts(t.고장부품, c);
+  const kp = parts.find(function (p) { return p.known; });
+  let l2 = "", l3 = "BLOCK";
+  if (kp) { const pr = stFindPart(kp.n, c) || {}; l2 = pr.l2 || ""; l3 = pr.l3 || "BLOCK"; }
+  if (!l2) l2 = /전원|UPS|SMPS|FUSE|퓨즈|차단기|인버터|INVERTER|POWER|파워|정전/i.test([t.현상, t.고장내용, t.점검내용, t.고장원인, t.수리내용].join(" ")) ? "전원부" : "제어부";
+  const mgr = t.장비관리자 || (eo && eo.mgr) || "";
+  let sn = String(t.자산번호 || (eo && eo.asset) || ei.sn || "").trim();
+  if (!sn) sn = "자산번호 확인불가" + (mgr ? "\n장비관리자 : " + mgr : "");
+  const name = t.신고자 && t.신고자 !== "(미입력)" ? t.신고자 : "";
+  return {
+    gb: c.gb, cost: c.cost, no: String(t.seq || ""), l1: c.l1, l2: l2, l3: l3,
+    rdate: String(t.접수일 || String(t.등록일시 || "").slice(0, 10) || t.발생일 || "").slice(0, 10), edate: String(t.수리종료일 || "").slice(0, 10),
+    dept: t.부서 || c.ppl[stN(name)] || "", name: name, tel: c.tel ? (t.연락처 || "") : "",
+    mfr: ei.mfr || c.mfr, model: model, sn: sn, year: ei.yr ? String(ei.yr) : "",
+    req: String(t.고장내용 || "").trim(), cause: stCauseAuto(t, model), work: stWorkAuto(t), parts: parts
+  };
+}
+function stRow(t, c) {
+  const a = stAuto(t, c), s = t.정산 || {}, r = {};
+  ST_KEYS.forEach(function (k) { r[k] = s[k] != null ? String(s[k]) : a[k]; });
+  r.parts = Array.isArray(s.parts) ? s.parts.map(function (p) { return {n: p.n, q: Number(p.q) || 1, p: Number(p.p) || 0, known: true}; }) : a.parts;
+  r.partsTxt = stPartsTxt(r.parts);
+  const am = s.amt != null && s.amt !== "" ? (stAmtParse(s.amt) || stAmtOf(r.parts)) : stAmtOf(r.parts);
+  r.amtV = am.v; r.amtF = am.f; r.amtS = am.s;
+  r.days = dayDiff(r.rdate, r.edate);
+  r.seq = t.seq; r.st = t.상태;
+  r.ov = Object.keys(s).filter(function (k) { return ["month", "excl", "memo"].indexOf(k) < 0; }).length;
+  r.memo = s.memo || "";
+  const w = [], soft = [];
+  if (!r.sn || /확인불가/.test(r.sn)) soft.push("S/N 확인불가");
+  if (!r.year) soft.push("제작년도 없음");
+  if (!r.dept) w.push("소속 없음");
+  if (!r.name) w.push("성명 없음");
+  if (!r.model) w.push("모델명 없음");
+  if (!r.req) w.push("요청 사항 없음");
+  if (!r.cause) w.push("원인 분석 없음");
+  if (!r.work) w.push("작업 내용 없음");
+  if (!r.edate) w.push("완료일 없음");
+  if (!(s.amt != null && s.amt !== "")) r.parts.forEach(function (p) { if (!p.known) w.push("단가 미등록: " + p.n); });
+  r.warn = w; r.soft = soft;
+  return r;
+}
+function stEnd(t) { const s = t.정산 || {}; return s.edate || t.수리종료일 || ""; }
+function stPool(ym, c) {
+  const live = [], excl = [], nodate = [];
+  S.tickets.forEach(function (t) {
+    if (t.상태 === "회수" || ST_DONE.indexOf(t.상태) < 0) return;
+    const s = t.정산 || {}, my = s.month || stYmOf(stEnd(t), c);
+    if (!my) { nodate.push(t); return; }
+    if (my !== ym) return;
+    if (s.excl) excl.push(t); else live.push(stRow(t, c));
+  });
+  live.sort(function (a, b) { return (a.edate < b.edate ? 1 : a.edate > b.edate ? -1 : 0) || (Number(b.no) || 0) - (Number(a.no) || 0); });
+  return {live: live, excl: excl, nodate: nodate};
+}
+function stSnap(r) {
+  const o = {};
+  ST_KEYS.concat(["partsTxt", "amtV", "amtF", "amtS", "days", "seq", "st"]).forEach(function (k) { o[k] = r[k] == null ? null : r[k]; });
+  o.warn = r.warn || []; o.soft = r.soft || [];
+  return o;
+}
+
+/* ---------- 화면 ---------- */
+function renderSettle() {
+  const box = $("admSettle");
+  if (!box) return;
+  const c = stCfg(), ym = S.stym || (S.stym = stCurYm(c)), m = stMonth(ym), P = stPool(ym, c), per = stPeriod(ym, c);
+  const closed = m.status === "마감" && Array.isArray(m.rows);
+  const rows = closed ? m.rows : P.live;
+  const late = closed ? P.live.filter(function (r) { return !m.rows.some(function (x) { return String(x.seq) === String(r.seq); }); }) : [];
+  const labor = m.labor != null ? m.labor : c.labor;
+  const mat = rows.reduce(function (s, r) { return s + (Number(r.amtV) || 0); }, 0);
+  const nWarn = rows.filter(function (r) { return (r.warn || []).length; }).length;
+  const nPart = rows.filter(function (r) { return r.partsTxt; }).length;
+  const nWait = rows.filter(function (r) { return r.st === "수리완료" || r.st === "수리불가"; }).length;
+  const open = S.tickets.filter(function (t) { return t.상태 !== "회수" && ST_DONE.indexOf(t.상태) < 0; }).length;
+  const avg = rows.length ? (rows.reduce(function (s, r) { return s + (Number(r.days) || 0); }, 0) / rows.length).toFixed(1) : "-";
+  const tile = function (label, val, sub, cls) { return '<div class="mt' + (cls ? " " + cls : "") + '"><span>' + label + '</span><b>' + val + '</b><small>' + (sub || "&nbsp;") + '</small></div>'; };
+  const cur = stCurYm(c);
+  let h = '<div class="mhead"><div class="mnav"><button class="btn sm" data-act="st" data-s="move" data-m="-1">이전 달</button><b>' + ymTxt(ym) + ' 정산</b><button class="btn sm" data-act="st" data-s="move" data-m="1"' + (ym >= cur ? " disabled" : "") + '>다음 달</button>' +
+    (ym !== cur ? '<button class="link" data-act="st" data-s="move" data-m="0">이번 정산으로</button>' : "") + '</div>' +
+    '<div class="acts"><button class="btn sm" data-act="st" data-s="cfg">정산 설정 · 단가표</button><button class="btn sm" data-act="st" data-s="import">이전 정산서 불러오기</button>' +
+    (closed ? '<button class="btn sm" data-act="st" data-s="unclose">마감 해제</button>' : '<button class="btn sm" data-act="st" data-s="close"' + (rows.length ? "" : " disabled") + '>이 달 마감</button>') +
+    '<button class="btn sm pri" data-act="st" data-s="xlsx"' + (rows.length ? "" : " disabled") + '>LGES 제출용 엑셀</button></div></div>';
+  h += '<p class="mut small" style="margin:0 0 12px">정산 기간 <b>' + per[0] + ' ~ ' + per[1] + '</b> (작업 완료일 기준) · 상태가 확인 요청·수리 불가·처리 완료가 되고 수리 종료일이 이 기간에 있으면 <b>자동으로 들어옵니다.</b> 회수한 신고는 들어오지 않습니다.</p>';
+  if (closed) h += '<div class="stban ok"><b>마감됨</b> ' + esc(m.closedAt) + (m.closedBy ? " · " + esc(m.closedBy) : "") + ' · 마감 시점의 ' + rows.length + '건으로 고정되어 있습니다. 내용을 고치려면 [마감 해제] 후 다시 마감해 주세요.</div>';
+  else h += '<div class="stban">작성 중 · 신고 처리 내용이 바뀌면 이 표도 바로 바뀝니다. 제출할 때 [이 달 마감]을 누르면 그 시점의 내용으로 고정됩니다.</div>';
+  h += '<div class="mtiles">' +
+    tile("정산 건수", rows.length + '<small>건</small>', "부품 교체 " + nPart + "건 · 평균 소요 " + avg + "일") +
+    tile("자재 합계", stWon(mat) + '<small>원</small>', "단가표 기준 자동 계산") +
+    tile("인건비 합계", stWon(labor) + '<small>원</small>', m.labor != null ? "이 달 입력값" : (labor ? "지난 입력값을 기본으로 사용" : "아래에서 입력해 주세요"), labor ? "" : "warn") +
+    tile("총계", stWon(mat + (Number(labor) || 0)) + '<small>원</small>', "자재 + 인건비") +
+    tile("확인 필요", nWarn + '<small>건</small>', "빈칸·단가 미등록", nWarn ? "warn" : "") +
+    tile("고객 확인 전", nWait + '<small>건</small>', "확인 요청·수리 불가 상태") +
+    tile("진행 중", open + '<small>건</small>', "완료되면 자동으로 들어옴") +
+    tile("제외", P.excl.length + '<small>건</small>', "정산에서 뺀 신고") + '</div>';
+  h += '<div class="card stlab"><div class="ch" style="margin:0"><h3>인건비 합계</h3><p>엑셀 맨 아래 [인건비 합계] 칸에 들어갑니다.</p></div><div class="stlabin"><input id="stLabor" inputmode="numeric" value="' + (labor ? stWon(labor) : "") + '" placeholder="예: 22,025,000"' + (closed ? " disabled" : "") + '><span>원</span><button class="btn pri" data-act="st" data-s="labor"' + (closed ? " disabled" : "") + '>저장</button></div></div>';
+  if (late.length) h += '<div class="stban warn"><b>마감 후 들어온 완료 건 ' + late.length + '건</b> · ' + late.map(function (r) { return "#" + esc(r.no); }).join(", ") + ' — 마감한 엑셀에는 없습니다. <button class="btn sm" data-act="st" data-s="pinNext">다음 달 정산으로 넘기기</button></div>';
+  if (P.nodate.length) h += '<div class="stban warn"><b>수리 종료일이 없는 완료 건 ' + P.nodate.length + '건</b> · 종료일을 넣어야 정산에 들어갑니다: ' + P.nodate.slice(0, 20).map(function (t) { return '<button class="link" data-open="' + t.seq + '">#' + t.seq + '</button>'; }).join(" ") + '</div>';
+  h += '<div class="card"><div class="stbar"><div class="seg" id="stSeg">' +
+    [["all", "전체"], ["warn", "확인 필요"], ["part", "부품 교체"], ["free", "무상"], ["ov", "직접 수정"]].map(function (x) { return '<button data-act="st" data-s="f" data-f="' + x[0] + '"' + (STC.f === x[0] ? ' class="on"' : "") + '>' + x[1] + '</button>'; }).join("") +
+    '</div><div class="search"><input id="stQ" value="' + esc(STC.q) + '" placeholder="번호, 장비, 요청자, 부품 검색"></div></div>' +
+    '<div class="tblw" id="stTblW"></div><p class="mut small" style="margin-top:10px">행을 누르면 정산 내용을 고칠 수 있습니다. 고친 칸만 따로 저장되고, 나머지 칸은 계속 신고 내용과 자동으로 연동됩니다.</p></div>';
+  const pu = {};
+  rows.forEach(function (r) { String(r.partsTxt || "").split("\n").filter(Boolean).forEach(function (line) { const mm = line.match(/^(.*?)\s+(\d+)EA$/); const n = mm ? mm[1] : line, q = mm ? Number(mm[2]) : 1; pu[n] = pu[n] || {q: 0, c: 0}; pu[n].q += q; pu[n].c++; }); });
+  const pl = Object.keys(pu).sort(function (a, b) { return pu[b].q - pu[a].q; });
+  const pmap = {}; c.parts.forEach(function (p) { pmap[stN(p.n)] = p; });
+  const dept = {}; rows.forEach(function (r) { const k = r.dept || "(소속 없음)"; dept[k] = (dept[k] || 0) + 1; });
+  const dl = Object.keys(dept).sort(function (a, b) { return dept[b] - dept[a]; }).slice(0, 10);
+  h += '<div class="mgrid"><div class="card"><div class="ch"><h3>교체 부품 집계</h3><p>' + pl.length + '종</p></div>' + (pl.length ? '<table class="tbl sm"><thead><tr><th>부품명</th><th class="r">수량</th><th class="r">단가</th><th class="r">금액</th></tr></thead><tbody>' +
+    pl.map(function (n) { const p = pmap[stN(n)]; return '<tr><td>' + esc(n) + '</td><td class="r">' + pu[n].q + '</td><td class="r">' + (p ? (p.p ? stWon(p.p) : "무상") : '<span class="sg w">미등록</span>') + '</td><td class="r">' + (p && p.p ? stWon(p.p * pu[n].q) : "-") + '</td></tr>'; }).join("") + '</tbody></table>' : '<div class="empty">교체 부품이 없습니다.</div>') + '</div>' +
+    '<div class="card"><div class="ch"><h3>요청 부서별</h3><p>상위 10</p></div>' + (dl.length ? '<table class="tbl sm"><tbody>' + dl.map(function (k) { return '<tr><td>' + esc(k) + '</td><td class="r">' + dept[k] + '건</td></tr>'; }).join("") + '</tbody></table>' : '<div class="empty">없음</div>') + '</div></div>';
+  if (P.excl.length) h += '<div class="card"><div class="ch"><h3>정산에서 뺀 신고</h3><p>누르면 다시 넣을 수 있습니다.</p></div><div class="stex">' + P.excl.map(function (t) { return '<button class="btn sm" data-act="st" data-s="open" data-seq="' + t.seq + '">#' + t.seq + ' ' + esc(t.장비명 || "") + '</button>'; }).join("") + '</div></div>';
+  box.innerHTML = h;
+  STC.rows = rows; STC.closed = closed;
+  stRenderTable();
+}
+function stRenderTable() {
+  const w = $("stTblW");
+  if (!w) return;
+  const tm = terms(STC.q);
+  const L = (STC.rows || []).filter(function (r) {
+    if (STC.f === "warn" && !(r.warn || []).length) return false;
+    if (STC.f === "part" && !r.partsTxt) return false;
+    if (STC.f === "free" && r.amtS !== "무상") return false;
+    if (STC.f === "ov" && !r.ov) return false;
+    if (tm.length) { const k = [r.no, r.model, r.sn, r.dept, r.name, r.partsTxt, r.req, r.l2, r.l3].join(" ").toLowerCase(); if (!tm.every(function (x) { return k.indexOf(x) >= 0; })) return false; }
+    return true;
+  });
+  if (!L.length) { w.innerHTML = '<div class="empty">' + ((STC.rows || []).length ? "조건에 맞는 건이 없습니다." : "이 정산 기간에 완료된 신고가 아직 없습니다.") + '</div>'; return; }
+  w.innerHTML = '<table class="tbl sttbl"><thead><tr><th>번호</th><th>접수 → 완료</th><th class="r">소요</th><th>요청자</th><th>모델명 · S/N</th><th>제작년도</th><th>분류</th><th>교체 부품</th><th class="r">금액</th><th>확인</th></tr></thead><tbody>' +
+    L.map(function (r) {
+      const tags = (r.warn || []).map(function (x) { return '<span class="sg w">' + esc(x) + '</span>'; }).concat((r.soft || []).map(function (x) { return '<span class="sg s">' + esc(x) + '</span>'; }));
+      if (r.st === "수리완료") tags.push('<span class="sg b">고객 확인 전</span>');
+      if (r.ov) tags.push('<span class="sg o">직접 수정 ' + r.ov + '</span>');
+      return '<tr data-act="st" data-s="open" data-seq="' + r.seq + '"><td><b>#' + esc(r.no) + '</b><div class="mut small">' + esc(r.cost) + '</div></td>' +
+        '<td>' + esc(md(r.rdate)) + ' → <b>' + esc(md(r.edate)) + '</b></td><td class="r">' + r.days + '일</td>' +
+        '<td><div class="small">' + esc(r.dept || "-") + '</div><b>' + esc(r.name || "-") + '</b></td>' +
+        '<td><b>' + esc(r.model || "-") + '</b><div class="mut small">' + esc(String(r.sn || "").split("\n")[0]) + '</div></td><td>' + esc(r.year || "") + '</td>' +
+        '<td>' + esc(r.l2) + '<div class="mut small">' + esc(r.l3) + '</div></td><td class="small">' + esc(r.partsTxt || "").replace(/\n/g, "<br>") + '</td>' +
+        '<td class="r"><b>' + esc(stAmtTxt(r)) + '</b></td><td class="sttags">' + tags.join("") + '</td></tr>';
+    }).join("") + '</tbody><tfoot><tr><td colspan="8">' + L.length + '건' + (L.length !== STC.rows.length ? " (전체 " + STC.rows.length + "건 중)" : "") + '</td><td class="r"><b>' + stWon(L.reduce(function (s, r) { return s + (Number(r.amtV) || 0); }, 0)) + '</b></td><td></td></tr></tfoot></table>';
+}
+
+/* ---------- 편집 ---------- */
+function stOpen(seq) {
+  const t = find(seq);
+  if (!t) { toast("신고 건을 찾을 수 없습니다.", "err"); return; }
+  const c = stCfg(), a = stAuto(t, c), r = stRow(t, c), s = t.정산 || {};
+  const ym = S.stym || stCurYm(c), m = stMonth(ym);
+  STC.ed = {seq: String(seq), parts: r.parts.map(function (p) { return {n: p.n, q: p.q, p: p.p}; }), auto: a};
+  const lab = function (k, label) { return '<span class="fl">' + label + (s[k] != null ? ' <span class="sg o">직접 수정</span>' : "") + '</span>'; };
+  const inp = function (k, label, list) { return '<label class="f">' + lab(k, label) + '<input id="st_' + k + '" value="' + esc(r[k]) + '"' + (list ? ' list="' + list + '"' : "") + '></label>'; };
+  const sel = function (k, label, opts) { const o = opts.indexOf(r[k]) < 0 && r[k] ? [r[k]].concat(opts) : opts; return '<label class="f">' + lab(k, label) + '<select id="st_' + k + '">' + o.map(function (x) { return '<option' + (x === r[k] ? " selected" : "") + '>' + esc(x) + '</option>'; }).join("") + '</select></label>'; };
+  const ta = function (k, label, rows) { return '<div class="f">' + lab(k, label) + '<textarea id="st_' + k + '" rows="' + rows + '">' + esc(r[k]) + '</textarea><button type="button" class="link small" data-act="st" data-s="auto" data-k="' + k + '">자동 문구로 다시 채우기</button></div>'; };
+  const cur = stCurYm(c), autoYm = stYmOf(stEnd(t), c);
+  const months = [shiftYm(ym, -1), ym, shiftYm(ym, 1)].filter(function (x, i, A) { return A.indexOf(x) === i; });
+  let h = '<div class="sthd"><div><h3>#' + esc(t.seq) + ' 정산 내용</h3><p>' + esc(t.장비명 || "") + ' · ' + esc(ST_LABEL[t.상태] || t.상태) + ' · 수리 종료일 ' + esc(t.수리종료일 || "없음") + '</p></div><button class="btn sm" data-act="st" data-s="detail" data-seq="' + t.seq + '">신고 상세 열기</button></div>';
+  if (m.status === "마감") h += '<div class="stban warn">이 달은 마감되었습니다. 여기서 저장해도 마감된 엑셀에는 반영되지 않습니다. [마감 해제] 후 다시 마감해 주세요.</div>';
+  h += '<h4 class="sth">구분</h4><div class="grid g4">' + inp("gb", "구분") + sel("cost", "비용 발생 유/무", ["유상", "무상"]) + inp("no", "토스 접수번호") + inp("l1", "Level 1") + '</div>' +
+    '<div class="grid g4">' + sel("l2", "Level 2", ST_L2) + sel("l3", "Level 3", ST_L3) + '<label class="f">' + lab("rdate", "접수일") + '<input id="st_rdate" type="date" value="' + esc(r.rdate) + '"></label><label class="f">' + lab("edate", "작업 완료일") + '<input id="st_edate" type="date" value="' + esc(r.edate) + '"></label></div>';
+  h += '<h4 class="sth">요청자 · 장비</h4><div class="grid g3">' + inp("dept", "소속") + inp("name", "성명") + inp("tel", "연락처") + '</div>' +
+    '<div class="grid g4">' + inp("mfr", "제조사") + inp("model", "모델명(장비명)") + '<label class="f">' + lab("sn", "S/N(자산번호)") + '<textarea id="st_sn" rows="2">' + esc(r.sn) + '</textarea></label>' + inp("year", "제작년도") + '</div>' +
+    '<label class="chk" style="margin:-6px 0 14px"><input type="checkbox" id="st_rem" checked> 이 장비의 S/N·제작년도와 요청자 소속을 기억합니다 (다음 신고부터 자동 입력)</label>';
+  h += '<h4 class="sth">교체 부품 · 금액</h4><datalist id="stPartList">' + c.parts.map(function (p) { return '<option value="' + esc(p.n) + '">'; }).join("") + '</datalist>' +
+    '<div id="stPartsBox"></div><div class="grid g2" style="margin-top:12px"><label class="f">' + lab("amt", "금액 직접 입력") + '<input id="st_amt" value="' + esc(s.amt != null ? s.amt : "") + '" placeholder="비우면 단가표로 자동 계산 · 예: 57000, 무상"></label>' +
+    '<div class="f"><span class="fl">엑셀에 들어갈 금액</span><div class="stamt" id="stAmtView"></div></div></div>' +
+    '<p class="mut small" style="margin:-6px 0 14px">신고 상세의 [고장부품] 칸 내용(' + esc(t.고장부품 || "비어 있음") + ')을 단가표와 맞춰 자동으로 채웠습니다.</p>';
+  h += '<h4 class="sth">내용</h4>' + ta("req", "요청 사항 (연구원 요청 내용)", 3) + ta("cause", "원인 분석 (수선 업체 분석 내용)", 5) + ta("work", "작업 내용 (상세 작업 내용)", 4);
+  h += '<h4 class="sth">정산 처리</h4><div class="grid g3"><label class="f"><span class="fl">정산 월</span><select id="st_month"><option value="">자동 (' + (autoYm ? ymTxt(autoYm) : "종료일 없음") + ')</option>' +
+    months.map(function (x) { return '<option value="' + x + '"' + (s.month === x ? " selected" : "") + '>' + ymTxt(x) + '로 고정</option>'; }).join("") + '</select></label>' +
+    '<label class="f"><span class="fl">메모 (엑셀에 안 들어감)</span><input id="st_memo" value="' + esc(s.memo || "") + '"></label>' +
+    '<label class="chk" style="align-self:center"><input type="checkbox" id="st_excl"' + (s.excl ? " checked" : "") + '> 이 신고는 정산에서 뺍니다</label></div>';
+  h += '<div class="acts stft"><button class="btn dangerl" data-act="st" data-s="reset">자동값으로 모두 되돌리기</button><span class="sp"></span><button class="btn" data-act="closeModal">취소</button><button class="btn pri" data-act="st" data-s="save">저장</button></div>';
+  openModal(h);
+  $("mdbox").classList.add("stwide");
+  stPartsRender();
+}
+function stPartsRender() {
+  const b = $("stPartsBox");
+  if (!b || !STC.ed) return;
+  const P = STC.ed.parts;
+  b.innerHTML = '<table class="tbl sm stpt"><thead><tr><th>부품명</th><th class="r" style="width:90px">수량(EA)</th><th class="r" style="width:150px">단가</th><th class="r" style="width:130px">금액</th><th style="width:44px"></th></tr></thead><tbody>' +
+    (P.length ? P.map(function (p, i) {
+      return '<tr><td><input data-pk="n" data-pi="' + i + '" value="' + esc(p.n) + '" list="stPartList" placeholder="부품명"></td><td><input data-pk="q" data-pi="' + i + '" value="' + esc(p.q) + '" inputmode="numeric" class="r"></td>' +
+        '<td><input data-pk="p" data-pi="' + i + '" value="' + esc(p.p) + '" inputmode="numeric" class="r"></td><td class="r" id="stPa' + i + '">' + (Number(p.p) ? stWon(p.p * (Number(p.q) || 1)) : "무상/미정") + '</td>' +
+        '<td><button class="btn sm dangerl" data-act="st" data-s="pdel" data-i="' + i + '">삭제</button></td></tr>';
+    }).join("") : '<tr><td colspan="5" class="mut">교체 부품 없음 (점검·조정만 한 건)</td></tr>') +
+    '</tbody></table><button class="btn sm" data-act="st" data-s="padd" style="margin-top:8px">+ 부품 추가</button>';
+  stAmtView();
+}
+function stAmtView() {
+  const el = $("stAmtView");
+  if (!el || !STC.ed) return;
+  const ov = stAmtParse($("st_amt") ? $("st_amt").value : "");
+  const am = ov || stAmtOf(STC.ed.parts.filter(function (p) { return String(p.n).trim(); }).map(function (p) { return {n: p.n, q: Number(p.q) || 1, p: Number(p.p) || 0, known: true}; }));
+  el.textContent = am.s || (am.v != null ? stWon(am.v) + "원" + (am.f ? "  (=" + am.f + ")" : "") : "빈칸");
+}
+document.addEventListener("input", function (e) {
+  const x = e.target;
+  if (x.id === "stQ") { clearTimeout(STC._tq); STC._tq = setTimeout(function () { STC.q = x.value; stRenderTable(); }, 120); return; }
+  if (x.id === "st_amt") { stAmtView(); return; }
+  if (x.dataset && x.dataset.pk && STC.ed) {
+    const i = Number(x.dataset.pi), p = STC.ed.parts[i];
+    if (!p) return;
+    if (x.dataset.pk === "n") {
+      p.n = x.value;
+      const pr = stFindPart(x.value, stCfg());
+      if (pr && stN(pr.n) === stN(x.value)) { p.p = Number(pr.p) || 0; const pe = document.querySelector('[data-pk="p"][data-pi="' + i + '"]'); if (pe) pe.value = p.p; }
+    } else p[x.dataset.pk] = x.value.replace(/[^\d]/g, "");
+    const a = $("stPa" + i); if (a) a.textContent = Number(p.p) ? stWon(Number(p.p) * (Number(p.q) || 1)) : "무상/미정";
+    stAmtView();
+  }
+  if (x.id === "stLabor") { const n = x.value.replace(/[^\d]/g, ""); x.value = n ? stWon(n) : ""; }
+});
+document.addEventListener("change", function (e) {
+  const x = e.target;
+  if (x.id === "stFile") {
+    const f = x.files[0]; if (!f) return;
+    f.arrayBuffer().then(stImport).catch(function (err) { toast("엑셀을 읽지 못했습니다: " + err.message, "err"); });
+    x.value = "";
+  }
+});
+function stVal(k) {
+  const el = $("st_" + k);
+  return el ? String(el.value).replace(/\s+$/, "").replace(/^\s+/, "") : "";
+}
+async function stSaveT(seq, obj, extra) {
+  extra = extra || {};
+  if (FB.on) {
+    if (!isFbAdmin()) throw new Error("관리자 PIN으로 들어온 뒤 저장할 수 있습니다.");
+    const data = Object.assign({정산: obj}, extra);
+    await pRef(seq).set(data, {mergeFields: Object.keys(data).map(function (k) { return new firebase.firestore.FieldPath(k); })});
+    FB.priv[String(seq)] = Object.assign({}, FB.priv[String(seq)] || {}, data);
+    S.tickets = mergeT();
+    return;
+  }
+  const t = clone(find(seq));
+  t.정산 = obj; Object.assign(t, extra);
+  await saveTicket(t);
+}
+async function stSaveMany(list) {
+  /* list: [{seq, obj, extra}] */
+  if (FB.on) {
+    if (!isFbAdmin()) throw new Error("관리자 PIN으로 들어온 뒤 저장할 수 있습니다.");
+    for (let i = 0; i < list.length; i += 400) {
+      const b = FB.db.batch();
+      list.slice(i, i + 400).forEach(function (x) {
+        const data = Object.assign({정산: x.obj}, x.extra || {});
+        b.set(pRef(x.seq), data, {mergeFields: Object.keys(data).map(function (k) { return new firebase.firestore.FieldPath(k); })});
+      });
+      await b.commit();
+    }
+    list.forEach(function (x) { FB.priv[String(x.seq)] = Object.assign({}, FB.priv[String(x.seq)] || {}, {정산: x.obj}, x.extra || {}); });
+    S.tickets = mergeT();
+    return;
+  }
+  if (gasUrl()) { for (const x of list) await stSaveT(x.seq, x.obj, x.extra); return; }
+  list.forEach(function (x) { const t = find(x.seq); if (t) { t.정산 = x.obj; Object.assign(t, x.extra || {}); } });
+  persistLocal();
+}
+async function stEdSave(btn) {
+  const E = STC.ed; if (!E) return;
+  const t = find(E.seq); if (!t) return;
+  const c = stCfg(), a = stAuto(t, c), old = t.정산 || {}, o = {};
+  ST_KEYS.forEach(function (k) { const val = stVal(k); if (val !== String(a[k] == null ? "" : a[k]).trim()) o[k] = val; });
+  const clean = E.parts.filter(function (p) { return String(p.n).trim(); }).map(function (p) { return {n: String(p.n).trim(), q: Number(p.q) || 1, p: Number(p.p) || 0}; });
+  if (JSON.stringify(clean.map(function (p) { return [p.n, p.q, p.p]; })) !== JSON.stringify(a.parts.map(function (p) { return [p.n, p.q, p.p]; }))) o.parts = clean;
+  if (stVal("amt")) o.amt = stVal("amt");
+  if (stVal("month")) o.month = stVal("month");
+  if ($("st_excl").checked) o.excl = true;
+  if (stVal("memo")) o.memo = stVal("memo");
+  setBusy(btn, true);
+  try {
+    await stSaveT(E.seq, o);
+    if ($("st_rem") && $("st_rem").checked) {
+      let ch = false;
+      const mk = stN(stVal("model")), sn = stVal("sn"), yr = stVal("year"), mf = stVal("mfr");
+      if (mk) {
+        const ent = Object.assign({}, c.eq[mk] || {});
+        if (sn && !/확인불가/.test(sn) && sn !== String(t.자산번호 || "") && ent.sn !== sn) { ent.sn = sn; ch = true; }
+        if (/^\d{4}$/.test(yr) && String(ent.yr || "") !== yr) { ent.yr = yr; ch = true; }
+        if (mf && mf !== c.mfr && ent.mfr !== mf) { ent.mfr = mf; ch = true; }
+        if (ch) c.eq[mk] = ent;
+      }
+      const pk = stN(stVal("name")), dp = stVal("dept");
+      if (pk && dp && c.ppl[pk] !== dp && dp !== (t.부서 || "")) { c.ppl[pk] = dp; ch = true; }
+      if (ch) await stSaveCfg(c);
+    }
+    setBusy(btn, false); closeModal(); STC.ed = null; renderSettle();
+    toast("#" + E.seq + " 정산 내용을 저장했습니다." + (o.excl ? " (정산에서 뺐습니다)" : ""), "ok");
+  } catch (err) { setBusy(btn, false); toast("저장 실패: " + err.message, "err"); }
+}
+async function stEdReset(btn) {
+  const E = STC.ed; if (!E) return;
+  if (!confirm("직접 고친 정산 내용을 모두 지우고 신고 내용 기준 자동값으로 되돌릴까요?")) return;
+  setBusy(btn, true);
+  try { await stSaveT(E.seq, {}); setBusy(btn, false); closeModal(); STC.ed = null; renderSettle(); toast("자동값으로 되돌렸습니다.", "ok"); }
+  catch (err) { setBusy(btn, false); toast("저장 실패: " + err.message, "err"); }
+}
+
+/* ---------- 마감 · 인건비 ---------- */
+async function stLaborSave(btn) {
+  const n = Number(String($("stLabor").value || "").replace(/[^\d]/g, "")) || 0;
+  const c = stCfg(), ym = S.stym, m = stMonth(ym);
+  m.labor = n; c.labor = n;
+  setBusy(btn, true);
+  try { await stSaveMonth(ym, m); await stSaveCfg(c); setBusy(btn, false); renderSettle(); toast("인건비 합계를 저장했습니다.", "ok"); }
+  catch (err) { setBusy(btn, false); toast("저장 실패: " + err.message, "err"); }
+}
+async function stCloseMonth(btn) {
+  const c = stCfg(), ym = S.stym, P = stPool(ym, c), m = stMonth(ym);
+  if (!P.live.length) return;
+  const nw = P.live.filter(function (r) { return (r.warn || []).length; }).length;
+  if (!confirm(ymTxt(ym) + " 정산 " + P.live.length + "건을 마감할까요?" + (nw ? "\n확인 필요한 건이 " + nw + "건 있습니다." : "") + "\n\n마감하면 지금 내용으로 고정되고, 각 신고의 정산 상태가 [정산완료]로 바뀝니다.")) return;
+  setBusy(btn, true, "마감 중...");
+  try {
+    const list = P.live.map(function (r) { const t = find(r.seq); return {seq: r.seq, obj: Object.assign({}, (t && t.정산) || {}, {month: ym}), extra: {정산상태: "정산완료"}}; });
+    await stSaveMany(list);
+    m.rows = P.live.map(stSnap); m.status = "마감"; m.closedAt = nowStr(); m.closedBy = (S.cfg && S.cfg.admin) || "PNE";
+    if (m.labor == null) m.labor = c.labor;
+    await stSaveMonth(ym, m);
+    setBusy(btn, false); renderSettle(); toast(ymTxt(ym) + " 정산을 마감했습니다.", "ok");
+  } catch (err) { setBusy(btn, false); toast("마감 실패: " + err.message, "err"); }
+}
+async function stUnclose(btn) {
+  const ym = S.stym, m = stMonth(ym);
+  if (!confirm(ymTxt(ym) + " 정산 마감을 풀까요? 표가 다시 신고 내용과 자동으로 연동됩니다.")) return;
+  m.status = ""; m.rows = null; m.closedAt = ""; m.closedBy = "";
+  setBusy(btn, true);
+  try { await stSaveMonth(ym, m); setBusy(btn, false); renderSettle(); toast("마감을 풀었습니다.", "ok"); }
+  catch (err) { setBusy(btn, false); toast("실패: " + err.message, "err"); }
+}
+async function stPinNext(btn) {
+  const c = stCfg(), ym = S.stym, m = stMonth(ym), P = stPool(ym, c);
+  if (!m.rows) return;
+  const late = P.live.filter(function (r) { return !m.rows.some(function (x) { return String(x.seq) === String(r.seq); }); });
+  const nx = shiftYm(ym, 1);
+  setBusy(btn, true);
+  try {
+    await stSaveMany(late.map(function (r) { const t = find(r.seq); return {seq: r.seq, obj: Object.assign({}, (t && t.정산) || {}, {month: nx})}; }));
+    setBusy(btn, false); renderSettle(); toast(late.length + "건을 " + ymTxt(nx) + " 정산으로 넘겼습니다.", "ok");
+  } catch (err) { setBusy(btn, false); toast("실패: " + err.message, "err"); }
+}
+
+/* ---------- 정산 설정 · 단가표 ---------- */
+function stCfgModal() {
+  const c = stCfg();
+  STC.cfgParts = c.parts.map(function (p) { return Object.assign({}, p); });
+  let h = '<div class="sthd"><div><h3>정산 설정 · 부품 단가표</h3><p>모든 관리자 PC에 같이 적용됩니다.</p></div></div>' +
+    '<h4 class="sth">기본값</h4><div class="grid g4">' +
+    '<label class="f"><span class="fl">정산 마감일 (매월)</span><select id="sc_cut">' + [0, 15, 20, 25].map(function (d) { return '<option value="' + d + '"' + (c.cutoff === d ? " selected" : "") + '>' + (d ? d + "일 (전월 " + (d + 1) + "일 ~ 당월 " + d + "일)" : "말일 (1일 ~ 말일)") + '</option>'; }).join("") + '</select></label>' +
+    '<label class="f"><span class="fl">비용 발생 기본값</span><select id="sc_cost"><option' + (c.cost === "유상" ? " selected" : "") + '>유상</option><option' + (c.cost === "무상" ? " selected" : "") + '>무상</option></select></label>' +
+    '<label class="f"><span class="fl">구분 / Level 1</span><input id="sc_gb" value="' + esc(c.gb) + '"></label><label class="f"><span class="fl">제조사 기본값</span><input id="sc_mfr" value="' + esc(c.mfr) + '"></label></div>' +
+    '<label class="chk" style="margin:-4px 0 16px"><input type="checkbox" id="sc_tel"' + (c.tel ? " checked" : "") + '> 요청자 연락처를 엑셀에 넣습니다 (11월 제출본은 비어 있어서 기본은 넣지 않음)</label>' +
+    '<p class="mut small">기억한 장비 정보 ' + Object.keys(c.eq).length + '대 · 요청자 소속 ' + Object.keys(c.ppl).length + '명</p>' +
+    '<h4 class="sth">부품 단가표</h4><p class="mut small" style="margin:-4px 0 8px">신고의 [고장부품] 칸에 적힌 이름과 맞춰 금액과 Level 2·3을 자동으로 채웁니다. 단가를 0으로 두면 무상으로 처리합니다.</p><div id="scParts"></div>' +
+    '<div class="acts stft"><span class="sp"></span><button class="btn" data-act="closeModal">취소</button><button class="btn pri" data-act="st" data-s="cfgSave">저장</button></div>';
+  openModal(h);
+  $("mdbox").classList.add("stwide");
+  stCfgParts();
+}
+function stCfgParts() {
+  const b = $("scParts"); if (!b) return;
+  const P = STC.cfgParts;
+  const o = function (arr, val) { return arr.map(function (x) { return '<option' + (x === val ? " selected" : "") + '>' + x + '</option>'; }).join(""); };
+  b.innerHTML = '<table class="tbl sm stpt"><thead><tr><th>부품명</th><th class="r" style="width:150px">단가(원)</th><th style="width:120px">Level 2</th><th style="width:110px">Level 3</th><th style="width:44px"></th></tr></thead><tbody>' +
+    P.map(function (p, i) { return '<tr><td><input data-sc="n" data-i="' + i + '" value="' + esc(p.n) + '"></td><td><input data-sc="p" data-i="' + i + '" class="r" inputmode="numeric" value="' + esc(p.p) + '"></td><td><select data-sc="l2" data-i="' + i + '">' + o(ST_L2, p.l2) + '</select></td><td><select data-sc="l3" data-i="' + i + '">' + o(ST_L3, p.l3) + '</select></td><td><button class="btn sm dangerl" data-act="st" data-s="cdel" data-i="' + i + '">삭제</button></td></tr>'; }).join("") +
+    '</tbody></table><button class="btn sm" data-act="st" data-s="cadd" style="margin-top:8px">+ 부품 추가</button>';
+}
+function stCfgRead() {
+  document.querySelectorAll("[data-sc]").forEach(function (el) { const p = STC.cfgParts[Number(el.dataset.i)]; if (!p) return; const k = el.dataset.sc; p[k] = k === "p" ? Number(String(el.value).replace(/[^\d]/g, "")) || 0 : el.value.trim(); });
+}
+async function stCfgSave(btn) {
+  stCfgRead();
+  const c = stCfg();
+  c.cutoff = Number($("sc_cut").value) || 0; c.cost = $("sc_cost").value; c.gb = $("sc_gb").value.trim() || "충방전기"; c.l1 = c.gb; c.mfr = $("sc_mfr").value.trim() || "PNE"; c.tel = $("sc_tel").checked;
+  c.parts = STC.cfgParts.filter(function (p) { return p.n; });
+  setBusy(btn, true);
+  try { await stSaveCfg(c); setBusy(btn, false); closeModal(); S.stym = ""; renderSettle(); toast("정산 설정을 저장했습니다.", "ok"); }
+  catch (err) { setBusy(btn, false); toast("저장 실패: " + err.message, "err"); }
+}
+
+/* ---------- 엑셀 읽기 (이전 정산서에서 장비 S/N · 제작년도 · 소속 · 단가 학습) ---------- */
+function stXd(s) {
+  return String(s).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+    .replace(/&#(\d+);/g, function (m, d) { return String.fromCharCode(Number(d)); }).replace(/&#x([0-9a-f]+);/gi, function (m, d) { return String.fromCharCode(parseInt(d, 16)); }).replace(/&amp;/g, "&");
+}
+function stUnzip(buf) {
+  const u8 = new Uint8Array(buf), dv = new DataView(buf);
+  let e = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 70000); i--) { if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; } }
+  if (e < 0) throw new Error("xlsx 파일이 아닙니다.");
+  const n = dv.getUint16(e + 10, true), files = {}, td = new TextDecoder();
+  let p = dv.getUint32(e + 16, true);
+  for (let k = 0; k < n; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true);
+    files[td.decode(u8.subarray(p + 46, p + 46 + nl))] = {m: dv.getUint16(p + 10, true), cs: dv.getUint32(p + 20, true), off: dv.getUint32(p + 42, true)};
+    p += 46 + nl + xl + cl;
+  }
+  return {u8: u8, dv: dv, files: files};
+}
+async function stZipRead(z, name) {
+  const f = z.files[name];
+  if (!f) return null;
+  const o = f.off, nl = z.dv.getUint16(o + 26, true), xl = z.dv.getUint16(o + 28, true);
+  const data = z.u8.slice(o + 30 + nl + xl, o + 30 + nl + xl + f.cs);
+  let out = data;
+  if (f.m === 8) {
+    if (typeof DecompressionStream === "undefined") throw new Error("이 브라우저는 엑셀 읽기를 지원하지 않습니다. 최신 Chrome이나 Edge에서 열어 주세요.");
+    out = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+  } else if (f.m !== 0) throw new Error("지원하지 않는 압축 형식입니다.");
+  return new TextDecoder().decode(out);
+}
+function stColIdx(L) { let n = 0; for (let i = 0; i < L.length; i++) n = n * 26 + (L.charCodeAt(i) - 64); return n; }
+async function stReadXlsx(buf) {
+  const z = stUnzip(buf);
+  let path = "xl/worksheets/sheet1.xml";
+  const wb = await stZipRead(z, "xl/workbook.xml"), rel = await stZipRead(z, "xl/_rels/workbook.xml.rels");
+  if (wb && rel) {
+    const m = wb.match(/<sheet\b[^>]*?r:id="([^"]+)"/);
+    if (m) { const rm = rel.match(new RegExp('<Relationship\\b[^>]*Id="' + m[1] + '"[^>]*>')); const tg = rm && rm[0].match(/Target="([^"]+)"/); if (tg) path = tg[1].replace(/^\/?(xl\/)?/, "xl/"); }
+  }
+  const ssx = await stZipRead(z, "xl/sharedStrings.xml"), sx = await stZipRead(z, path);
+  if (!sx) throw new Error("시트를 찾지 못했습니다.");
+  const ss = [];
+  if (ssx) (ssx.replace(/<rPh\b[\s\S]*?<\/rPh>/g, "").match(/<si>[\s\S]*?<\/si>/g) || []).forEach(function (si) {
+    let s = ""; (si.match(/<t\b[^>]*>[\s\S]*?<\/t>|<t\b[^>]*\/>/g) || []).forEach(function (t) { const mm = t.match(/<t\b[^>]*>([\s\S]*?)<\/t>/); if (mm) s += stXd(mm[1]); }); ss.push(s);
+  });
+  const grid = {};
+  const re = /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+  let m;
+  while ((m = re.exec(sx))) {
+    const at = m[1], inner = m[2] || "", rr = at.match(/\br="([A-Z]+)(\d+)"/);
+    if (!rr) continue;
+    const ty = (at.match(/\bt="(\w+)"/) || [])[1] || "";
+    let val = null;
+    if (ty === "inlineStr") { const t = inner.match(/<t\b[^>]*>([\s\S]*?)<\/t>/); val = t ? stXd(t[1]) : ""; }
+    else { const vv = inner.match(/<v>([\s\S]*?)<\/v>/); if (vv) { val = ty === "s" ? ss[Number(vv[1])] : ty === "str" || ty === "e" ? stXd(vv[1]) : ty === "b" ? vv[1] === "1" : Number(vv[1]); } }
+    if (val == null || val === "") continue;
+    const r = Number(rr[2]);
+    (grid[r] = grid[r] || {})[stColIdx(rr[1])] = val;
+  }
+  return grid;
+}
+async function stImport(buf) {
+  const g = await stReadXlsx(buf), c = stCfg();
+  const col = {}, find1 = function (re, rows) { for (const r of rows) { const row = g[r] || {}; for (const k in row) if (re.test(String(row[k]).replace(/\s+/g, " "))) return Number(k); } return 0; };
+  const hr = [1, 2, 3, 4, 5, 6];
+  col.model = find1(/모델명/, hr); col.sn = find1(/S\/N|자산번호/, hr); col.yr = find1(/제작년도/, hr); col.mfr = find1(/제조사/, hr);
+  col.name = find1(/^성명$/, hr); col.dept = find1(/^소속$/, hr); col.part = find1(/부품명/, hr); col.amt = find1(/^금액$/, hr);
+  col.l2 = find1(/Level 2/i, hr); col.l3 = find1(/Level 3/i, hr);
+  if (!col.model) throw new Error("모델명 열을 찾지 못했습니다. 작업완료보고서 양식인지 확인해 주세요.");
+  let start = 0;
+  hr.forEach(function (r) { const row = g[r] || {}; if (Object.keys(row).some(function (k) { return /모델명|성명|금액/.test(String(row[k])); })) start = r + 1; });
+  const rows = Object.keys(g).map(Number).filter(function (r) { return r >= start; }).sort(function (a, b) { return a - b; });
+  let ne = 0, ue = 0, np = 0, nr = 0, n = 0;
+  rows.forEach(function (r) {
+    const row = g[r], model = String(row[col.model] || "").trim();
+    if (!model) return;
+    n++;
+    const k = stN(model), ent = Object.assign({}, c.eq[k] || {}), had = !!c.eq[k];
+    let ch = false;
+    const sn = String(row[col.sn] == null ? "" : row[col.sn]).trim();
+    if (sn && !/확인불가/.test(sn) && ent.sn !== sn) { ent.sn = sn; ch = true; }
+    const yr = String(row[col.yr] == null ? "" : row[col.yr]).trim();
+    if (/^\d{4}$/.test(yr) && String(ent.yr || "") !== yr) { ent.yr = yr; ch = true; }
+    const mf = String(row[col.mfr] || "").trim();
+    if (mf && mf !== c.mfr && ent.mfr !== mf) { ent.mfr = mf; ch = true; }
+    if (ch) { c.eq[k] = ent; if (had) ue++; else ne++; }
+    const nm = stN(row[col.name]), dp = String(row[col.dept] || "").trim();
+    if (nm && dp && c.ppl[nm] !== dp) { if (!c.ppl[nm]) np++; c.ppl[nm] = dp; }
+    if (col.part && col.amt) {
+      const toks = String(row[col.part] || "").split(/[\n,，;+]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+      const amt = row[col.amt];
+      if (toks.length === 1 && typeof amt === "number" && amt > 0) {
+        const pp = stParseParts(toks[0], c)[0];
+        if (pp && !pp.known) { c.parts.push({n: pp.n, p: Math.round(amt / (pp.q || 1)), l2: String(row[col.l2] || "제어부"), l3: String(row[col.l3] || "BLOCK")}); nr++; }
+      }
+    }
+  });
+  await stSaveCfg(c);
+  renderSettle();
+  openModal('<h3>이전 정산서를 불러왔습니다</h3><p>' + n + '행을 읽었습니다.</p><ul class="stul"><li>새로 기억한 장비 <b>' + ne + '대</b>, 정보를 고친 장비 <b>' + ue + '대</b> (S/N·제작년도)</li><li>새로 기억한 요청자 소속 <b>' + np + '명</b></li><li>단가표에 새로 넣은 부품 <b>' + nr + '종</b></li></ul><p class="mut small">이제 같은 장비·같은 사람으로 들어오는 신고는 정산표에 S/N, 제작년도, 소속이 자동으로 채워집니다. 정산 행 자체는 불러오지 않습니다.</p><div class="acts"><button class="btn pri" data-act="closeModal">확인</button></div>', true);
+}
+
+/* ---------- 엑셀 쓰기 (LGES 작업완료보고서 양식) ---------- */
+const ST_CRC = (function () { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function stCrc(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = ST_CRC[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function stZip(files) {
+  const te = new TextEncoder(), parts = [], cd = [];
+  let off = 0;
+  const d = new Date(), dt = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xFFFF, dd = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
+  files.forEach(function (f) {
+    const nm = te.encode(f.name), data = typeof f.data === "string" ? te.encode(f.data) : f.data, crc = stCrc(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true); lh.setUint16(10, dt, true); lh.setUint16(12, dd, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, nm.length, true); lh.setUint16(28, 0, true);
+    parts.push(new Uint8Array(lh.buffer), nm, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, dt, true); ch.setUint16(14, dd, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, nm.length, true); ch.setUint32(42, off, true);
+    cd.push(new Uint8Array(ch.buffer), nm);
+    off += 30 + nm.length + data.length;
+  });
+  const cdLen = cd.reduce(function (s, a) { return s + a.length; }, 0), end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, cdLen, true); end.setUint32(16, off, true);
+  const all = parts.concat(cd, [new Uint8Array(end.buffer)]), out = new Uint8Array(all.reduce(function (s, a) { return s + a.length; }, 0));
+  let p = 0; all.forEach(function (a) { out.set(a, p); p += a.length; });
+  return out;
+}
+function stX(s) { return String(s == null ? "" : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function stCol(i) { let s = ""; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
+const ST_W = [4.375, 9, 11, 10, 11, 11, 13, 12, 13, 10, 33.125, 10, 14, 10, 26, 22.625, 10, 35.375, 17.5, 44, 72, 64, 11, 10, 13, 13, 13, 16, 16];
+const ST_H1 = {2: "구분", 3: "비용 발생\n유/무", 4: "토스접수번호", 5: "Level 1", 6: "Level 2", 7: "Level 3", 8: "접수일", 9: "작업 완료일", 10: "작업 소요일", 11: "요청자", 14: "장비 정보", 18: "수리 비용", 20: "요청 사항", 21: "원인 분석", 22: "작업 내용", 23: "작업 전 Comp. 압력\n[정치 운전 기준]", 26: "작업 후 Comp. 압력\n[25℃ 정치 운전 기준]", 28: "사진"};
+const ST_H2 = {3: "[유상/무상]", 4: "NO.", 5: "[챔버/지그]", 6: "[전장/냉동/지그/기타]", 7: "[세부 파트]", 8: "`00-00-00", 9: "`00-00-00", 10: "x일", 11: "소속", 12: "성명", 13: "연락처", 14: "제조사", 15: "모델명(장비명)", 16: "S/N(자산번호)", 17: "제작년도", 18: "부품명", 19: "금액", 20: "연구원 요청 내용 기입", 21: "수선 업체 분석 내용 기입", 22: "상세 작업 내용 기입", 23: "온도\n[℃]", 24: "고압단\n[psi]", 25: "저압단\n[psi]", 26: "고압단\n[psi]", 27: "저압단\n[psi]", 28: "작업 전", 29: "작업 후"};
+function stRowH(cells) {
+  let lines = 1;
+  cells.forEach(function (c) {
+    if (c.v == null || typeof c.v === "number") return;
+    const w = Math.max(4, (ST_W[c.i - 1] || 10) - 1.5);
+    let n = 0;
+    String(c.v).split("\n").forEach(function (seg) { let u = 0; for (const ch of seg) u += /[\u1100-\u11FF\u3000-\u9FFF\uAC00-\uD7AF\uFF00-\uFFEF]/.test(ch) ? 1.75 : 1; n += Math.max(1, Math.ceil(u / w)); });
+    lines = Math.max(lines, n);
+  });
+  return Math.min(409, Math.max(24, Math.round((lines * 13.2 + 8) * 100) / 100));
+}
+function stXlsx(rows, ym, labor) {
+  const SN = "챔버&지그";
+  const xml = function (body) { return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + body; };
+  const cell = function (r, i, v, s, f) {
+    const ref = stCol(i) + r;
+    if (f) return '<c r="' + ref + '" s="' + s + '"><f>' + stX(f) + '</f>' + (v != null ? '<v>' + v + '</v>' : "") + '</c>';
+    if (v == null || v === "") return '<c r="' + ref + '" s="' + s + '"/>';
+    if (typeof v === "number" && isFinite(v)) return '<c r="' + ref + '" s="' + s + '"><v>' + v + '</v></c>';
+    return '<c r="' + ref + '" s="' + s + '" t="inlineStr"><is><t xml:space="preserve">' + stX(v) + '</t></is></c>';
+  };
+  const out = [];
+  let r1 = '<row r="1" spans="2:29" ht="28.5" customHeight="1">', r2 = '<row r="2" spans="2:29" ht="20.25" customHeight="1">';
+  for (let i = 2; i <= 29; i++) { r1 += cell(1, i, ST_H1[i] || null, 1); r2 += cell(2, i, ST_H2[i] || null, 2); }
+  out.push(r1 + '</row>', r2 + '</row>');
+  const STY = {11: 4, 16: 4, 20: 5, 21: 5, 22: 5};
+  let r = 3;
+  rows.forEach(function (x) {
+    const yr = /^\d{4}$/.test(String(x.year || "").trim()) ? Number(x.year) : (x.year || null);
+    const sn = /^\d+$/.test(String(x.sn || "").trim()) && String(x.sn).trim().length < 16 ? Number(String(x.sn).trim()) : (x.sn || null);
+    const vals = [null, x.gb, x.cost, String(x.no || ""), x.l1, x.l2, x.l3, x.rdate, x.edate, Number(x.days) || 0, x.dept, x.name, x.tel, x.mfr, x.model, sn, yr, x.partsTxt, null, x.req, x.cause, x.work, null, null, null, null, null, null, null];
+    const cs = [];
+    let s = '';
+    for (let i = 2; i <= 29; i++) {
+      const v = vals[i - 1];
+      if (i === 19) {
+        if (x.amtS) s += cell(r, i, x.amtS, 6);
+        else if (x.amtF) s += cell(r, i, x.amtV, 6, x.amtF);
+        else s += cell(r, i, x.amtV != null ? Number(x.amtV) : null, 6);
+        continue;
+      }
+      if (i === 10) { s += cell(r, i, v, 7); continue; }
+      cs.push({i: i, v: v});
+      s += cell(r, i, v, STY[i] || 3);
+    }
+    out.push('<row r="' + r + '" spans="2:29" ht="' + stRowH(cs) + '" customHeight="1">' + s + '</row>');
+    r++;
+  });
+  const last = r - 1, t1 = r, mat = rows.reduce(function (a, x) { return a + (Number(x.amtV) || 0); }, 0);
+  out.push('<row r="' + t1 + '" spans="2:29" ht="24" customHeight="1">' + cell(t1, 18, "자재합계", 8) + (last >= 3 ? cell(t1, 19, mat, 9, "SUM(S3:S" + last + ")") : cell(t1, 19, 0, 9)) + '</row>');
+  out.push('<row r="' + (t1 + 1) + '" spans="2:29" ht="24" customHeight="1">' + cell(t1 + 1, 18, "인건비 합계", 8) + cell(t1 + 1, 19, Number(labor) || 0, 9) + '</row>');
+  out.push('<row r="' + (t1 + 2) + '" spans="2:29" ht="24" customHeight="1">' + cell(t1 + 2, 18, "총계", 8) + cell(t1 + 2, 19, mat + (Number(labor) || 0), 9, "SUM(S" + t1 + ":S" + (t1 + 1) + ")") + '</row>');
+  const fl = "B2:AC" + Math.max(3, last);
+  const sheet = xml('<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    '<dimension ref="B1:AC' + (t1 + 2) + '"/><sheetViews><sheetView tabSelected="1" zoomScale="85" zoomScaleNormal="85" workbookViewId="0"><pane xSplit="10" ySplit="2" topLeftCell="K3" activePane="bottomRight" state="frozen"/><selection pane="topRight"/><selection pane="bottomLeft"/><selection pane="bottomRight" activeCell="K3" sqref="K3"/></sheetView></sheetViews>' +
+    '<sheetFormatPr defaultRowHeight="16.5"/><cols>' + ST_W.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join("") + '</cols>' +
+    '<sheetData>' + out.join("") + '</sheetData><autoFilter ref="' + fl + '"/>' +
+    '<mergeCells count="6"><mergeCell ref="K1:M1"/><mergeCell ref="N1:Q1"/><mergeCell ref="R1:S1"/><mergeCell ref="W1:Y1"/><mergeCell ref="Z1:AA1"/><mergeCell ref="AB1:AC1"/></mergeCells>' +
+    '<pageMargins left="0.25" right="0.25" top="0.75" bottom="0.75" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToHeight="0"/></worksheet>');
+  const FN = "LG Smart UI Regular";
+  const font = function (sz, b) { return '<font>' + (b ? "<b/>" : "") + '<sz val="' + sz + '"/><name val="' + FN + '"/><family val="3"/><charset val="129"/></font>'; };
+  const bd = '<border><left style="thin"><color auto="1"/></left><right style="thin"><color auto="1"/></right><top style="thin"><color auto="1"/></top><bottom style="thin"><color auto="1"/></bottom><diagonal/></border>';
+  const xf = function (fmt, fo, fi, h, wrap) { return '<xf numFmtId="' + fmt + '" fontId="' + fo + '" fillId="' + fi + '" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="' + h + '" vertical="center"' + (wrap ? ' wrapText="1"' : "") + '/></xf>'; };
+  const styles = xml('<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="0&quot;일&quot;"/><numFmt numFmtId="165" formatCode="yyyy\\-mm\\-dd"/></numFmts>' +
+    '<fonts count="7">' + font(11) + font(12, 1) + font(9, 1) + font(10) + font(9) + font(10, 1) + font(11, 1) + '</fonts>' +
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFD9D9D9"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>' + bd + '</borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="10"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    xf(0, 1, 2, "center", 1) + xf(0, 2, 2, "center", 1) + xf(0, 3, 0, "center", 1) + xf(0, 4, 0, "center", 1) + xf(0, 3, 0, "left", 1) + xf(3, 5, 0, "center", 1) + xf(164, 3, 0, "center", 1) + xf(0, 6, 0, "center", 0) + xf(3, 0, 0, "center", 0) +
+    '</cellXfs><cellStyles count="1"><cellStyle name="표준" xfId="0" builtinId="0"/></cellStyles></styleSheet>');
+  const files = [
+    {name: "[Content_Types].xml", data: xml('<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>')},
+    {name: "_rels/.rels", data: xml('<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>')},
+    {name: "docProps/core.xml", data: xml('<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>작업완료보고서 ' + stX(ymTxt(ym)) + '</dc:title><dc:creator>PNE</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">' + new Date().toISOString().replace(/\.\d+Z$/, "Z") + '</dcterms:created></cp:coreProperties>')},
+    {name: "docProps/app.xml", data: xml('<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Microsoft Excel</Application></Properties>')},
+    {name: "xl/workbook.xml", data: xml('<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets><sheet name="' + stX(SN) + '" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">\'' + stX(SN) + '\'!$B$2:$AC$' + Math.max(3, last) + '</definedName></definedNames></workbook>')},
+    {name: "xl/_rels/workbook.xml.rels", data: xml('<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>')},
+    {name: "xl/styles.xml", data: styles},
+    {name: "xl/worksheets/sheet1.xml", data: sheet}
+  ];
+  return stZip(files);
+}
+function stExport() {
+  const c = stCfg(), ym = S.stym, m = stMonth(ym);
+  const rows = m.status === "마감" && Array.isArray(m.rows) ? m.rows : stPool(ym, c).live;
+  if (!rows.length) { toast("내보낼 정산 건이 없습니다.", "err"); return; }
+  const labor = m.labor != null ? m.labor : c.labor;
+  const data = stXlsx(rows, ym, labor);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([data], {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+  a.download = "작업완료보고서_대전" + Number(ym.slice(5, 7)) + "월.xlsx";
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  const nw = rows.filter(function (r) { return (r.warn || []).length; }).length;
+  toast(ymTxt(ym) + " 작업완료보고서 " + rows.length + "건을 만들었습니다." + (nw ? " 확인 필요 " + nw + "건이 있습니다." : ""), nw ? "" : "ok");
+}
+
+async function stAct(s, el) {
+  switch (s) {
+    case "move": { const c = stCfg(); S.stym = el.dataset.m === "0" ? stCurYm(c) : shiftYm(S.stym || stCurYm(c), Number(el.dataset.m)); renderSettle(); break; }
+    case "f": STC.f = el.dataset.f; document.querySelectorAll("#stSeg button").forEach(function (b) { b.classList.toggle("on", b === el); }); stRenderTable(); break;
+    case "open": stOpen(el.dataset.seq); break;
+    case "detail": closeModal(); STC.ed = null; openDetail(el.dataset.seq); break;
+    case "auto": { const E = STC.ed, k = el.dataset.k; if (E && $("st_" + k)) $("st_" + k).value = E.auto[k] || ""; break; }
+    case "padd": STC.ed.parts.push({n: "", q: 1, p: 0}); stPartsRender(); break;
+    case "pdel": STC.ed.parts.splice(Number(el.dataset.i), 1); stPartsRender(); break;
+    case "save": await stEdSave(el); break;
+    case "reset": await stEdReset(el); break;
+    case "xlsx": stExport(); break;
+    case "import": $("stFile").click(); break;
+    case "close": await stCloseMonth(el); break;
+    case "unclose": await stUnclose(el); break;
+    case "pinNext": await stPinNext(el); break;
+    case "labor": await stLaborSave(el); break;
+    case "cfg": stCfgModal(); break;
+    case "cfgSave": await stCfgSave(el); break;
+    case "cadd": stCfgRead(); STC.cfgParts.push({n: "", p: 0, l2: "제어부", l3: "PCB"}); stCfgParts(); break;
+    case "cdel": stCfgRead(); STC.cfgParts.splice(Number(el.dataset.i), 1); stCfgParts(); break;
+  }
+}
+
 async function act(a, el) {
   switch (a) {
     case "closeDw": closeDw(); break;
@@ -2976,6 +3795,7 @@ async function act(a, el) {
     case "mMove": S.mym = el.dataset.m === "0" ? today().slice(0, 7) : shiftYm(S.mym || today().slice(0, 7), Number(el.dataset.m)); renderMonth(); break;
     case "mPrint": printMonth(); break;
     case "mCsv": exportMonthCsv(); break;
+    case "st": await stAct(el.dataset.s, el); break;
     case "saveAdm": await saveAdmin("", el); break;
     case "reply": await sendReply(el); break;
     case "okc": await custConfirm(true, el); break;
