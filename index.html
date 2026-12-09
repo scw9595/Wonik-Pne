@@ -795,6 +795,75 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
   .rtbl td.c-st{margin-bottom:4px}
   .rtbl .lc,.rtbl .dt,.rtbl .ag{display:inline-block;margin-right:10px;font-size:13px}
 }
+
+/* ===== v6.9: 예정일 · 월간 리포트 ===== */
+.plbox{margin:14px 0 6px;padding:14px 16px 4px;border-radius:14px;background:var(--pril,#eef4ff)}
+.plh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:8px}
+.plh b{font-size:14px;color:var(--tx)}
+.plh span{font-size:12px;color:var(--mut)}
+.planbox .ch h3{display:flex;align-items:center;gap:6px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pi{border-radius:14px;background:var(--line2,#f2f4f6);padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.pi span{font-size:12px;color:var(--mut);font-weight:600}
+.pi b{font-size:20px;font-weight:700;letter-spacing:-.4px;color:var(--mut2)}
+.pi.on{background:var(--pril,#eef4ff)}
+.pi.on b{color:var(--tx)}
+.pi em{font-style:normal;font-size:13px;font-weight:700;color:var(--pri)}
+.pi em.late{color:var(--red)}
+.pi em.today{color:#c2410c}
+.pi em.ok{color:var(--grn)}
+.pi em.mut{color:var(--mut2);font-weight:500}
+.pi.done{background:#ecfdf3}
+.stp small em.plan{font-style:normal;color:var(--pri);font-weight:700}
+.pchip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--pri);background:var(--pril,#eef4ff);border-radius:6px;padding:2px 8px;margin:0 0 4px;white-space:nowrap}
+.pchip svg{width:12px;height:12px}
+.pchip.late{color:var(--red);background:var(--redl,#fff1f1)}
+.pchip.today{color:#c2410c;background:#fff1e8}
+.pline{margin-top:10px}
+.admtab{margin:0 0 16px}
+.mhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.mnav{display:flex;align-items:center;gap:10px}
+.mnav b{font-size:20px;font-weight:700;letter-spacing:-.4px;min-width:120px;text-align:center}
+.mtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.mt{background:var(--card);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line2,#eef0f5)}
+.mt span{font-size:13px;color:var(--mut);font-weight:600}
+.mt b{font-size:26px;font-weight:700;letter-spacing:-.6px;color:var(--tx)}
+.mt b small{font-size:14px;color:var(--mut);margin-left:2px;font-weight:600}
+.mt small{font-size:12px;color:var(--mut2)}
+.mt.up>small{color:var(--red)}
+.mt.down>small{color:var(--grn)}
+.mt.warn b{color:#c2410c}
+.mgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:14px}
+.mgrid>.card{margin:0}
+.mgrid.g3m{grid-template-columns:repeat(3,1fr)}
+#admMonth>.card{margin-bottom:14px}
+.vb{display:flex;align-items:flex-end;gap:3px;height:170px;padding-top:18px}
+.vbc{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;min-width:0}
+.vbc i{display:block;width:100%;max-width:22px;background:var(--pri);border-radius:4px 4px 0 0}
+.vbc .vbn{font-size:10px;color:var(--mut);line-height:14px}
+.vbc em{font-style:normal;font-size:10px;color:var(--mut2);height:14px;line-height:14px}
+.vb.tr{gap:10px}
+.vbg{flex:1;height:100%;display:flex;flex-direction:column;align-items:center}
+.vbg .pair{flex:1;width:100%;display:flex;gap:4px;align-items:flex-end;justify-content:center}
+.vbg .vbc b,.vbc.b i{background:#9bbcf9}
+.vbg em{font-style:normal;font-size:12px;color:var(--mut);margin-top:4px}
+.vbg.cur em{color:var(--tx);font-weight:700}
+.lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 8px;vertical-align:-1px}
+.lg.a{background:var(--pri)}
+.lg.b{background:#9bbcf9}
+.hb{display:flex;flex-direction:column;gap:8px}
+.hbr{display:grid;grid-template-columns:minmax(70px,38%) 1fr 34px;gap:8px;align-items:center;font-size:13px}
+.hbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx2)}
+.hbt{height:10px;background:var(--line2,#eef0f5);border-radius:5px;overflow:hidden}
+.hbt i{display:block;height:100%;background:var(--pri);border-radius:5px}
+.hbr b{text-align:right;font-weight:700}
+.mtbl tbody tr[data-open]{cursor:pointer}
+@media (max-width:900px){
+ .mtiles{grid-template-columns:repeat(2,1fr)}
+ .mgrid,.mgrid.g3m{grid-template-columns:1fr}
+ .pgrid{grid-template-columns:1fr}
+ .vb{height:140px}
+}
 </style>
 </head>
 <body>
@@ -864,7 +933,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
       <div id="manualBox" class="manual" hidden>
         <div class="mh"><b>목록에 없는 장비 직접 입력</b><button type="button" class="link" data-act="manualOff">목록에서 다시 고르기</button></div>
         <div class="grid g3">
-          <label class="f" id="w_mname"><span>장비명 <i>*</i></span><input id="m_name" placeholder="예: PNE-200-650"></label>
+          <label class="f" id="w_mname"><span>장비명</span><input id="m_name" placeholder="예: PNE-200-650"></label>
           <label class="f"><span>모델명</span><input id="m_model"></label>
           <label class="f"><span>장비 구분</span><select id="m_cls"><option>충방전기</option><option>챔버</option><option>기타</option></select></label>
           <label class="f"><span>자산번호</span><input id="m_asset"></label>
@@ -895,13 +964,13 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
     <div class="card">
       <div class="ch"><h3>장비가 어디에 있나요?</h3><p>장비 목록에 등록된 위치가 자동으로 채워집니다. 실제 위치와 다르면 고쳐 주세요. 담당자가 바로 찾아갈 수 있도록 상세 위치를 꼭 적어 주세요.</p></div>
       <div class="grid g3">
-        <label class="f" id="w_bld"><span>동 <i>*</i></span><input id="r_bld" list="bldList" placeholder="예: 충방전동"></label>
+        <label class="f" id="w_bld"><span>동</span><input id="r_bld" list="bldList" placeholder="예: 충방전동"></label>
         <label class="f"><span>호실</span><input id="r_room" placeholder="예: 201호"></label>
         <label class="f"><span>라인 / 열</span><input id="r_line" placeholder="예: 3라인 B열"></label>
       </div>
       <datalist id="bldList"></datalist>
-      <div class="f" id="w_floor"><span>층 <i>*</i></span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="chips" id="floorChips"></div><input id="r_floor" placeholder="직접 입력" style="width:130px"></div></div>
-      <label class="f" id="w_loc"><span>상세 위치 <i>*</i></span><textarea id="r_loc" rows="2" placeholder="예: 출입문 기준 좌측 2번째 줄, 3번째 랙 / 기둥 C-4 옆"></textarea></label>
+      <div class="f" id="w_floor"><span>층</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="chips" id="floorChips"></div><input id="r_floor" placeholder="직접 입력" style="width:130px"></div></div>
+      <label class="f" id="w_loc"><span>상세 위치</span><textarea id="r_loc" rows="2" placeholder="예: 출입문 기준 좌측 2번째 줄, 3번째 랙 / 기둥 C-4 옆"></textarea></label>
       <div id="locDiff" class="note info" hidden></div>
     </div>
   </div>
@@ -909,9 +978,9 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
   <div class="wstep" data-ws="3" hidden>
     <div class="card">
       <div class="ch"><h3>어떤 문제가 있나요?</h3><p>가장 가까운 현상을 고르고, 상황을 자세히 적어 주세요. 알람 문구나 화면 메시지가 있으면 그대로 적어 주시면 점검이 빨라집니다.</p></div>
-      <div class="f" id="w_sym"><span>현상 <i>*</i></span><div class="symgrid" id="symGrid"></div></div>
+      <div class="f" id="w_sym"><span>현상</span><div class="symgrid" id="symGrid"></div></div>
       <div class="grid g4">
-        <label class="f" id="w_date"><span>발생일 <i>*</i></span><input type="date" id="r_date"></label>
+        <label class="f" id="w_date"><span>발생일</span><input type="date" id="r_date"></label>
         <label class="f"><span>발생 시각</span><input type="time" id="r_time"></label>
         <div class="f" style="grid-column:span 2"><span>긴급도</span><div class="urgseg" id="urgSeg"><button type="button" data-urg="일반">일반</button><button type="button" data-urg="긴급">긴급 · 생산/시험 중단</button></div></div>
       </div>
@@ -919,7 +988,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
         <label class="f"><span>채널</span><div class="inwrap"><input id="r_ch" placeholder="예: CH1, CH5-8"><em id="chCnt" hidden></em></div><small>여러 채널은 쉼표로, 연속 채널은 - 로 적어 주세요.</small></label>
         <label class="f"><span>알람 / 에러 메시지</span><input id="r_alarm" placeholder="예: [PCU]단자 전압이상"></label>
       </div>
-      <label class="f" id="w_desc"><span>상세 내용 <i>*</i></span><textarea id="r_desc" rows="5" placeholder="언제, 어떤 작업 중에, 어떤 증상이 있었는지 적어 주세요.&#10;예: 셀 재체결 후 재개해도 바로 작업이 멈춥니다."></textarea></label>
+      <label class="f" id="w_desc"><span>상세 내용</span><textarea id="r_desc" rows="5" placeholder="언제, 어떤 작업 중에, 어떤 증상이 있었는지 적어 주세요.&#10;예: 셀 재체결 후 재개해도 바로 작업이 멈춥니다."></textarea></label>
     </div>
   </div>
 
@@ -928,8 +997,8 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
       <div class="card">
         <div class="ch"><h3>신고자 정보</h3><p>처리 결과를 확인하실 분의 정보입니다. 한 번 입력하면 다음에는 자동으로 채워집니다.</p></div>
         <div class="grid g2">
-          <label class="f" id="w_name"><span>이름 <i>*</i></span><input id="r_name"></label>
-          <label class="f" id="w_uid"><span>메일 아이디 <i>*</i></span><input id="r_uid" placeholder="예: hong.gildong"></label>
+          <label class="f" id="w_name"><span>이름</span><input id="r_name"></label>
+          <label class="f" id="w_uid"><span>메일 아이디</span><input id="r_uid" placeholder="예: hong.gildong"></label>
           <label class="f"><span>연락처</span><input id="r_tel" placeholder="내선 또는 휴대폰"></label>
           <label class="f"><span>부서</span><input id="r_dept"></label>
         </div>
@@ -949,6 +1018,8 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 <section id="v-admin" class="view" hidden>
   <div class="ph"><div><h2>접수 관리</h2><p id="admSub"></p></div>
     <div class="acts"><button class="btn" data-act="refresh">새로고침</button><button class="btn" data-act="csv">엑셀(CSV) 내보내기</button><button class="btn" data-act="logout">관리자 로그아웃</button></div></div>
+  <div class="seg admtab" id="admTab"><button data-act="admTab" data-t="list" class="on">접수 목록</button><button data-act="admTab" data-t="month">월간 요약 리포트</button></div>
+  <div id="admList">
   <div class="akpis" id="admKpi"></div>
   <div class="card">
     <div class="filters">
@@ -959,6 +1030,8 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
     <div class="bulk" id="admBulk" hidden><span><b id="bulkN">0</b>건 선택됨</span><span class="sp"></span><button class="btn sm" data-act="ckClear">선택 해제</button><button class="btn sm danger" data-act="delSel">선택한 신고 삭제</button></div>
     <div class="tblw"><table class="tbl" id="admTbl"></table></div>
   </div>
+  </div>
+  <div id="admMonth" hidden></div>
 </section>
 
 <!-- SETTINGS -->
@@ -1050,7 +1123,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 <script>
 
-/* ===== 대전 LGES 고장접수 시스템 v6.8 (전체 접수내역 행 보기 · UI 리뉴얼 · 고객: 메일 아이디 입력 로그인 · 관리자: PIN 인증(Firestore 규칙에서 확인) · 장비 찾기 개선 · 관리자 신고 삭제 · UI 개선 · 충방전기 장비 기본 내장 · Firebase 저장소 · 비밀번호·Google 로그인 없는 접속(기기 등록 방식) · GitHub Pages 단일 파일 배포) ===== */
+/* ===== 대전 LGES 고장접수 시스템 v6.9 (선택 입력 접수 · 점검/수리 예정일 · 월간 요약 리포트 · 전체 접수내역 행 보기 · UI 리뉴얼 · 고객: 메일 아이디 입력 로그인 · 관리자: PIN 인증(Firestore 규칙에서 확인) · 장비 찾기 개선 · 관리자 신고 삭제 · UI 개선 · 충방전기 장비 기본 내장 · Firebase 저장소 · 비밀번호·Google 로그인 없는 접속(기기 등록 방식) · GitHub Pages 단일 파일 배포) ===== */
 const DEFAULT_GAS = "";   // 공유 저장소 URL을 넣어 두면 이 파일을 여는 모든 PC가 자동으로 공유 모드로 연결됩니다.
 /* v6.4: 충방전기 시트 장비 840대 기본 내장 (장비ID·장비명·모델명·위치만. 자산번호·장비관리자 이름은 공개 저장소에 넣지 않음)
    Firestore(equipMaster)에 장비 마스터가 있으면 같은 장비ID는 그 값으로 덮어쓰고, 없는 장비는 추가됩니다. */
@@ -1699,6 +1772,7 @@ function cardHtml(t) {
     '<div class="meta"><span>' + IC.pin + esc(locStr(t) || "위치 미입력") + '</span><span>' + IC.bolt + esc(t.현상 || "-") + (t.채널목록 ? " · " + esc(t.채널목록) : "") + '</span>' + (S.home.scope === "all" ? '<span>' + IC.user + esc(t.신고자 || "") + '</span>' : "") + '</div>' +
     '<div class="prog">' + segs + '</div><div class="progl"><b>' + esc(t.상태 === "회수" ? "신고 회수 (" + STEPS[stage] : t.상태 === "회수요청" ? "회수 요청 중 (" + STEPS[stage] : stage === 3 && t.상태 === "수리불가" ? "수리 불가" : STEPS[stage]) + (t.상태 === "회수" || t.상태 === "회수요청" ? " 단계)" : " 단계") + '</b><span>' + (stage + 1) + ' / 5</span></div>' +
     '<div class="last"><div class="lh"><span>PNE 안내</span><span>' + esc(lp ? String(lp.ts || "").slice(5, 16).replace("-", ".") : "") + '</span></div><p>' + esc(msg) + '</p></div>' +
+    (planChip(t) ? '<div class="pline">' + planChip(t) + '</div>' : "") +
     (WAIT_CONFIRM.indexOf(t.상태) >= 0 ? '<div class="cta">' + IC.check + '수리 결과 확인하기</div>' : "") +
     (t.상태 === "고장접수" && canWd(t) && !S.admin ? '<div class="cta" style="background:#f6f3ff;color:#6d28d9">잘못 신고했다면 담당자 접수 전까지 바로 회수할 수 있습니다</div>' : "") +
     '</article>';
@@ -1733,15 +1807,56 @@ function stepDates(t) {
   const f = function (arr) { const x = h.find(function (e) { return arr.indexOf(e.st) >= 0 && !isCustEntry(t, e); }); return x ? x.ts : ""; };
   return [t.등록일시 || t.발생일, t.접수일 || f(["접수완료"]), f(["점검중", "부품대기"]), t.수리종료일 || f(["수리완료", "수리불가"]), (t.고객확인 && t.고객확인.ts) || ""];
 }
+
+/* ---------- v6.9: 점검·수리 예정일 ---------- */
+const WK = "일월화수목금토";
+function ymdObj(d) { const x = new Date(String(d || "").slice(0, 10) + "T00:00:00"); return isNaN(x) ? null : x; }
+function fmtD(d) { const x = ymdObj(d); return x ? (x.getMonth() + 1) + "월 " + x.getDate() + "일(" + WK[x.getDay()] + ")" : (d || ""); }
+function dLeft(d) { const x = ymdObj(d), n = ymdObj(today()); return x && n ? Math.round((x - n) / 86400000) : null; }
+function dTxt(d) { const n = dLeft(d); return n == null ? "" : n === 0 ? "오늘" : n > 0 ? "D-" + n : (-n) + "일 지남"; }
+function planMsg(op, t) {
+  const a = [];
+  if ((t.점검예정일 || "") !== op[0]) a.push(t.점검예정일 ? (op[0] ? "점검 예정일이 " + fmtD(t.점검예정일) + "로 변경되었습니다." : "점검 예정일: " + fmtD(t.점검예정일)) : "점검 예정일 안내를 취소했습니다.");
+  if ((t.수리예정일 || "") !== op[1]) a.push(t.수리예정일 ? (op[1] ? "수리 예정일이 " + fmtD(t.수리예정일) + "로 변경되었습니다." : "수리 예정일: " + fmtD(t.수리예정일)) : "수리 예정일 안내를 취소했습니다.");
+  return a.join("\n");
+}
+function planNext(t) {
+  if (isClosed(t) || t.상태 === "회수요청") return null;
+  const st = stOf(t).stage;
+  if (t.점검예정일 && st < 2) return {k: "점검", d: t.점검예정일};
+  if (t.수리예정일) return {k: "수리", d: t.수리예정일};
+  if (t.점검예정일 && st >= 2) return null;
+  return null;
+}
+function planChip(t) {
+  const p = planNext(t);
+  if (!p) return "";
+  const n = dLeft(p.d);
+  return '<span class="pchip' + (n != null && n < 0 ? " late" : n === 0 ? " today" : "") + '">' + IC.cal + p.k + ' 예정 ' + esc(md(p.d)) + ' · ' + esc(dTxt(p.d)) + '</span>';
+}
+function planBox(t) {
+  if (t.상태 === "회수" || t.상태 === "확인완료") return "";
+  const st = stOf(t).stage, closed = isClosed(t);
+  if (closed && !t.점검예정일 && !t.수리예정일) return "";
+  const item = function (label, d, done, doneTxt) {
+    let tail;
+    if (!d) tail = '<em class="mut">' + (closed ? "-" : "담당자가 일정을 정하면 표시됩니다") + '</em>';
+    else if (done) tail = '<em class="ok">' + doneTxt + '</em>';
+    else { const n = dLeft(d); tail = '<em class="' + (n != null && n < 0 ? "late" : n === 0 ? "today" : "") + '">' + esc(dTxt(d)) + '</em>'; }
+    return '<div class="pi' + (d ? " on" : "") + (done ? " done" : "") + '"><span>' + label + '</span><b>' + (d ? esc(fmtD(d)) : "미정") + '</b>' + tail + '</div>';
+  };
+  return '<div class="card planbox"><div class="ch"><h3>' + IC.cal + 'PNE 처리 일정</h3><p>담당자가 정한 예정일입니다. 현장 사정으로 바뀔 수 있으며, 바뀌면 이곳과 처리 이력에 바로 반영됩니다.</p></div>' +
+    '<div class="pgrid">' + item("점검 예정일", t.점검예정일, st >= 2, "점검 진행됨") + item("수리 예정일", t.수리예정일, st >= 3, "수리 완료") + '</div></div>';
+}
 function custDetail(t, preview) {
   const m = stOf(t), stage = m.stage, d = stepDates(t), el = elapsed(t);
   let h = '<div class="card stbox c-' + m.k + '"><div class="sth"><div>' + badge(t.상태, false, true) + '<h4>' + esc(ST_DESC[t.상태] || "") + '</h4></div>' +
     '<div class="el">' + (isClosed(t) ? "처리 기간" : "경과") + '<b>' + (isClosed(t) ? (t.수리기간 || el) : el) + '일</b></div></div><div class="stepper">';
   STEPS.forEach(function (s, i) {
     const cls = (i < stage || stage === 4) ? "done" : (i === stage ? "cur" : "");
-    h += '<div class="stp ' + cls + '"><span class="dot">' + (cls === "done" ? IC.check : (i + 1)) + '</span><b>' + esc(i === 3 && t.상태 === "수리불가" ? "수리 불가" : s) + '</b><small>' + (md(d[i]) || "&nbsp;") + '</small></div>';
+    h += '<div class="stp ' + cls + '"><span class="dot">' + (cls === "done" ? IC.check : (i + 1)) + '</span><b>' + esc(i === 3 && t.상태 === "수리불가" ? "수리 불가" : s) + '</b><small>' + (md(d[i]) || (!isClosed(t) && i === 2 && t.점검예정일 ? '<em class="plan">' + md(t.점검예정일) + ' 예정</em>' : !isClosed(t) && i === 3 && t.수리예정일 ? '<em class="plan">' + md(t.수리예정일) + ' 예정</em>' : "&nbsp;")) + '</small></div>';
   });
-  h += '</div></div>';
+  h += '</div></div>' + planBox(t);
   h += wdStatusCard(t, preview);
   if (WAIT_CONFIRM.indexOf(t.상태) >= 0) {
     h += '<div class="card confirm"><h3>수리 결과를 확인해 주세요</h3><p>장비가 정상 동작하면 [확인 완료]를, 문제가 남아 있으면 이유를 적고 [재점검 요청]을 눌러 주세요.' + (preview ? " (미리보기에서는 누를 수 없습니다)" : "") + '</p>' +
@@ -1905,6 +2020,7 @@ function histLabel(t, h) {
   }
   if (h.kind === "reply") return "PNE 안내";
   if (h.kind === "edit") return "처리 내용 업데이트";
+  if (h.kind === "plan") return "일정 안내";
   if (h.kind === "wdrej") return "회수 요청 반려";
   if (h.re) return "다시 접수";
   if (h.st === "회수") return "회수 처리";
@@ -2076,6 +2192,10 @@ const AK = [
 ];
 function renderAdmin() {
   const T = S.tickets;
+  const mon = S.amode === "month";
+  document.querySelectorAll("#admTab button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === (mon ? "month" : "list")); });
+  $("admList").hidden = mon; $("admMonth").hidden = !mon;
+  if (mon) renderMonth();
   const open = T.filter(function (t) { return !isClosed(t); }).length, wdn = T.filter(function (t) { return t.상태 === "회수"; }).length;
   const done = T.filter(function (t) { return isClosed(t) && t.상태 !== "회수" && t.수리기간; });
   const avg = done.length ? (done.reduce(function (s, t) { return s + Number(t.수리기간 || 0); }, 0) / done.length).toFixed(1) : "-";
@@ -2121,7 +2241,7 @@ function renderAdmin() {
         '<td>' + esc([t.동, t.층].filter(Boolean).join(" ")) + '<div class="sub">' + esc([t.호, t.라인, t.상세위치].filter(Boolean).join(" · ")).slice(0, 40) + '</div></td>' +
         '<td>' + esc(t.현상 || "") + '<div class="sub">' + esc(t.채널목록 || "") + '</div></td><td>' + esc(t.신고자 || "") + '<div class="sub">' + esc(t.부서 || t.신고자ID || "") + '</div></td>' +
         '<td>' + esc(t.발생일 || "") + '</td><td class="r"><b style="color:' + (!isClosed(t) && el >= 3 ? "var(--red)" : "inherit") + '">' + el + '일</b></td>' +
-        '<td><div class="clip">' + esc(lp ? lp.memo || "" : "") + '</div><div class="sub">' + esc(lp ? lp.ts : "") + '</div></td></tr>';
+        '<td>' + planChip(t) + '<div class="clip">' + esc(lp ? lp.memo || "" : "") + '</div><div class="sub">' + esc(lp ? lp.ts : "") + '</div></td></tr>';
     }).join("") + '</tbody>';
 }
 const QK = [
@@ -2167,6 +2287,8 @@ function adminEdit(t) {
       .filter(function (r) { return r[1]; }).map(function (r) { return '<div class="pr"><b>' + r[0] + '</b><div>' + esc(r[1]) + '</div></div>'; }).join("") + '</div></div>';
   h += '<div class="card"><div class="ch"><h3>처리 내용</h3><p>이 칸의 내용은 고객 화면에 그대로 표시됩니다.</p></div>' +
     '<div class="grid g3">' + sel("a_st", "상태", t.상태, ST_ALL) + inp("a_rdate", "접수일", t.접수일, "date") + inp("a_end", "수리 종료일", t.수리종료일, "date") + '</div>' +
+    '<div class="plbox"><div class="plh"><b>고객 안내 일정</b><span>입력하면 고객 화면의 진행 단계와 신고 목록에 바로 표시됩니다. 날짜를 바꾸면 고객에게 변경 안내가 남습니다.</span></div><div class="grid g2">' +
+    inp("a_pchk", "점검 예정일", t.점검예정일, "date") + inp("a_pfix", "수리 예정일", t.수리예정일, "date") + '</div></div>' +
     ta("a_recv", "접수 내용", t.접수내용, 2) + ta("a_chk", "점검 내용", t.점검내용, 3, "chk") + ta("a_cause", "고장 원인", t.고장원인, 2) + ta("a_fix", "수리 내용", t.수리내용, 3, "fix") +
     '<div class="grid g3">' + sel("a_type", "수리 유형", t.수리유형, REPAIR_TYPES) + inp("a_part", "교체 부품", t.고장부품) + inp("a_vendor", "업체명", t.업체명) + inp("a_vdate", "업체 점검일", t.업체점검일, "date") + '</div></div>';
   h += '<div class="card"><div class="ch"><h3>고객에게 안내 메시지 보내기</h3><p>상태를 바꾸지 않고 고객에게 진행 상황을 알립니다. 예: 부품 입고 예정일 안내</p></div><textarea id="a_reply" rows="2"></textarea><div class="right"><button class="btn" data-act="reply">메시지 보내기</button></div></div>';
@@ -2180,7 +2302,7 @@ function readForm() {
   const g = function (id) { return $(id) ? $(id).value.trim() : ""; };
   return {상태: g("a_st"), 접수일: g("a_rdate"), 수리종료일: g("a_end"), 접수내용: g("a_recv"), 점검내용: g("a_chk"), 고장원인: g("a_cause"), 수리내용: g("a_fix"),
     수리유형: g("a_type"), 고장부품: g("a_part"), 업체명: g("a_vendor"), 업체점검일: g("a_vdate"), 견적금액: Number(g("a_est")) || 0, 총금액: Number(g("a_tot")) || 0,
-    점검비용: g("a_cost"), 정산상태: g("a_settle"), 내부메모: g("a_memo")};
+    점검비용: g("a_cost"), 정산상태: g("a_settle"), 내부메모: g("a_memo"), 점검예정일: g("a_pchk"), 수리예정일: g("a_pfix")};
 }
 function statusMemo(t) {
   return {"접수완료": t.접수내용, "점검중": t.점검내용 || "점검을 시작했습니다.", "부품대기": "교체 부품 수급을 기다리고 있습니다.", "수리완료": t.수리내용, "수리불가": t.고장원인, "확인완료": "처리를 완료했습니다.", "회수": "신고를 회수 처리했습니다.", "회수요청": "회수 요청 상태로 변경했습니다."}[t.상태] || ("상태를 " + t.상태 + "(으)로 변경했습니다.");
@@ -2193,8 +2315,9 @@ async function saveAdmin(q, btn) {
   try {
     let changed = true;
     await mutate(S.cur, function (t) {
-      const before = JSON.stringify(t), prev = t.상태;
+      const before = JSON.stringify(t), prev = t.상태, op = [t.점검예정일 || "", t.수리예정일 || ""];
       Object.assign(t, f);
+      const pm = planMsg(op, t);
       if (qa) { t.상태 = qa.to; qa.apply(t); }
       if (t.상태 === "접수완료" && !t.접수일) t.접수일 = today();
       if (WAIT_CONFIRM.indexOf(t.상태) >= 0 && !t.수리종료일) t.수리종료일 = today();
@@ -2203,8 +2326,8 @@ async function saveAdmin(q, btn) {
       t.수리기간 = t.수리종료일 && t.상태 !== "회수" ? dayDiff(startOf(t), t.수리종료일) : (t.수리기간 || 0);
       const wasMsg = t.고객문의;
       t.고객문의 = false;
-      if (t.상태 !== prev) t.history.push({ts: nowStr(), st: t.상태, by: by, memo: qa ? qa.memo(t) : statusMemo(t)});
-      else if (JSON.stringify(Object.assign({}, t, {고객문의: wasMsg})) !== before) t.history.push({ts: nowStr(), st: t.상태, by: by, memo: "처리 내용이 업데이트되었습니다.", kind: "edit"});
+      if (t.상태 !== prev) t.history.push({ts: nowStr(), st: t.상태, by: by, memo: (qa ? qa.memo(t) : statusMemo(t)) + (pm ? "\n" + pm : "")});
+      else if (JSON.stringify(Object.assign({}, t, {고객문의: wasMsg})) !== before) t.history.push({ts: nowStr(), st: t.상태, by: by, memo: pm || "처리 내용이 업데이트되었습니다.", kind: pm ? "plan" : "edit"});
       else if (!wasMsg) { changed = false; return false; }
     });
     if (!changed) { toast("바뀐 내용이 없습니다."); setBusy(btn, false); return; }
@@ -2223,17 +2346,135 @@ async function sendReply(btn) {
   } catch (err) { toast("실패: " + err.message, "err"); setBusy(btn, false); }
 }
 
+
+/* ---------- v6.9: 월간 요약 리포트 ---------- */
+function shiftYm(ym, n) { const y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7)) - 1 + n; const d = new Date(y, m, 1); return d.getFullYear() + "-" + pad(d.getMonth() + 1); }
+function ymTxt(ym) { return ym.slice(0, 4) + "년 " + Number(ym.slice(5, 7)) + "월"; }
+function inYm(d, ym) { return String(d || "").slice(0, 7) === ym; }
+function cntBy(L, f) {
+  const o = {};
+  L.forEach(function (t) { const k = f(t) || "(미입력)"; o[k] = (o[k] || 0) + 1; });
+  return Object.keys(o).map(function (k) { return [k, o[k]]; }).sort(function (a, b) { return b[1] - a[1] || String(a[0]).localeCompare(String(b[0]), "ko"); });
+}
+function monthData(ym) {
+  const T = S.tickets;
+  const M = T.filter(function (t) { return inYm(startOf(t), ym); });
+  const valid = M.filter(function (t) { return t.상태 !== "회수"; });
+  const P = T.filter(function (t) { return inYm(startOf(t), shiftYm(ym, -1)) && t.상태 !== "회수"; });
+  const fixed = T.filter(function (t) { return t.상태 !== "회수" && inYm(t.수리종료일, ym) && WAIT_CONFIRM.concat(["확인완료"]).indexOf(t.상태) >= 0; });
+  const days = fixed.map(function (t) { return Number(t.수리기간) || dayDiff(startOf(t), t.수리종료일); });
+  const open = valid.filter(function (t) { return !isClosed(t); });
+  const redo = T.filter(function (t) { return (t.history || []).some(function (h) { return h.st === "재점검요청" && inYm(h.ts, ym); }); });
+  const eq = {};
+  valid.forEach(function (t) {
+    const k = t.장비ID || t.장비명 || "?";
+    eq[k] = eq[k] || {name: t.장비명, id: t.장비ID, loc: [t.동, t.층].filter(Boolean).join(" "), n: 0, sym: {}, all: 0};
+    eq[k].n++; eq[k].sym[t.현상 || "미분류"] = 1;
+  });
+  const from3 = shiftYm(ym, -2);
+  T.forEach(function (t) {
+    const k = t.장비ID || t.장비명 || "?", ym2 = String(startOf(t)).slice(0, 7);
+    if (eq[k] && t.상태 !== "회수" && ym2 >= from3 && ym2 <= ym) eq[k].all++;
+  });
+  const eqTop = Object.keys(eq).map(function (k) { return eq[k]; }).sort(function (a, b) { return b.n - a.n || b.all - a.all; });
+  const daysIn = new Date(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)), 0).getDate();
+  const daily = [];
+  for (let d = 1; d <= daysIn; d++) { const key = ym + "-" + pad(d); daily.push([d, valid.filter(function (t) { return String(startOf(t)).slice(0, 10) === key; }).length]); }
+  const trend = [];
+  for (let i = 5; i >= 0; i--) {
+    const y = shiftYm(ym, -i);
+    trend.push([y, T.filter(function (t) { return t.상태 !== "회수" && inYm(startOf(t), y); }).length,
+      T.filter(function (t) { return t.상태 !== "회수" && inYm(t.수리종료일, y) && WAIT_CONFIRM.concat(["확인완료"]).indexOf(t.상태) >= 0; }).length]);
+  }
+  return {M: M, valid: valid, P: P, fixed: fixed, open: open, redo: redo, wd: M.length - valid.length,
+    urg: valid.filter(function (t) { return t.긴급도 === "긴급"; }).length,
+    conf: valid.filter(function (t) { return t.상태 === "확인완료"; }).length,
+    closedN: valid.filter(isClosed).length,
+    avg: days.length ? (days.reduce(function (a, b) { return a + b; }, 0) / days.length) : null,
+    maxD: days.length ? Math.max.apply(null, days) : null,
+    sym: cntBy(valid, function (t) { return t.현상; }), bld: cntBy(valid, function (t) { return t.동; }),
+    rtype: cntBy(fixed.filter(function (t) { return t.수리유형; }), function (t) { return t.수리유형; }),
+    part: cntBy(fixed.filter(function (t) { return t.고장부품; }), function (t) { return t.고장부품; }),
+    eqTop: eqTop, daily: daily, trend: trend};
+}
+function hbars(L, max, lim) {
+  if (!L.length) return '<div class="mut small" style="padding:8px 0">데이터가 없습니다.</div>';
+  const top = L.slice(0, lim || 8), mx = max || top[0][1] || 1;
+  return '<div class="hb">' + top.map(function (r) {
+    return '<div class="hbr"><span class="hbl" title="' + esc(r[0]) + '">' + esc(r[0]) + '</span><span class="hbt"><i style="width:' + Math.max(3, Math.round(r[1] / mx * 100)) + '%"></i></span><b>' + r[1] + '</b></div>';
+  }).join("") + (L.length > top.length ? '<div class="mut small">외 ' + (L.length - top.length) + '개 항목</div>' : "") + '</div>';
+}
+function renderMonth() {
+  const ym = S.mym || (S.mym = today().slice(0, 7));
+  const D = monthData(ym), n = D.valid.length, pn = D.P.length, diff = n - pn;
+  const rate = n ? Math.round(D.closedN / n * 100) : 0;
+  const tile = function (label, val, sub, cls) { return '<div class="mt' + (cls ? " " + cls : "") + '"><span>' + label + '</span><b>' + val + '</b><small>' + (sub || "&nbsp;") + '</small></div>'; };
+  let h = '<div class="mhead"><div class="mnav"><button class="btn sm" data-act="mMove" data-m="-1">이전 달</button><b>' + ymTxt(ym) + '</b><button class="btn sm" data-act="mMove" data-m="1"' + (ym >= today().slice(0, 7) ? " disabled" : "") + '>다음 달</button>' +
+    (ym !== today().slice(0, 7) ? '<button class="link" data-act="mMove" data-m="0">이번 달로</button>' : "") + '</div>' +
+    '<div class="acts"><button class="btn sm" data-act="mCsv">이 달 CSV</button><button class="btn sm pri" data-act="mPrint">인쇄 · PDF 저장</button></div></div>' +
+    '<p class="mut small" style="margin:0 0 12px">발생일 기준 집계입니다. 수리 완료와 평균 처리 기간은 수리 종료일이 이 달인 신고 기준입니다. 회수한 신고는 접수 건수에서 뺍니다.</p>';
+  h += '<div class="mtiles">' +
+    tile("신규 접수", n + '<small>건</small>', "전월 " + pn + "건 · " + (diff === 0 ? "변동 없음" : (diff > 0 ? "▲ " : "▼ ") + Math.abs(diff) + "건"), diff > 0 ? "up" : diff < 0 ? "down" : "") +
+    tile("수리 완료", D.fixed.length + '<small>건</small>', "수리 종료일 기준") +
+    tile("미처리", D.open.length + '<small>건</small>', "이 달 접수 중 진행 중", D.open.length ? "warn" : "") +
+    tile("처리율", rate + '<small>%</small>', D.closedN + " / " + n + "건 종료") +
+    tile("평균 처리 기간", (D.avg == null ? "-" : D.avg.toFixed(1)) + '<small>일</small>', D.maxD == null ? "" : "최장 " + D.maxD + "일") +
+    tile("긴급", D.urg + '<small>건</small>', "") +
+    tile("고객 확인 완료", D.conf + '<small>건</small>', "재점검 요청 " + D.redo.length + "건") +
+    tile("회수", D.wd + '<small>건</small>', "") + '</div>';
+  const dmx = Math.max.apply(null, D.daily.map(function (r) { return r[1]; }).concat([1]));
+  h += '<div class="mgrid"><div class="card"><div class="ch"><h3>일별 접수</h3><p>' + ymTxt(ym) + ' · 최대 ' + dmx + '건/일</p></div><div class="vb">' +
+    D.daily.map(function (r) { return '<div class="vbc" title="' + r[0] + '일 ' + r[1] + '건"><span class="vbn">' + (r[1] || "") + '</span><i style="height:' + (r[1] ? Math.max(4, Math.round(r[1] / dmx * 100)) : 0) + '%"></i><em>' + (r[0] === 1 || r[0] % 5 === 0 ? r[0] : "") + '</em></div>'; }).join("") + '</div></div>';
+  const tmx = Math.max.apply(null, D.trend.map(function (r) { return Math.max(r[1], r[2]); }).concat([1]));
+  h += '<div class="card"><div class="ch"><h3>최근 6개월 추이</h3><p><span class="lg a"></span>접수 <span class="lg b"></span>수리 완료</p></div><div class="vb tr">' +
+    D.trend.map(function (r) { return '<div class="vbg' + (r[0] === ym ? " cur" : "") + '"><div class="pair"><div class="vbc"><span class="vbn">' + r[1] + '</span><i style="height:' + Math.round(r[1] / tmx * 100) + '%"></i></div><div class="vbc b"><span class="vbn">' + r[2] + '</span><i style="height:' + Math.round(r[2] / tmx * 100) + '%"></i></div></div><em>' + Number(r[0].slice(5)) + '월</em></div>'; }).join("") + '</div></div></div>';
+  h += '<div class="mgrid g3m"><div class="card"><div class="ch"><h3>현상별</h3></div>' + hbars(D.sym) + '</div>' +
+    '<div class="card"><div class="ch"><h3>동별</h3></div>' + hbars(D.bld) + '</div>' +
+    '<div class="card"><div class="ch"><h3>수리 유형 · 교체 부품</h3></div>' + hbars(D.rtype, 0, 4) + '<div style="height:10px"></div>' + hbars(D.part, 0, 4) + '</div></div>';
+  const rep = D.eqTop.slice(0, 10);
+  h += '<div class="card"><div class="ch"><h3>장비별 접수 상위 10</h3><p>최근 3개월 건수가 3건 이상이면 반복 고장으로 표시합니다.</p></div>' +
+    (rep.length ? '<div class="tblw"><table class="tbl mtbl"><thead><tr><th>순위</th><th>장비</th><th>위치</th><th>현상</th><th class="r">이 달</th><th class="r">최근 3개월</th></tr></thead><tbody>' +
+    rep.map(function (e, i) { return '<tr><td>' + (i + 1) + '</td><td><div class="nm">' + esc(e.name || "-") + (e.all >= 3 ? ' <span class="tag pink">반복 고장</span>' : "") + '</div><div class="sub">' + esc(e.id || "") + '</div></td><td>' + esc(e.loc || "-") + '</td><td>' + esc(Object.keys(e.sym).join(", ")) + '</td><td class="r"><b>' + e.n + '</b></td><td class="r">' + e.all + '</td></tr>'; }).join("") +
+    '</tbody></table></div>' : '<div class="empty" style="padding:24px">이 달 접수된 신고가 없습니다.</div>') + '</div>';
+  const op = D.open.slice().sort(function (a, b) { return elapsed(b) - elapsed(a); });
+  h += '<div class="card"><div class="ch"><h3>미처리 신고 ' + op.length + '건</h3><p>이 달 접수 중 아직 끝나지 않은 신고입니다. 행을 누르면 처리 화면이 열립니다.</p></div>' +
+    (op.length ? '<div class="tblw"><table class="tbl mtbl"><thead><tr><th>번호</th><th>상태</th><th>장비</th><th>현상</th><th>예정일</th><th class="r">경과</th></tr></thead><tbody>' +
+    op.map(function (t) { const el = elapsed(t); return '<tr data-open="' + t.seq + '"><td><b>#' + t.seq + '</b></td><td>' + badge(t.상태, true) + '</td><td><div class="nm">' + esc(t.장비명) + '</div><div class="sub">' + esc(locStr(t) || "") + '</div></td><td>' + esc(t.현상 || "") + '</td><td>' + (planChip(t) || '<span class="mut small">미정</span>') + '</td><td class="r"><b style="color:' + (el >= 3 ? "var(--red)" : "inherit") + '">' + el + '일</b></td></tr>'; }).join("") +
+    '</tbody></table></div>' : '<div class="empty" style="padding:24px">미처리 신고가 없습니다.</div>') + '</div>';
+  $("admMonth").innerHTML = h;
+}
+function printMonth() {
+  const ym = S.mym || today().slice(0, 7), D = monthData(ym), n = D.valid.length;
+  const tb = function (head, rows) { return '<table><tr>' + head.map(function (x) { return '<th style="text-align:center">' + x + '</th>'; }).join("") + '</tr>' + (rows.length ? rows.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + esc(x) + '</td>'; }).join("") + '</tr>'; }).join("") : '<tr><td colspan="' + head.length + '">없음</td></tr>') + '</table>'; };
+  $("printArea").innerHTML = '<div class="pr"><div class="prh"><div><b>고장 처리 월간 리포트</b>대전 LGES · PNE · ' + ymTxt(ym) + '</div><div style="text-align:right">출력일 ' + today() + '</div></div>' +
+    '<h4>1. 요약</h4>' + tb(["신규 접수", "전월", "수리 완료", "미처리", "처리율", "평균 처리 기간", "긴급", "고객 확인 완료", "재점검 요청", "회수"],
+      [[n + "건", D.P.length + "건", D.fixed.length + "건", D.open.length + "건", (n ? Math.round(D.closedN / n * 100) : 0) + "%", D.avg == null ? "-" : D.avg.toFixed(1) + "일", D.urg + "건", D.conf + "건", D.redo.length + "건", D.wd + "건"]]) +
+    '<h4>2. 최근 6개월 추이</h4>' + tb(["월"].concat(D.trend.map(function (r) { return Number(r[0].slice(5)) + "월"; })), [["접수"].concat(D.trend.map(function (r) { return r[1]; })), ["수리 완료"].concat(D.trend.map(function (r) { return r[2]; }))]) +
+    '<h4>3. 현상별</h4>' + tb(["현상", "건수"], D.sym.slice(0, 12)) +
+    '<h4>4. 동별</h4>' + tb(["동", "건수"], D.bld.slice(0, 12)) +
+    '<h4>5. 장비별 접수 상위 10</h4>' + tb(["장비", "장비ID", "위치", "이 달", "최근 3개월"], D.eqTop.slice(0, 10).map(function (e) { return [e.name + (e.all >= 3 ? " (반복)" : ""), e.id || "", e.loc || "", e.n, e.all]; })) +
+    '<h4>6. 미처리 신고</h4>' + tb(["번호", "상태", "장비", "현상", "점검 예정", "수리 예정", "경과"], D.open.map(function (t) { return ["#" + t.seq, ST_LABEL[t.상태] || t.상태, t.장비명, t.현상 || "", t.점검예정일 || "", t.수리예정일 || "", elapsed(t) + "일"]; })) +
+    '</div>';
+  setTimeout(function () { window.print(); }, 60);
+}
+function exportMonthCsv() {
+  const ym = S.mym || today().slice(0, 7), D = monthData(ym);
+  const q = function (x) { return '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"'; };
+  const L = [COLS.map(q).join(",")].concat(D.M.slice().sort(function (a, b) { return a.seq - b.seq; }).map(function (t) { return rowOf(t).map(q).join(","); }));
+  download("고장신고_월간_" + ym.replace("-", "") + ".csv", "\uFEFF" + L.join("\r\n"), "text/csv;charset=utf-8");
+  toast(ymTxt(ym) + " 신고 " + D.M.length + "건을 내보냈습니다.", "ok");
+}
 /* ---------- export / print ---------- */
 const COLS = ["고장발생일", "접수일", "수리종료일", "고장상태", "장비명", "장비위치", "신고자", "신고자ID", "고장내용", "채널목록", "채널수",
   "현재위치(동)", "현재위치(층)", "현재위치(호)", "장비관리자", "접수내용", "점검내용", "고장원인", "업체명", "정산상태", "점검비용발생여부",
   "업체점검일", "수리종료일", "고장부품", "TroubleSEQ", "견적금액", "수리기간(일)", "총금액", "수리내용", "수리유형", "현상",
-  "장비ID", "자산번호", "라인/열", "상세위치", "연락처", "부서", "긴급도", "직접등록장비", "고객확인일시", "고객확인자", "고객의견", "회수일", "회수사유"];
+  "장비ID", "자산번호", "라인/열", "상세위치", "연락처", "부서", "긴급도", "직접등록장비", "고객확인일시", "고객확인자", "고객의견", "회수일", "회수사유", "점검예정일", "수리예정일"];
 function rowOf(t) {
   const c = t.고객확인 || {};
   return [t.발생일, t.접수일, t.수리종료일, t.상태, t.장비명, ["대전", t.동, t.층, t.호].join(" / "), t.신고자, t.신고자ID, t.고장내용, t.채널목록, t.채널수,
     t.동, t.층, t.호, t.장비관리자, t.접수내용, t.점검내용, t.고장원인, t.업체명, t.정산상태, t.점검비용, t.업체점검일, t.수리종료일, t.고장부품, t.seq,
     t.견적금액, t.수리기간, t.총금액, t.수리내용, t.수리유형, t.현상, t.장비ID, t.자산번호, t.라인, t.상세위치, t.연락처, t.부서, t.긴급도,
-    t.신규장비 ? "Y" : "N", c.ts || "", c.by || "", c.comment || "", t.회수일 || "", t.회수 ? [t.회수.reason, t.회수.comment].filter(Boolean).join(" - ") : ""];
+    t.신규장비 ? "Y" : "N", c.ts || "", c.by || "", c.comment || "", t.회수일 || "", t.회수 ? [t.회수.reason, t.회수.comment].filter(Boolean).join(" - ") : "", t.점검예정일 || "", t.수리예정일 || ""];
 }
 function download(name, text, type) {
   const a = document.createElement("a");
@@ -2254,7 +2495,7 @@ function printTicket() {
   $("printArea").innerHTML = '<div class="pr"><div class="prh"><div><b>설비 고장 처리 결과서</b>대전 LGES · PNE</div><div style="text-align:right">No. ' + t.seq + '<br>출력일 ' + today() + '</div></div>' +
     '<h4>1. 장비 정보</h4><table>' + r("장비명", t.장비명) + r("모델 / 장비ID", [t.모델명, t.장비ID].filter(Boolean).join(" / ")) + r("자산번호", t.자산번호) + r("위치", ["대전", t.동, t.층, t.호, t.라인].filter(Boolean).join(" / ")) + r("상세 위치", t.상세위치) + '</table>' +
     '<h4>2. 신고 내용</h4><table>' + r("신고자", [t.신고자, t.신고자ID, t.부서, t.연락처].filter(Boolean).join(" / ")) + r("발생 일시", [t.발생일, t.발생시각].filter(Boolean).join(" ")) + r("현상 / 긴급도", t.현상 + " / " + t.긴급도) + r("채널", t.채널목록) + r("고장 내용", t.고장내용) + '</table>' +
-    '<h4>3. 처리 내용</h4><table>' + r("접수일", t.접수일) + r("접수 내용", t.접수내용) + r("점검 내용", t.점검내용) + r("고장 원인", t.고장원인) + r("수리 내용", t.수리내용) + r("수리 유형 / 교체 부품", [t.수리유형, t.고장부품].filter(Boolean).join(" / ")) + r("수리 종료일 / 기간", (t.수리종료일 || "") + (t.수리기간 ? " (" + t.수리기간 + "일)" : "")) + r("처리 상태", t.상태) + '</table>' +
+    '<h4>3. 처리 내용</h4><table>' + r("접수일", t.접수일) + r("점검 / 수리 예정일", [t.점검예정일 ? "점검 " + t.점검예정일 : "", t.수리예정일 ? "수리 " + t.수리예정일 : ""].filter(Boolean).join(" / ")) + r("접수 내용", t.접수내용) + r("점검 내용", t.점검내용) + r("고장 원인", t.고장원인) + r("수리 내용", t.수리내용) + r("수리 유형 / 교체 부품", [t.수리유형, t.고장부품].filter(Boolean).join(" / ")) + r("수리 종료일 / 기간", (t.수리종료일 || "") + (t.수리기간 ? " (" + t.수리기간 + "일)" : "")) + r("처리 상태", t.상태) + '</table>' +
     '<h4>4. 고객 확인</h4><table>' + r("결과", c.result) + r("확인 일시", c.ts) + r("확인자", c.by) + r("의견", c.comment) + '</table>' +
     '<div class="sign"><div>처리 담당 (PNE)</div><div>확인자 (LGES)</div></div></div>';
   setTimeout(function () { window.print(); }, 60);
@@ -2315,31 +2556,28 @@ function goStep(n, force) {
   if (!force) window.scrollTo({top: 0, behavior: "smooth"});
 }
 function validateStep(i) {
-  if (i === 1) {
-    if (!S.sel && !S.manual && v("eqQ")) {
-      const q = v("eqQ").toLowerCase();
-      const ex = eqList().filter(function (e) { return e.name.toLowerCase() === q || String(e.id).toLowerCase() === q || String(e.asset) === q; });
-      if (ex.length === 1) pickEq(ex[0]);
-      else if (ex.length > 1) { ddOpen(); toast("같은 이름의 장비가 " + ex.length + "대 있습니다. 목록에서 정확한 장비를 골라 주세요.", "err"); return false; }
-      else { setManual(true, v("eqQ")); toast("목록에 없는 장비입니다. 장비 정보를 입력해 주세요.", "err"); return false; }
-    }
-    if (S.manual) { if (mark("w_mname", !v("m_name"))) { toast("장비명을 입력해 주세요.", "err"); $("m_name").focus(); return false; } return true; }
-    if (!S.sel) { toast("고장 난 장비를 선택해 주세요.", "err"); $("eqQ").focus(); return false; }
-    return true;
+  /* v6.9: 모든 칸은 선택 입력입니다. 비어 있어도 다음 단계로 넘어가고 접수됩니다. */
+  if (i === 1 && !S.sel && !S.manual && v("eqQ")) {
+    const q = v("eqQ").toLowerCase();
+    const ex = eqList().filter(function (e) { return e.name.toLowerCase() === q || String(e.id).toLowerCase() === q || String(e.asset) === q; });
+    if (ex.length === 1) pickEq(ex[0]);
+    else if (ex.length > 1) { ddOpen(); toast("같은 이름의 장비가 " + ex.length + "대 있습니다. 목록에서 정확한 장비를 골라 주세요.", "err"); return false; }
+    else { setManual(true, v("eqQ")); }
   }
-  if (i === 2) {
-    const bad = [mark("w_bld", !v("r_bld")), mark("w_floor", !v("r_floor")), mark("w_loc", !v("r_loc"))];
-    if (bad.some(Boolean)) { toast("동, 층, 상세 위치를 입력해 주세요.", "err"); return false; }
-    return true;
-  }
-  if (i === 3) {
-    const bad = [mark("w_sym", !S.sym), mark("w_date", !v("r_date")), mark("w_desc", !v("r_desc"))];
-    if (bad.some(Boolean)) { toast("현상, 발생일, 상세 내용을 입력해 주세요.", "err"); return false; }
-    return true;
-  }
-  const bad = [mark("w_name", !v("r_name")), mark("w_uid", !v("r_uid"))];
-  if (bad.some(Boolean)) { toast("이름과 사내 ID를 입력해 주세요.", "err"); return false; }
   return true;
+}
+function emptyFields() {
+  const e = curEq() || {};
+  const L = [];
+  if (!e.name && !v("eqQ")) L.push("장비");
+  if (!v("r_bld") && !v("r_floor")) L.push("동 · 층");
+  if (!v("r_loc")) L.push("상세 위치");
+  if (!S.sym) L.push("현상");
+  if (!v("r_date")) L.push("발생일");
+  if (!v("r_desc")) L.push("상세 내용");
+  if (!v("r_name")) L.push("이름");
+  if (!v("r_uid")) L.push("메일 아이디");
+  return L;
 }
 function curEq() {
   if (S.manual) return {id: v("m_id"), name: v("m_name"), model: v("m_model"), asset: v("m_asset"), mgr: v("m_mgr"), cls: $("m_cls").value};
@@ -2348,11 +2586,13 @@ function curEq() {
 function renderSummary() {
   const e = curEq() || {};
   const chs = parseCh(v("r_ch"));
-  const rows = [["장비", (e.name || "") + (S.manual ? "  (직접 입력)" : "") + (e.model ? "\n" + e.model : "") + (e.id ? " · " + e.id : "")],
+  const rows = [["장비", (e.name || v("eqQ") || "") + (S.manual ? "  (직접 입력)" : "") + (e.model ? "\n" + e.model : "") + (e.id ? " · " + e.id : "")],
     ["위치", ["대전", v("r_bld"), v("r_floor"), v("r_room"), v("r_line")].filter(Boolean).join(" · ") + "\n" + v("r_loc")],
-    ["현상", S.sym + " · " + S.urg], ["발생", [v("r_date"), v("r_time")].filter(Boolean).join(" ")], ["채널", v("r_ch") ? v("r_ch") + " (" + chs.length + "채널)" : "-"],
+    ["현상", [S.sym, S.urg].filter(Boolean).join(" · ")], ["발생", [v("r_date"), v("r_time")].filter(Boolean).join(" ")], ["채널", v("r_ch") ? v("r_ch") + " (" + chs.length + "채널)" : "-"],
     ["알람", v("r_alarm") || "-"], ["상세 내용", v("r_desc")]];
-  $("sumBox").innerHTML = rows.map(function (r) { return '<div class="sr"><b>' + r[0] + '</b><div>' + esc(r[1]) + '</div></div>'; }).join("");
+  const emp = emptyFields();
+  $("sumBox").innerHTML = (emp.length ? '<div class="note warn" style="margin:0 0 12px"><div><b>비어 있는 칸: ' + esc(emp.join(", ")) + '</b><br>비워 두어도 접수됩니다. 알고 계신 내용을 적어 주시면 담당자가 더 빨리 찾아갈 수 있습니다.</div></div>' : "") +
+    rows.map(function (r) { const val = String(r[1] == null ? "" : r[1]).replace(/^[\s·]+|[\s·]+$/g, ""); return '<div class="sr"><b>' + r[0] + '</b><div' + (val && val !== "-" ? "" : ' class="mut"') + '>' + (val && val !== "-" ? esc(r[1]) : "입력 안 함") + '</div></div>'; }).join("");
 }
 async function submitReport(btn) {
   for (let i = 1; i <= 4; i++) { if (!validateStep(i)) { goStep(i, true); return; } }
@@ -2360,26 +2600,28 @@ async function submitReport(btn) {
   try {
     let e = S.sel;
     if (S.manual) {
-      e = {id: v("m_id") || ("NEW_" + Date.now().toString(36).toUpperCase()), name: v("m_name"), model: v("m_model"), asset: v("m_asset"),
+      e = {id: v("m_id") || ("NEW_" + Date.now().toString(36).toUpperCase()), name: v("m_name") || v("eqQ") || "(장비 미지정)", model: v("m_model"), asset: v("m_asset"),
         bld: v("r_bld"), floor: v("r_floor"), room: v("r_room"), line: v("r_line"), mgr: v("m_mgr"), cls: $("m_cls").value,
         regBy: v("r_name") + "(" + v("r_uid") + ")", regAt: nowStr(), custom: true};
-      if ($("m_reg").checked) { await addEquip(e); initReportLists(); }
+      if ($("m_reg").checked && (v("m_name") || v("eqQ"))) { await addEquip(e); initReportLists(); }
     }
+    if (!e) e = {name: v("eqQ") || "(장비 미지정)", id: "", model: "", asset: "", mgr: ""};
+    const who = v("r_name") || v("r_uid") || "(미입력)";
     const chs = parseCh(v("r_ch")), alarm = v("r_alarm");
     const moved = !S.manual && e && (e.bld || e.floor) && (v("r_bld") !== (e.bld || "") || v("r_floor") !== (e.floor || ""));
     let t = {
-      seq: 0, 발생일: v("r_date"), 발생시각: v("r_time"), 접수일: "", 수리종료일: "", 상태: "고장접수",
-      장비명: e.name, 장비ID: e.id || "", 모델명: e.model || "", 자산번호: e.asset || "", 신규장비: !!S.manual, 사업장: "대전",
+      seq: 0, 발생일: v("r_date") || today(), 발생시각: v("r_time"), 접수일: "", 수리종료일: "", 상태: "고장접수",
+      장비명: e.name || "(장비 미지정)", 장비ID: e.id || "", 모델명: e.model || "", 자산번호: e.asset || "", 신규장비: !!S.manual, 사업장: "대전",
       동: v("r_bld"), 층: v("r_floor"), 호: v("r_room"), 라인: v("r_line"), 상세위치: v("r_loc"), 위치변경: !!moved,
-      신고자: v("r_name"), 신고자ID: v("r_uid"), 연락처: v("r_tel"), 부서: v("r_dept"),
-      긴급도: S.urg, 현상: S.sym, 채널목록: v("r_ch"), 채널수: chs.length, 알람: alarm,
+      신고자: who, 신고자ID: v("r_uid"), 연락처: v("r_tel"), 부서: v("r_dept"),
+      긴급도: S.urg || "일반", 현상: S.sym || "미분류", 채널목록: v("r_ch"), 채널수: chs.length, 알람: alarm,
       고장내용: (alarm ? "[알람] " + alarm + "\n" : "") + v("r_desc"),
       장비관리자: e.mgr || "", 접수내용: "", 점검내용: "", 고장원인: "", 업체명: "", 정산상태: "", 점검비용: "", 업체점검일: "", 고장부품: "",
       견적금액: 0, 수리기간: 0, 총금액: 0, 수리내용: "", 수리유형: "", 내부메모: "", 고객확인: null, 고객문의: false, 등록일시: nowStr(),
-      history: [{ts: nowStr(), st: "고장접수", by: v("r_name"), memo: "고장 신고 등록" + (moved ? " (등록 위치와 다른 위치로 신고)" : ""), kind: "cust"}]
+      history: [{ts: nowStr(), st: "고장접수", by: who, memo: "고장 신고 등록" + (moved ? " (등록 위치와 다른 위치로 신고)" : ""), kind: "cust"}]
     };
     t = await saveTicket(t);
-    setMe({name: v("r_name"), uid: v("r_uid"), tel: v("r_tel"), dept: v("r_dept")});
+    if (v("r_name") || v("r_uid")) setMe({name: v("r_name") || me().name || "", uid: v("r_uid") || me().uid || "", tel: v("r_tel"), dept: v("r_dept")});
     S.home.scope = "mine";
     renderBadges();
     resetReport();
@@ -2730,6 +2972,10 @@ async function act(a, el) {
     case "closeDw": closeDw(); break;
     case "closeModal": closeModal(); break;
     case "print": printTicket(); break;
+    case "admTab": S.amode = el.dataset.t; renderAdmin(); break;
+    case "mMove": S.mym = el.dataset.m === "0" ? today().slice(0, 7) : shiftYm(S.mym || today().slice(0, 7), Number(el.dataset.m)); renderMonth(); break;
+    case "mPrint": printMonth(); break;
+    case "mCsv": exportMonthCsv(); break;
     case "saveAdm": await saveAdmin("", el); break;
     case "reply": await sendReply(el); break;
     case "okc": await custConfirm(true, el); break;
@@ -3022,7 +3268,7 @@ function rowsHtml(list) {
       '<td class="c-who">' + esc(t.신고자 || "-") + '</td>' +
       '<td class="dt">' + esc(md(startOf(t)) || "-") + '</td>' +
       '<td class="ag' + (!isClosed(t) && el >= 3 ? " late" : "") + '">' + esc(age) + '</td>' +
-      '<td class="c-msg"><div class="msg">' + esc(msg) + '</div></td>' +
+      '<td class="c-msg">' + planChip(t) + '<div class="msg">' + esc(msg) + '</div></td>' +
       '<td class="act">' + (conf ? '<span class="btn sm pri">결과 확인</span>' : "") + '</td></tr>';
   }).join("");
   return '<div class="rwrap"><div class="rscroll"><table class="rtbl">' + head + '<tbody>' + body + '</tbody></table></div>' +
