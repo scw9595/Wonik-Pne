@@ -751,6 +751,50 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
  .ph h2{font-size:23px}
  .gatebox,.lgate .gatebox{padding:32px 22px 26px;border-radius:22px}
 }
+
+/* ---------- v6.8 전체 접수내역 행 보기 ---------- */
+.vt{display:inline-flex;background:#f2f4f6;border-radius:10px;padding:3px;gap:2px}
+.vt button{height:30px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600;color:#6b7684;display:inline-flex;align-items:center;gap:5px}
+.vt button.on{background:#fff;color:#191f28;box-shadow:0 1px 3px rgba(0,27,55,.12)}
+.tlist.rows{display:block}
+.rwrap{background:#fff;border-radius:20px;box-shadow:var(--sh1,0 1px 3px rgba(0,27,55,.08));overflow:hidden}
+.rscroll{overflow-x:auto}
+.rtbl{width:100%;border-collapse:collapse;font-size:14px;min-width:980px}
+.rtbl th{position:sticky;top:0;background:#f9fafb;color:#6b7684;font-size:12.5px;font-weight:600;text-align:left;padding:12px 14px;border-bottom:1px solid #eef0f3;white-space:nowrap}
+.rtbl th.srt{cursor:pointer;user-select:none}
+.rtbl th.srt:hover{color:#191f28}
+.rtbl th.srt.on{color:#3182f6}
+.rtbl th .ar{font-size:10px;margin-left:3px}
+.rtbl td{padding:13px 14px;border-bottom:1px solid #f2f4f6;vertical-align:middle;color:#333d4b}
+.rtbl tr:last-child td{border-bottom:0}
+.rtbl tbody tr{cursor:pointer;transition:background .12s}
+.rtbl tbody tr:hover{background:#f7f9fc}
+.rtbl tbody tr.hot{background:#f4f8ff}
+.rtbl tbody tr.hot:hover{background:#eaf2ff}
+.rtbl tbody tr.wdr td{color:#8b95a1}
+.rtbl .no{font-weight:600;color:#6b7684;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rtbl .eq b{display:block;font-weight:700;color:#191f28;word-break:break-all;line-height:1.35}
+.rtbl .eq small{display:block;color:#8b95a1;font-size:12px;margin-top:2px}
+.rtbl .lc{white-space:nowrap;color:#4e5968}
+.rtbl .dt,.rtbl .ag{white-space:nowrap;font-variant-numeric:tabular-nums}
+.rtbl .ag.late{color:#e5484d;font-weight:700}
+.rtbl .msg{max-width:300px;color:#6b7684;font-size:13px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.rtbl .pg{display:flex;gap:3px;margin-top:6px}
+.rtbl .pg i{width:14px;height:4px;border-radius:2px;background:#e5e8eb}
+.rtbl .pg i.f{background:#3182f6}
+.rtbl .urg{margin-left:4px}
+.rtbl .act .btn{white-space:nowrap}
+.rfoot{padding:11px 16px;font-size:12.5px;color:#8b95a1;border-top:1px solid #f2f4f6;background:#fcfcfd}
+@media (max-width:760px){
+  .rtbl{min-width:0}
+  .rtbl thead{display:none}
+  .rtbl,.rtbl tbody,.rtbl tr,.rtbl td{display:block;width:100%}
+  .rtbl tr{padding:14px 16px;border-bottom:1px solid #f2f4f6}
+  .rtbl td{padding:2px 0;border:0}
+  .rtbl td.c-msg,.rtbl td.c-who{display:none}
+  .rtbl td.c-st{margin-bottom:4px}
+  .rtbl .lc,.rtbl .dt,.rtbl .ag{display:inline-block;margin-right:10px;font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -775,7 +819,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
   <div class="kpis" id="homeKpi"></div>
   <div id="homeAction"></div>
   <div class="bar">
-    <div style="display:flex;align-items:center;gap:12px"><h3 id="homeTitle">신고 목록</h3><div class="seg" id="homeScope"><button data-s="mine">내 신고</button><button data-s="all">전체 신고</button></div><button class="wdchip" id="homeWd" data-kg="wd" hidden></button></div>
+    <div style="display:flex;align-items:center;gap:12px"><h3 id="homeTitle">신고 목록</h3><div class="seg" id="homeScope"><button data-s="mine">내 신고</button><button data-s="all">전체 신고</button></div><button class="wdchip" id="homeWd" data-kg="wd" hidden></button><div class="vt" id="homeView"><button type="button" data-hv="row">행으로 보기</button><button type="button" data-hv="card">카드로 보기</button></div></div>
     <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="homeQ" placeholder="장비명, 신고번호, 위치로 검색"></div>
   </div>
   <div class="tlist" id="homeList"></div>
@@ -1006,7 +1050,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 <script>
 
-/* ===== 대전 LGES 고장접수 시스템 v6.7 (UI 리뉴얼 · 고객: 메일 아이디 입력 로그인 · 관리자: PIN 인증(Firestore 규칙에서 확인) · 장비 찾기 개선 · 관리자 신고 삭제 · UI 개선 · 충방전기 장비 기본 내장 · Firebase 저장소 · 비밀번호·Google 로그인 없는 접속(기기 등록 방식) · GitHub Pages 단일 파일 배포) ===== */
+/* ===== 대전 LGES 고장접수 시스템 v6.8 (전체 접수내역 행 보기 · UI 리뉴얼 · 고객: 메일 아이디 입력 로그인 · 관리자: PIN 인증(Firestore 규칙에서 확인) · 장비 찾기 개선 · 관리자 신고 삭제 · UI 개선 · 충방전기 장비 기본 내장 · Firebase 저장소 · 비밀번호·Google 로그인 없는 접속(기기 등록 방식) · GitHub Pages 단일 파일 배포) ===== */
 const DEFAULT_GAS = "";   // 공유 저장소 URL을 넣어 두면 이 파일을 여는 모든 PC가 자동으로 공유 모드로 연결됩니다.
 /* v6.4: 충방전기 시트 장비 840대 기본 내장 (장비ID·장비명·모델명·위치만. 자산번호·장비관리자 이름은 공개 저장소에 넣지 않음)
    Firestore(equipMaster)에 장비 마스터가 있으면 같은 장비ID는 그 값으로 덮어쓰고, 없는 장비는 추가됩니다. */
@@ -1614,10 +1658,13 @@ function renderHome() {
   $("homeTitle").textContent = S.home.grp === "wd" ? "회수한 신고" : S.home.grp ? (K.find(function (k) { return k[0] === S.home.grp; })[1] + " 신고") : "신고 목록";
 
   if (noMe) {
+    $("homeList").classList.remove("rows");
     $("homeList").innerHTML = '<div class="card nome" style="grid-column:1/-1"><h3>내 신고만 모아 보려면 신고자 정보를 입력해 주세요</h3><p>처음 한 번만 입력하면 이 PC에 저장됩니다.</p>' +
       '<div class="grid"><input id="nm_name" placeholder="이름"><input id="nm_uid" placeholder="사내 ID (예: juryoun)"><button class="btn pri" data-act="nomeSave" style="height:44px">저장</button></div><button class="link" data-s="all">전체 신고 보기</button></div>';
     return;
   }
+  document.querySelectorAll("#homeView button").forEach(function (b) { b.classList.toggle("on", b.dataset.hv === homeViewMode()); });
+  $("homeList").classList.remove("rows");
   const tm = terms(S.home.q);
   const list = base.filter(function (t) {
     if (S.home.grp && grpOf(t) !== S.home.grp) return false;
@@ -1633,7 +1680,9 @@ function renderHome() {
     $("homeList").innerHTML = '<div class="card empty" style="grid-column:1/-1"><b>' + (tm.length || S.home.grp ? "조건에 맞는 신고가 없습니다" : "아직 신고 내역이 없습니다") + '</b>' + (tm.length || S.home.grp ? "검색어나 위 상태 필터를 바꿔 보세요." : "장비에 문제가 생기면 [고장 신고하기]를 눌러 주세요.") + '</div>';
     return;
   }
-  $("homeList").innerHTML = list.map(cardHtml).join("");
+  const hv = homeViewMode();
+  $("homeList").classList.toggle("rows", hv === "row");
+  $("homeList").innerHTML = hv === "row" ? rowsHtml(list) : list.map(cardHtml).join("");
 }
 function cardHtml(t) {
   const m = stOf(t), stage = m.stage, el = elapsed(t), lp = lastPne(t);
@@ -2927,6 +2976,76 @@ async function appStart() {
   needLogin();
   startPoll();
 }
+
+/* ---------- v6.8 전체 접수내역 행 보기 ---------- */
+const HV_KEY = "djlges_home_view_v1";
+const HSORT = {k: "", dir: -1};
+function homeViewMode() { try { return localStorage.getItem(HV_KEY) === "card" ? "card" : "row"; } catch (e) { return "row"; } }
+function rowSortVal(t, k) {
+  if (k === "seq") return Number(t.seq) || 0;
+  if (k === "date") return String(startOf(t) || "") + " " + String(t.발생시각 || "");
+  if (k === "age") return elapsed(t) || 0;
+  if (k === "st") return (stOf(t).stage || 0);
+  if (k === "eq") return String(t.장비명 || "");
+  if (k === "loc") return locStr(t);
+  return 0;
+}
+function rowsHtml(list) {
+  let L = list.slice();
+  if (HSORT.k) {
+    L.sort(function (a, b) {
+      const x = rowSortVal(a, HSORT.k), y = rowSortVal(b, HSORT.k);
+      const r = typeof x === "number" ? x - y : String(x).localeCompare(String(y), "ko");
+      return (r * HSORT.dir) || (b.seq - a.seq);
+    });
+  }
+  function th(k, label) {
+    const on = HSORT.k === k;
+    return '<th class="srt' + (on ? " on" : "") + '" data-hs="' + k + '">' + label + (on ? '<span class="ar">' + (HSORT.dir > 0 ? "▲" : "▼") + '</span>' : "") + '</th>';
+  }
+  const head = '<thead><tr>' + th("seq", "번호") + th("st", "상태") + th("eq", "장비") + th("loc", "위치") + '<th>현상</th><th>신고자</th>' + th("date", "발생일") + th("age", "경과") + '<th>PNE 안내</th><th></th></tr></thead>';
+  const body = L.map(function (t) {
+    const m = stOf(t), stage = m.stage, el = elapsed(t), lp = lastPne(t), wd = t.회수 || {};
+    let segs = "";
+    for (let i = 0; i < 5; i++) segs += '<i class="' + (i <= stage ? "f" : "") + '"></i>';
+    const conf = WAIT_CONFIRM.indexOf(t.상태) >= 0;
+    const msg = t.상태 === "회수" ? "회수한 신고" + (wd.reason ? " · " + wd.reason : "")
+      : t.상태 === "회수요청" ? "회수 요청 확인 중"
+      : t.상태 === "고장접수" ? "담당자가 신고 내용을 확인하고 있습니다." : (lp && lp.memo ? lp.memo : (ST_DESC[t.상태] || ""));
+    const age = t.상태 === "회수" ? md(t.회수일 || wd.ts) + " 회수" : isClosed(t) ? (t.수리기간 || el) + "일 소요" : (el ? el + "일째" : "오늘");
+    return '<tr class="' + (conf ? "hot" : "") + (grpOf(t) === "wd" ? " wdr" : "") + '" data-open="' + t.seq + '">' +
+      '<td class="no">#' + t.seq + '</td>' +
+      '<td class="c-st">' + badge(t.상태) + (t.긴급도 === "긴급" ? '<span class="urg">긴급</span>' : "") + '<div class="pg">' + segs + '</div></td>' +
+      '<td class="eq"><b>' + esc(t.장비명 || "-") + '</b>' + (t.모델명 || t.장비ID ? '<small>' + esc([t.모델명, t.장비ID].filter(Boolean).join(" · ")) + '</small>' : "") + '</td>' +
+      '<td class="lc">' + esc(locStr(t) || "위치 미입력") + '</td>' +
+      '<td class="c-sym">' + esc(t.현상 || "-") + '</td>' +
+      '<td class="c-who">' + esc(t.신고자 || "-") + '</td>' +
+      '<td class="dt">' + esc(md(startOf(t)) || "-") + '</td>' +
+      '<td class="ag' + (!isClosed(t) && el >= 3 ? " late" : "") + '">' + esc(age) + '</td>' +
+      '<td class="c-msg"><div class="msg">' + esc(msg) + '</div></td>' +
+      '<td class="act">' + (conf ? '<span class="btn sm pri">결과 확인</span>' : "") + '</td></tr>';
+  }).join("");
+  return '<div class="rwrap"><div class="rscroll"><table class="rtbl">' + head + '<tbody>' + body + '</tbody></table></div>' +
+    '<div class="rfoot">총 ' + L.length + '건 · 행을 누르면 상세 내용이 열립니다 · 제목(번호, 상태, 장비, 위치, 발생일, 경과)을 누르면 정렬됩니다</div></div>';
+}
+document.addEventListener("click", function (e) {
+  const T = e.target;
+  let x;
+  if ((x = T.closest && T.closest("[data-hv]"))) {
+    try { localStorage.setItem(HV_KEY, x.dataset.hv); } catch (err) {}
+    renderHome();
+    return;
+  }
+  if ((x = T.closest && T.closest("th[data-hs]"))) {
+    const k = x.dataset.hs;
+    if (HSORT.k === k) {
+      if (HSORT.dir === -1) HSORT.dir = 1;
+      else { HSORT.k = ""; HSORT.dir = -1; }
+    } else { HSORT.k = k; HSORT.dir = -1; }
+    renderHome();
+  }
+});
+
 (async function init() {
   loadCfg();
   bindStatic();
